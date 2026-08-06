@@ -15,11 +15,12 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
+ const navLinks = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Tech Stack', href: '#tech-stack' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Resume', href: '#resume' },    // Add this line
     { name: 'Experience', href: '#experience' },
     { name: 'Contact', href: '#contact' },
   ];
