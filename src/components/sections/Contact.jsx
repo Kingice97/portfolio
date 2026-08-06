@@ -26,7 +26,7 @@ const Contact = () => {
 
     // Your EmailJS credentials
     const SERVICE_ID = 'service_spwzthm';
-    const TEMPLATE_ID = 'template_0ccml8m';
+    const TEMPLATE_ID = 'template_mr4vwi9';
     const PUBLIC_KEY = 'N9SwsIHE6G7vCgBfO';
 
     // Prepare template parameters
