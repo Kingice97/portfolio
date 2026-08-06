@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Github, Mail, ChevronDown, FileText } from 'lucide-react';
+import { ArrowRight, Mail, ChevronDown, FileText } from 'lucide-react';
 import Button from '../ui/Button';
 import FadeIn from '../animations/FadeIn';
 
@@ -21,6 +21,7 @@ const Hero = () => {
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-1/4 w-72 md:w-96 h-72 md:h-96 bg-blue-500/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-float" />
         <div className="absolute bottom-1/4 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-indigo-500/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-blue-500/5 via-indigo-500/5 to-violet-500/5 rounded-full blur-3xl" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -85,15 +86,15 @@ const Hero = () => {
                 >
                   Get In Touch
                 </Button>
-               <Button
-  variant="outline"
-  size="lg"
-  icon={FileText}
-  onClick={() => scrollToSection('resume')}   // Change this
-  className="w-full sm:w-auto"
->
-  Resume
-</Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  icon={FileText}
+                  onClick={() => scrollToSection('resume')}
+                  className="w-full sm:w-auto"
+                >
+                  Resume
+                </Button>
               </div>
             </FadeIn>
 
@@ -126,24 +127,24 @@ const Hero = () => {
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               >
-                {/* Decorative ring */}
                 <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 rounded-full opacity-20 blur-2xl" />
                 <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 rounded-full opacity-50" />
-                
-                {/* Image container */}
                 <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl">
                   <img 
-  src="/images/profile.jpg" 
-  alt="Olubiyi Isaac Anu"
-  className="w-full h-full object-cover"
-/>
+                    src="/images/profile.jpg" 
+                    alt="Olubiyi Isaac Anu"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.parentElement.innerHTML = '<div class="w-full h-full bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center"><span class="text-6xl">👨‍💻</span></div>';
+                    }}
+                  />
                 </div>
               </motion.div>
             </div>
           </FadeIn>
         </div>
 
-        {/* Scroll Indicator */}
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
