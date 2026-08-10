@@ -17,8 +17,9 @@ const Card = ({
       whileHover={hover ? { y: -5, transition: { duration: 0.2 } } : undefined}
       className={`
         ${glassmorphism ? 'glass-light' : ''} 
-        rounded-2xl p-6 
+        rounded-2xl p-4 md:p-6 
         ${hover ? 'hover-lift cursor-pointer' : ''}
+        w-full
         ${className}
       `}
       {...props}
