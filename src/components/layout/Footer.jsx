@@ -30,9 +30,9 @@ const Footer = () => {
               OIA<span className="text-blue-500">.</span>
             </motion.a>
             <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-              Full-Stack Developer building scalable and modern web applications.
-              Passionate about clean code and great user experiences.
-            </p>
+  Software Engineer building scalable web & mobile applications.
+  Passionate about clean code, clean architecture, and great user experiences.
+</p>
           </div>
 
           {/* Quick Links */}

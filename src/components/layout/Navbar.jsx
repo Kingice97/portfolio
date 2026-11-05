@@ -55,7 +55,7 @@ const Navbar = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            OIA<span className="text-primary-500">.</span>
+            OIA<span className="text-blue-500">.</span>
           </motion.a>
 
           {/* Desktop Navigation */}

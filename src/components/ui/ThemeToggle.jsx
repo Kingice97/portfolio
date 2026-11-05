@@ -9,7 +9,7 @@ const ThemeToggle = () => {
   return (
     <motion.button
       onClick={toggleTheme}
-      className="relative p-2 rounded-xl bg-gray-100 dark:bg-dark-800 hover:bg-gray-200 dark:hover:bg-dark-700 transition-colors"
+      className="relative p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       aria-label="Toggle theme"
@@ -20,9 +20,9 @@ const ThemeToggle = () => {
         transition={{ duration: 0.3 }}
       >
         {isDark ? (
-          <Moon className="w-5 h-5 text-primary-400" />
+          <Moon className="w-5 h-5 text-blue-400" />
         ) : (
-          <Sun className="w-5 h-5 text-primary-500" />
+          <Sun className="w-5 h-5 text-amber-500" />
         )}
       </motion.div>
     </motion.button>

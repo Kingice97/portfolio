@@ -1,102 +1,83 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
+import { Code2, Server, Database, Smartphone, Wrench, ShieldCheck } from 'lucide-react';
 import SectionTitle from '../ui/SectionTitle';
 import FadeIn from '../animations/FadeIn';
 
 const TechStack = () => {
   const categories = [
     {
+      icon: Code2,
       title: "Frontend",
-      technologies: [
-        { name: "React.js", level: "Expert", color: "#61DAFB" },
-        { name: "React Native", level: "Advanced", color: "#61DAFB" },
-        { name: "Tailwind CSS", level: "Expert", color: "#06B6D4" },
-        { name: "JavaScript (ES6+)", level: "Expert", color: "#F7DF1E" },
-        { name: "HTML5", level: "Expert", color: "#E34F26" },
-        { name: "CSS3", level: "Expert", color: "#1572B6" }
-      ]
+      color: "text-blue-500",
+      technologies: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "HTML5", "CSS3", "React Router"]
     },
     {
+      icon: Server,
       title: "Backend",
-      technologies: [
-        { name: "Node.js", level: "Expert", color: "#339933" },
-        { name: "Express.js", level: "Expert", color: "#000000" },
-        { name: "REST APIs", level: "Expert", color: "#FF6C37" },
-        { name: "JWT Authentication", level: "Advanced", color: "#000000" },
-        { name: "Redis", level: "Intermediate", color: "#DC382D" },
-        { name: "React Router", level: "Advanced", color: "#CA4245" }
-      ]
+      color: "text-green-500",
+      technologies: ["Node.js", "Express.js", "NestJS", "REST APIs", "API Integration"]
     },
     {
-      title: "Database & Cloud",
-      technologies: [
-        { name: "MongoDB", level: "Advanced", color: "#47A248" },
-        { name: "PostgreSQL", level: "Intermediate", color: "#4169E1" },
-        { name: "MySQL", level: "Intermediate", color: "#4479A1" },
-        { name: "Mongoose", level: "Advanced", color: "#880000" },
-        { name: "Cloudinary", level: "Advanced", color: "#3448C5" }
-      ]
+      icon: Database,
+      title: "Databases & Caching",
+      color: "text-emerald-500",
+      technologies: ["MongoDB", "PostgreSQL", "MySQL", "Redis", "Mongoose", "Database Design"]
     },
     {
-      title: "DevOps & Tools",
-      technologies: [
-        { name: "Git & GitHub", level: "Expert", color: "#181717" },
-        { name: "Vercel", level: "Advanced", color: "#000000" },
-        { name: "Render", level: "Advanced", color: "#46E3B7" },
-        { name: "VS Code", level: "Expert", color: "#007ACC" },
-        { name: "Postman", level: "Advanced", color: "#FF6C37" }
-      ]
+      icon: Smartphone,
+      title: "Mobile Development",
+      color: "text-purple-500",
+      technologies: ["React Native", "Flutter", "Dart", "Flutter Riverpod"]
+    },
+    {
+      icon: ShieldCheck,
+      title: "Auth & Security",
+      color: "text-rose-500",
+      technologies: ["JWT Authentication", "Role-Based Access Control (RBAC)", "Application Security"]
+    },
+    {
+      icon: Wrench,
+      title: "Tools & Deployment",
+      color: "text-amber-500",
+      technologies: ["Git & GitHub", "Vercel", "Render", "Cloudinary", "VS Code", "Postman"]
     }
   ];
 
   return (
     <section id="tech-stack" className="relative py-20 md:py-28 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-50/50 dark:via-slate-900/50 to-transparent" />
-      
+
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle 
-          title="Technical Skills" 
-          subtitle="Technologies I work with on a daily basis"
+        <SectionTitle
+          title="Technical Skills"
+          subtitle="Technologies and tools I work with across web, mobile, and backend"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {categories.map((category, catIndex) => (
-            <FadeIn key={category.title} delay={catIndex * 0.1}>
-              <div className="glass-light rounded-2xl p-6">
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
-                  {category.title}
-                </h3>
-                <div className="space-y-3">
+            <FadeIn key={category.title} delay={catIndex * 0.08}>
+              <div className="glass-light rounded-2xl p-5 md:p-6 h-full">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                    <category.icon className={`w-5 h-5 ${category.color}`} />
+                  </div>
+                  <h3 className="text-base md:text-lg font-semibold text-slate-900 dark:text-white">
+                    {category.title}
+                  </h3>
+                </div>
+                <div className="flex flex-wrap gap-2">
                   {category.technologies.map((tech, index) => (
-                    <motion.div
-                      key={tech.name}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                    <motion.span
+                      key={tech}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
-                      transition={{ delay: index * 0.05 }}
-                      className="group"
+                      transition={{ delay: index * 0.03 }}
+                      className="px-2.5 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                          {tech.name}
-                        </span>
-                        <span className="text-xs text-slate-400 dark:text-slate-500">
-                          {tech.level}
-                        </span>
-                      </div>
-                      <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                        <motion.div
-                          className="h-full rounded-full"
-                          style={{ backgroundColor: tech.color }}
-                          initial={{ width: 0 }}
-                          whileInView={{ 
-                            width: tech.level === 'Expert' ? '95%' : tech.level === 'Advanced' ? '80%' : '60%' 
-                          }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, delay: 0.5 + index * 0.1 }}
-                        />
-                      </div>
-                    </motion.div>
+                      {tech}
+                    </motion.span>
                   ))}
                 </div>
               </div>
@@ -104,15 +85,14 @@ const TechStack = () => {
           ))}
         </div>
 
-        {/* Additional Skills */}
         <FadeIn delay={0.5}>
           <div className="mt-8 glass-light rounded-2xl p-6">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Additional Expertise</h3>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Other Skills</h3>
             <div className="flex flex-wrap gap-2">
               {[
-                "RBAC", "API Integration", "Responsive Design", "UI/UX Understanding",
-                "SEO Optimization", "Performance Optimization", "Automated Testing",
-                "Debugging", "Problem Solving", "Team Collaboration"
+                "UI/UX Understanding", "Debugging", "Problem Solving",
+                "SEO & Web Performance Optimization", "Automated Testing",
+                "Responsive Design", "API Integration", "Team Collaboration"
               ].map((skill) => (
                 <span
                   key={skill}

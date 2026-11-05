@@ -126,7 +126,7 @@ const Contact = () => {
           <FadeIn direction="left">
             <div className="glass-light rounded-2xl p-6 md:p-8">
               <h3 className="text-xl md:text-2xl font-bold text-dark-900 dark:text-white mb-6 flex items-center gap-2">
-                <Send className="w-5 h-5 md:w-6 md:h-6 text-primary-500" />
+                <Send className="w-5 h-5 md:w-6 md:h-6 text-blue-500" />
                 Send a Message
               </h3>
               
@@ -238,7 +238,7 @@ const Contact = () => {
                   whileHover={{ scale: 1.02 }}
                 >
                   <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center flex-shrink-0">
-                    <info.icon className="w-5 h-5 md:w-6 md:h-6 text-primary-500" />
+                    <info.icon className="w-5 h-5 md:w-6 md:h-6 text-blue-500" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs md:text-sm text-dark-500 dark:text-dark-400">

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Database, Server, Smartphone, Globe, Zap } from 'lucide-react';
+import { Code2, Database, Server, Smartphone, Layers, ShieldCheck } from 'lucide-react';
 import SectionTitle from '../ui/SectionTitle';
 import Card from '../ui/Card';
 import FadeIn from '../animations/FadeIn';
@@ -9,38 +9,38 @@ const About = () => {
   const skills = [
     {
       icon: Code2,
-      title: "Frontend Development",
-      description: "Building dynamic, responsive interfaces with React and Tailwind CSS",
+      title: "Frontend Engineering",
+      description: "Building responsive, dynamic interfaces with React, Next.js, TypeScript, and Tailwind CSS",
       color: "text-blue-600"
     },
     {
       icon: Server,
       title: "Backend Engineering",
-      description: "Designing RESTful APIs and server-side systems with Node.js & Express",
+      description: "Designing RESTful APIs and scalable services with Node.js, Express.js, and NestJS",
       color: "text-green-600"
     },
     {
       icon: Database,
-      title: "Database Design",
-      description: "Working with MongoDB and PostgreSQL for efficient data management",
+      title: "Database Systems",
+      description: "MongoDB, PostgreSQL, MySQL, and Redis for reliable data storage and caching",
       color: "text-emerald-600"
     },
     {
       icon: Smartphone,
       title: "Mobile Development",
-      description: "Building cross-platform mobile apps with React Native",
+      description: "Cross-platform mobile apps with React Native, Flutter, and Dart",
       color: "text-purple-600"
     },
     {
-      icon: Globe,
-      title: "Deployment & DevOps",
-      description: "Deploying production-ready apps on Vercel, Render, and cloud platforms",
-      color: "text-cyan-600"
+      icon: ShieldCheck,
+      title: "Auth & Security",
+      description: "JWT authentication, role-based access control (RBAC), and application security",
+      color: "text-rose-600"
     },
     {
-      icon: Zap,
-      title: "Performance & SEO",
-      description: "Optimizing applications for speed, SEO, and scalability",
+      icon: Layers,
+      title: "Performance & Cloud",
+      description: "Redis caching, SEO optimization, and deployment on Vercel and Render",
       color: "text-amber-600"
     }
   ];
@@ -48,9 +48,9 @@ const About = () => {
   return (
     <section id="about" className="relative py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle 
-          title="About Me" 
-          subtitle="A passionate developer focused on building impactful solutions"
+        <SectionTitle
+          title="About Me"
+          subtitle="Software engineer focused on building reliable, scalable software"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
@@ -58,24 +58,23 @@ const About = () => {
             <div className="space-y-6">
               <div className="prose prose-slate dark:prose-invert max-w-none">
                 <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                  I'm a detail-oriented Full-Stack Developer with hands-on experience building 
-                  scalable, responsive, and production-ready web and mobile applications. 
-                  I specialize in React, React Native, Node.js, Express.js, MongoDB, and 
-                  PostgreSQL.
+                  I'm a Software Engineer with practical experience designing, developing, and
+                  deploying scalable web and mobile applications using modern JavaScript and
+                  TypeScript technologies.
                 </p>
                 <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                  My work focuses on performance optimization, clean architecture, and 
-                  delivering reliable user-focused software. I've successfully delivered 
-                  custom web solutions for clients, translating business requirements 
-                  into functional, user-friendly applications.
+                  I work across the full stack with React.js, Next.js, React Native, Flutter,
+                  Node.js, NestJS, and Express.js — building frontend interfaces, backend
+                  services, authentication and authorization systems, role-based access control,
+                  and database-driven applications.
                 </p>
                 <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Currently based in Nigeria, I'm committed to writing clean, maintainable, 
-                  and scalable code while continuously learning and adapting to new technologies.
+                  My focus is on clean, maintainable code, solid architecture, and building
+                  reliable, user-focused software. I'm a quick learner with strong problem-solving
+                  skills and a commitment to continuous improvement.
                 </p>
               </div>
 
-              {/* Education */}
               <div className="glass-light rounded-2xl p-6">
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Education</h3>
                 <div className="space-y-4">
@@ -109,7 +108,7 @@ const About = () => {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                 >
                   <Card className="h-full group p-5">
-                    <div className={`w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
+                    <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                       <skill.icon className={`w-5 h-5 ${skill.color}`} />
                     </div>
                     <h4 className="text-base font-semibold text-slate-900 dark:text-white mb-1">

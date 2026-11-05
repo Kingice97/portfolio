@@ -22,7 +22,7 @@ const Projects = () => {
         "CSV export functionality",
         "Dark/Light mode support"
       ],
-      tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Redis", "Cloudinary"],
+      tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "NestJS", "MongoDB", "JWT", "Redis", "Cloudinary"],
       deployment: ["Vercel", "Render"],
       liveLink: "https://kingice-storeos.vercel.app",
       github: "https://github.com/Kingice97/kingice-storeos",
@@ -43,7 +43,7 @@ const Projects = () => {
         "User interaction features",
         "Mobile responsive design"
       ],
-      tech: ["React.js", "CSS3", "Node.js", "Express.js", "MongoDB", "JWT", "Cloudinary"],
+      tech: ["React.js", "CSS3", "Node.js", "Express.js", "MongoDB", "JWT", "Redis", "Cloudinary"],
       deployment: ["Vercel", "Render"],
       liveLink: "https://king-ice-quiz.vercel.app",
       github: "https://github.com/Kingice97/King-Ice-Quiz",
