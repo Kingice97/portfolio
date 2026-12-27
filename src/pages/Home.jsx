@@ -98,7 +98,7 @@ export default function Home() {
       <section id="top" className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           <motion.div {...fade} className="md:col-span-8">
-            <p className="eyebrow">Olubiyi Isaac Anu — Abeokuta, Nigeria · Open to remote</p>
+            <p className="eyebrow">Olubiyi Isaac Anu — Nigeria · Open to remote</p>
             <h1 className="mt-6 font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
               I build full-stack products — <span className="italic text-accent">and lead them</span> to production.
             </h1>
@@ -284,7 +284,7 @@ export default function Home() {
             <a href="https://github.com/Kingice97" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-paper/70">
               GitHub <ArrowUpRight size={14} aria-hidden />
             </a>
-            <span className="text-paper/60">Abeokuta, Ogun State · Open to remote</span>
+            <span className="text-paper/60">Nigeria · Open to remote worldwide</span>
           </div>
         </div>
       </section>
