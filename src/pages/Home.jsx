@@ -113,8 +113,11 @@ export default function Home() {
               <a href="#work" className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
                 See selected work
               </a>
-              <a href="/files/resume.pdf" download className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
-                Download CV ↓
+              <a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
+                View CV
+              </a>
+              <a href="/files/resume.pdf" download className="px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
+                Download
               </a>
             </div>
           </motion.div>
@@ -267,9 +270,14 @@ export default function Home() {
                 <p className="text-sm text-muted">Federal College of Education, Abeokuta</p>
               </li>
             </ul>
-            <a href="/files/resume.pdf" download className="link-underline mt-7 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em]">
-              Full CV (PDF) <ArrowDown size={14} aria-hidden />
-            </a>
+            <p className="mt-7 flex flex-wrap gap-6">
+              <a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em]">
+                View full CV <ArrowUpRight size={14} aria-hidden />
+              </a>
+              <a href="/files/resume.pdf" download className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em]">
+                Download PDF <ArrowDown size={14} aria-hidden />
+              </a>
+            </p>
           </div>
         </div>
       </section>

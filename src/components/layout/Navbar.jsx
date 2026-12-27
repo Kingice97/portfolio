@@ -19,7 +19,7 @@ export default function Navbar() {
           {links.map(([label, href]) => (
             <li key={href}><a href={href} className="font-mono text-xs uppercase tracking-[0.18em] text-muted hover:text-accent">{label}</a></li>
           ))}
-          <li><a href="/files/resume.pdf" download className="border border-ink px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">CV ↓</a></li>
+          <li><a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer" className="border border-ink px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">View CV</a></li>
         </ul>
         <button type="button" className="p-2 md:hidden" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
           {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
@@ -30,7 +30,7 @@ export default function Navbar() {
           {links.map(([label, href]) => (
             <li key={href} className="py-2"><a href={href} onClick={() => setOpen(false)} className="font-mono text-sm uppercase tracking-[0.18em]">{label}</a></li>
           ))}
-          <li className="py-2"><a href="/files/resume.pdf" download className="font-mono text-sm uppercase tracking-[0.18em] text-accent">Download CV ↓</a></li>
+          <li className="py-2"><a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer" className="font-mono text-sm uppercase tracking-[0.18em] text-accent">View CV</a></li>
         </ul>
       )}
     </header>
