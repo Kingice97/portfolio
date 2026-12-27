@@ -113,7 +113,7 @@ export default function Home() {
               <a href="#work" className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
                 See selected work
               </a>
-              <a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
+              <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
                 View CV
               </a>
               <a href="/files/resume.pdf" download className="px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
@@ -271,7 +271,7 @@ export default function Home() {
               </li>
             </ul>
             <p className="mt-7 flex flex-wrap gap-6">
-              <a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em]">
+              <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em]">
                 View full CV <ArrowUpRight size={14} aria-hidden />
               </a>
               <a href="/files/resume.pdf" download className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em]">
