@@ -11,7 +11,7 @@ const Resume = () => {
     {
       title: "Product Development Manager",
       company: "STAX Nigeria Limited · Full-time, Remote",
-      period: "Oct 2026 — Present",
+      period: "Oct 2026 - Present",
       description: [
         "Promoted from Software Developer (Jul–Sep 2026) after completing probation.",
         "Lead product development and oversee engineering delivery across STAX products, including work being built by another software engineer, while remaining hands-on with implementation and integration.",
@@ -23,7 +23,7 @@ const Resume = () => {
     {
       title: "Full Stack Developer",
       company: "Freelance & Personal Projects",
-      period: "2025 — Present",
+      period: "2025 - Present",
       description: [
         "Build responsive web applications with React, Next.js, TypeScript, Tailwind CSS, and mobile-first design.",
         "Develop and integrate REST APIs with Node.js, Express.js, and NestJS; implement JWT authentication, authorization, and RBAC.",
@@ -36,12 +36,12 @@ const Resume = () => {
 
   const education = [
     {
-      degree: "N.C.E — Computer Science",
+      degree: "N.C.E in Computer Science",
       school: "Federal College of Education, Abeokuta",
       period: "Completed"
     },
     {
-      degree: "Diploma — Software Engineering",
+      degree: "Diploma in Software Engineering",
       school: "SQI College of ICT, Abeokuta",
       period: "Completed"
     }

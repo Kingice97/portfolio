@@ -12,7 +12,7 @@ const fade = {
 function SectionHead({ no, label, title }) {
   return (
     <div className="mb-10 grid gap-3 border-t border-ink pt-5 md:grid-cols-12 md:items-baseline">
-      <p className="eyebrow md:col-span-3">{no} — {label}</p>
+      <p className="eyebrow md:col-span-3">{no}: {label}</p>
       <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl md:col-span-9">{title}</h2>
     </div>
   );
@@ -23,7 +23,7 @@ const work = [
     no: '01',
     name: 'KingIce StoreOS',
     kind: 'Multi-store management platform · Live demo',
-    body: 'A self-built platform for running more than one store from one place: inventory, POS sales, expenses, debtors, analytics, and role-based access. I built it to test myself end to end — React front end, Node/Express API, JWT authentication, Redis, and Cloudinary — and deployed it with demo data so interviewers can explore it.',
+    body: 'A self-built platform for running more than one store from one place: inventory, POS sales, expenses, debtors, analytics, and role-based access. I built it to test myself end to end: React front end, Node/Express API, JWT authentication, Redis, and Cloudinary, and deployed it with demo data so interviewers can explore it.',
     stack: 'React · Tailwind CSS · Node.js · Express · MongoDB · JWT/RBAC · Redis · Cloudinary · Vercel · Render',
     image: 'https://kingice-storeos.vercel.app/screenshots/dashboard.png',
     imageAlt: 'KingIce StoreOS dashboard with revenue analytics and store overview',
@@ -34,9 +34,9 @@ const work = [
   },
   {
     no: '02',
-    name: 'Chefteen & StoreBook — STAX Nigeria',
+    name: 'Chefteen & StoreBook at STAX Nigeria',
     kind: 'Product development · In progress',
-    body: 'At STAX I lead product development for Chefteen (formerly KitCheck) and contribute to StoreBook. That means product and technical planning, refining the mobile app UI against Figma, integrating the app with backend flows, and writing the production hosting architecture — while overseeing another engineer’s build work. Both products are still in development, so there are no launch claims here, just the work.',
+    body: 'At STAX I lead product development for Chefteen (formerly KitCheck) and contribute to StoreBook. That means product and technical planning, refining the mobile app UI against Figma, integrating the app with backend flows, and writing the production hosting architecture, while overseeing another engineer’s build work. Both products are still in development, so there are no launch claims here, just the work.',
     stack: 'Product planning · Mobile UI · Backend integration · Hosting architecture · GitHub · Vercel · Render',
     links: [],
   },
@@ -44,37 +44,37 @@ const work = [
     no: '03',
     name: 'King Ice Quiz',
     kind: 'EdTech SaaS · Redevelopment in progress',
-    body: 'I first built King Ice Quiz while studying at SQI, and learners used it then. I am now rebuilding it properly as a SaaS product for educators, learners, and institutions. Public access is paused during the rebuild and the repository is private — it comes back when the new version is ready, not before.',
+    body: 'I first built King Ice Quiz while studying at SQI, and learners used it then. I am now rebuilding it properly as a SaaS product for educators, learners, and institutions. Public access is paused during the rebuild and the repository is private. It comes back when the new version is ready, not before.',
     stack: 'React · Node.js · Express · MongoDB · JWT · Cloudinary',
     links: [],
   },
 ];
 
 const services = [
-  ['Web applications', 'Dashboards, platforms, and business tools in React and Next.js — interfaces people can actually use, backed by APIs that hold up.'],
+  ['Web applications', 'Dashboards, platforms, and business tools in React and Next.js: interfaces people can actually use, backed by APIs that hold up.'],
   ['Mobile applications', 'Flutter and React Native apps, from Figma design to backend integration and release preparation.'],
   ['Backend & APIs', 'Node.js, Express, and NestJS services: authentication, role-based access, databases, caching, and third-party integrations.'],
-  ['Product leadership', 'Planning, requirements, hosting decisions, and coordinating engineers — the part between “good idea” and “in production.”'],
+  ['Product leadership', 'Planning, requirements, hosting decisions, and coordinating engineers: the part between “good idea” and “in production.”'],
 ];
 
 const experience = [
   {
-    period: 'Oct 2026 — Present',
+    period: 'Oct 2026 - Present',
     role: 'Product Development Manager',
     org: 'STAX Nigeria · Full-time, remote',
     body: 'Promoted from Software Developer. I oversee engineering and product work for Chefteen and StoreBook, stay hands-on with integration and UI, and own technical planning including production hosting recommendations.',
   },
   {
-    period: 'Jul — Sep 2026',
+    period: 'Jul - Sep 2026',
     role: 'Software Developer',
     org: 'STAX Nigeria · Full-time, remote',
     body: 'Built and integrated product features across web and mobile, working from Figma designs into production code.',
   },
   {
-    period: '2025 — Present',
+    period: '2025 - Present',
     role: 'Full-Stack Developer',
     org: 'Freelance & personal products',
-    body: 'Client and personal projects across the MERN stack, Next.js, and Flutter — including KingIce StoreOS and the King Ice Quiz rebuild.',
+    body: 'Client and personal projects across the MERN stack, Next.js, and Flutter, including KingIce StoreOS and the King Ice Quiz rebuild.',
   },
 ];
 
@@ -89,7 +89,7 @@ const stack = [
 const process = [
   ['Clarify', 'What problem, for whom, and what “done” looks like.'],
   ['Plan', 'Requirements, data model, and the simplest architecture that fits.'],
-  ['Build', 'Small, reviewable pieces — front end, API, and mobile together.'],
+  ['Build', 'Small, reviewable pieces: front end, API, and mobile together.'],
   ['Test & deploy', 'Verify, deploy, monitor, and fix what production teaches us.'],
 ];
 
@@ -100,13 +100,13 @@ export default function Home() {
       <section id="top" className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           <motion.div {...fade} className="md:col-span-8">
-            <p className="eyebrow">Olubiyi Isaac Anu — Nigeria · Open to remote</p>
+            <p className="eyebrow">Olubiyi Isaac Anu, Nigeria · Open to remote</p>
             <h1 className="mt-6 font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              I build full-stack products — <span className="italic text-accent">and lead them</span> to production.
+              I build full-stack products, <span className="italic text-accent">and lead them</span> to production.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
               Full-stack software engineer and Product Development Manager at STAX Nigeria.
-              I work across React, Next.js, Node.js, and Flutter — and I’m responsible for
+              I work across React, Next.js, Node.js, and Flutter, and I’m responsible for
               the plan, not just the code.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
@@ -250,7 +250,7 @@ export default function Home() {
               products get hosted and shipped.
             </p>
             <p>
-              Outside STAX I build my own products — StoreOS is live as a demo, and King Ice Quiz is being
+              Outside STAX I build my own products: StoreOS is live as a demo, and King Ice Quiz is being
               rebuilt as an EdTech SaaS. I like systems that are honest about what they do, and
               portfolios that are honest about what’s finished.
             </p>
@@ -277,9 +277,9 @@ export default function Home() {
       {/* Contact */}
       <section id="contact" className="scroll-mt-24 border-t border-ink bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">06 — Contact</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">06: Contact</p>
           <h2 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
-            Have a product to build — or a team that needs one led?
+            Have a product to build, or a team that needs one led?
           </h2>
           <a href="mailto:olubiyiisaacanu@gmail.com" className="mt-9 inline-block break-all font-display text-2xl italic underline decoration-paper/40 underline-offset-8 hover:decoration-paper sm:text-3xl">
             olubiyiisaacanu@gmail.com

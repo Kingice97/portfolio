@@ -64,13 +64,13 @@ const About = () => {
                 </p>
                 <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
                   I work across the full stack with React.js, Next.js, React Native, Flutter,
-                  Node.js, NestJS, and Express.js — building frontend interfaces, backend
+                  Node.js, NestJS, and Express.js, building frontend interfaces, backend
                   services, authentication and authorization systems, role-based access control,
                   and database-driven applications.
                 </p>
                 <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
                   My focus is on clean, maintainable code, solid architecture, clear product
-                  requirements, and reliable, user-focused software — from planning and design
+                  requirements, and reliable, user-focused software, from planning and design
                   through deployment and hosting decisions.
                 </p>
               </div>
@@ -81,14 +81,14 @@ const About = () => {
                   <div className="flex gap-3">
                     <div className="w-1 bg-blue-500 rounded-full" />
                     <div>
-                      <h4 className="font-medium text-slate-900 dark:text-white">N.C.E — Computer Science</h4>
+                      <h4 className="font-medium text-slate-900 dark:text-white">N.C.E in Computer Science</h4>
                       <p className="text-sm text-slate-500 dark:text-slate-400">Federal College of Education, Abeokuta</p>
                     </div>
                   </div>
                   <div className="flex gap-3">
                     <div className="w-1 bg-indigo-500 rounded-full" />
                     <div>
-                      <h4 className="font-medium text-slate-900 dark:text-white">Diploma — Software Engineering</h4>
+                      <h4 className="font-medium text-slate-900 dark:text-white">Diploma in Software Engineering</h4>
                       <p className="text-sm text-slate-500 dark:text-slate-400">SQI College of ICT, Abeokuta</p>
                     </div>
                   </div>
