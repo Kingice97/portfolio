@@ -25,6 +25,8 @@ const work = [
     kind: 'Multi-store management platform · Live',
     body: 'A working platform for running more than one store from one place: inventory, sales records, role-based access, and media handling. I built the React front end and the Node/Express API behind it, with JWT authentication, Redis, and Cloudinary — then deployed it and kept it running.',
     stack: 'React · Tailwind CSS · Node.js · Express · MongoDB · JWT/RBAC · Redis · Cloudinary · Vercel · Render',
+    image: 'https://kingice-storeos.vercel.app/screenshots/dashboard.png',
+    imageAlt: 'KingIce StoreOS dashboard with revenue analytics and store overview',
     links: [
       ['Visit live site', 'https://kingice-storeos.vercel.app'],
       ['GitHub', 'https://github.com/Kingice97/kingice-storeos'],
@@ -160,6 +162,9 @@ export default function Home() {
               </div>
               <div className="md:col-span-7">
                 <p className="max-w-2xl leading-relaxed text-muted">{p.body}</p>
+                {p.image && (
+                  <img src={p.image} alt={p.imageAlt} loading="lazy" className="mt-6 w-full border border-ink" />
+                )}
                 <p className="mt-4 font-mono text-xs leading-relaxed text-ink">{p.stack}</p>
                 {p.links.length > 0 && (
                   <p className="mt-5 flex flex-wrap gap-6">
