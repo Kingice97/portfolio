@@ -50,7 +50,7 @@ const About = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
           title="About Me"
-          subtitle="Software engineer focused on building reliable, scalable software"
+          subtitle="Full-stack engineer and product development manager building reliable software"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
@@ -58,9 +58,9 @@ const About = () => {
             <div className="space-y-6">
               <div className="prose prose-slate dark:prose-invert max-w-none">
                 <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                  I'm a Software Engineer with practical experience designing, developing, and
-                  deploying scalable web and mobile applications using modern JavaScript and
-                  TypeScript technologies.
+                  I'm a Full-Stack Software Engineer and Product Development Manager at
+                  STAX Nigeria, where I lead product development, oversee engineering delivery,
+                  and remain hands-on with implementation and integration.
                 </p>
                 <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
                   I work across the full stack with React.js, Next.js, React Native, Flutter,
@@ -69,9 +69,9 @@ const About = () => {
                   and database-driven applications.
                 </p>
                 <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                  My focus is on clean, maintainable code, solid architecture, and building
-                  reliable, user-focused software. I'm a quick learner with strong problem-solving
-                  skills and a commitment to continuous improvement.
+                  My focus is on clean, maintainable code, solid architecture, clear product
+                  requirements, and reliable, user-focused software — from planning and design
+                  through deployment and hosting decisions.
                 </p>
               </div>
 

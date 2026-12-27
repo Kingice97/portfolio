@@ -9,22 +9,27 @@ import FadeIn from '../animations/FadeIn';
 const Resume = () => {
   const experience = [
     {
+      title: "Product Development Manager",
+      company: "STAX Nigeria Limited · Full-time, Remote",
+      period: "Oct 2026 — Present",
+      description: [
+        "Promoted from Software Developer (Jul–Sep 2026) after completing probation.",
+        "Lead product development and oversee engineering delivery across STAX products, including work being built by another software engineer, while remaining hands-on with implementation and integration.",
+        "Own product and technical planning for KitCheck (later renamed Chefteen), including requirements, dashboard/KPI planning, mobile UI refinement against Figma designs, backend integration, and production hosting recommendations.",
+        "Contribute to StoreBook product and technical planning, including the technical project plan/SRS, inventory-section design guidance, and subscription pricing discussions.",
+        "Prepare product-development work plans, including the department's 2027 work plan, and participate in management planning."
+      ]
+    },
+    {
       title: "Full Stack Developer",
       company: "Freelance & Personal Projects",
       period: "2025 — Present",
       description: [
-        "Developed modern web applications using React.js, Next.js, and other JavaScript technologies.",
-        "Developed dynamic frontend interfaces with React and responsive, mobile-first design principles.",
-        "Built and integrated RESTful APIs using Node.js, Express.js, and NestJS.",
-        "Worked with relational and NoSQL databases, including PostgreSQL and MongoDB.",
-        "Implemented Redis for caching and performance optimization in backend applications.",
-        "Implemented authentication, authorization, role-based access control, and application security features.",
-        "Developed and integrated backend services with web and mobile frontend applications.",
-        "Delivered custom web solutions for clients by translating business requirements into responsive, scalable, and user-friendly web applications.",
-        "Developed client projects including e-commerce platforms, landing pages, and business web applications tailored to specific business needs.",
-        "Deployed production-ready applications using Vercel and Render.",
-        "Used Git and GitHub for version control, code management, and collaborative development.",
-        "Tested, debugged, and optimized applications to improve performance, reliability, and user experience."
+        "Build responsive web applications with React, Next.js, TypeScript, Tailwind CSS, and mobile-first design.",
+        "Develop and integrate REST APIs with Node.js, Express.js, and NestJS; implement JWT authentication, authorization, and RBAC.",
+        "Work with PostgreSQL, MongoDB, MySQL, Redis, Mongoose, and Cloudinary for data, caching, and media workflows.",
+        "Translate client and business requirements into e-commerce, landing-page, and business web applications.",
+        "Deploy and maintain production-ready apps on Vercel and Render; use Git/GitHub, testing, debugging, and performance optimization."
       ]
     }
   ];

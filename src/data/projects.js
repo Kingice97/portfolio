@@ -2,7 +2,7 @@ export const projects = [
   {
     id: 1,
     title: "KingIce StoreOS",
-    description: "Enterprise multi-store management SaaS platform for managing multiple stores, inventory, sales, analytics, and operational workflows.",
+    description: "Multi-store management SaaS platform for inventory, sales, analytics, and operational workflows across branches.",
     features: [
       "Multi-store management system",
       "Role-based authentication & permissions (RBAC)",
@@ -24,7 +24,7 @@ export const projects = [
   {
     id: 2,
     title: "King Ice Quiz",
-    description: "Full-stack interactive quiz and communication platform with real-time chat, multiplayer engagement, and dynamic user experiences.",
+    description: "EdTech SaaS originally built at SQI College of ICT and now being rebuilt for educators, learners, and institutions. Public access is temporarily paused during redevelopment.",
     features: [
       "Interactive quiz system",
       "Real-time chat functionality",
@@ -38,8 +38,8 @@ export const projects = [
       "Backend API integration"
     ],
     tech: ["React.js", "CSS3", "Node.js", "Express.js", "MongoDB", "JWT", "Cloudinary", "Vercel", "Render"],
-    liveLink: "https://king-ice-quiz.vercel.app",
-    github: "https://github.com/Kingice97/King-Ice-Quiz",
+    status: "Redevelopment in progress",
+    statusNote: "Public access is temporarily paused while the next-generation release is finalized. The source repository is private during redevelopment.",
     gradient: "from-emerald-500 via-teal-500 to-cyan-500",
     icon: "🎮"
   }

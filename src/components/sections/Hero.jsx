@@ -41,7 +41,7 @@ const Hero = () => {
 
             <FadeIn delay={0.3}>
               <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 font-medium tracking-wider uppercase mb-3 md:mb-4">
-                Software Engineer • Full-Stack & Mobile Developer
+                Full-Stack Software Engineer • Product Development Manager
               </p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-6 tracking-tight">
                 <span className="block text-slate-900 dark:text-white">
@@ -55,9 +55,9 @@ const Hero = () => {
 
             <FadeIn delay={0.4}>
               <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 mb-8 md:mb-10 leading-relaxed">
-                I design, develop, and deploy scalable web and mobile applications using
-                React, Next.js, React Native, Flutter, Node.js, NestJS, and TypeScript.
-                Focused on clean architecture, performance, and reliable user experiences.
+                I build and oversee web and mobile products at STAX Nigeria, translating
+                requirements into technical plans and working software with React, Next.js,
+                React Native, Flutter, Node.js, NestJS, and TypeScript.
               </p>
             </FadeIn>
 
@@ -78,13 +78,13 @@ const Hero = () => {
             <FadeIn delay={0.6}>
               <div className="flex items-center justify-center lg:justify-start gap-4 md:gap-8 text-xs md:text-sm text-slate-500 dark:text-slate-400">
                 <div className="text-center">
-                  <div className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">3+</div>
-                  <div className="whitespace-nowrap">Years Exp.</div>
+                  <div className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">2</div>
+                  <div className="whitespace-nowrap">STAX Products</div>
                 </div>
                 <div className="w-px h-8 md:h-10 bg-slate-200 dark:bg-slate-700" />
                 <div className="text-center">
-                  <div className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">10+</div>
-                  <div className="whitespace-nowrap">Projects</div>
+                  <div className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">Full-Stack</div>
+                  <div className="whitespace-nowrap">Web & Mobile</div>
                 </div>
                 <div className="w-px h-8 md:h-10 bg-slate-200 dark:bg-slate-700" />
                 <div className="text-center">

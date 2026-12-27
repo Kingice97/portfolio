@@ -9,8 +9,8 @@ const Projects = () => {
     {
       id: 1,
       title: "KingIce StoreOS",
-      type: "Enterprise SaaS Platform",
-      description: "A production-grade enterprise retail management platform for managing multiple stores, inventory, sales, analytics, and operational workflows.",
+      type: "Multi-Store SaaS Platform",
+      description: "A multi-store retail management platform for inventory, sales, analytics, and operational workflows across branches.",
       features: [
         "Multi-store management system",
         "Role-based authentication & permissions (RBAC)",
@@ -31,8 +31,8 @@ const Projects = () => {
     {
       id: 2,
       title: "King Ice Quiz",
-      type: "Interactive Platform",
-      description: "A full-stack interactive quiz and communication platform with real-time chat, multiplayer engagement, and dynamic user experiences.",
+      type: "EdTech SaaS • Redevelopment in Progress",
+      description: "Originally built while studying at SQI College of ICT and used by learners at the time, King Ice Quiz is now being rebuilt as a SaaS product for educators, learners, and institutions with new features and designs.",
       features: [
         "Interactive quiz system",
         "Real-time chat functionality",
@@ -40,13 +40,12 @@ const Projects = () => {
         "Dashboard interface",
         "Dynamic question rendering",
         "Score tracking system",
-        "User interaction features",
+        "SaaS redevelopment for educators and learners",
         "Mobile responsive design"
       ],
       tech: ["React.js", "CSS3", "Node.js", "Express.js", "MongoDB", "JWT", "Redis", "Cloudinary"],
       deployment: ["Vercel", "Render"],
-      liveLink: "https://king-ice-quiz.vercel.app",
-      github: "https://github.com/Kingice97/King-Ice-Quiz",
+      statusNote: "We are advancing King Ice Quiz. Public access is temporarily paused while we finalize our next-generation release for learners, educators, and institutions. The source repository is private during redevelopment.",
       gradient: "from-emerald-600 via-teal-700 to-cyan-800"
     }
   ];
@@ -56,7 +55,7 @@ const Projects = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle 
           title="Featured Projects" 
-          subtitle="Production-grade applications I've built and deployed"
+          subtitle="Selected products and platforms I've built, led, and continue to improve"
         />
 
         <div className="space-y-12 lg:space-y-16">
@@ -128,27 +127,40 @@ const Projects = () => {
                       ))}
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-slate-200 dark:border-slate-700">
-                      <Button
-                        variant="primary"
-                        icon={ExternalLink}
-                        href={project.liveLink}
-                        className="flex-1"
-                      >
-                        <span className="flex items-center gap-2">
-                          Live Demo
-                          <ArrowUpRight className="w-4 h-4" />
-                        </span>
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        icon={Github}
-                        href={project.github}
-                        className="flex-1"
-                      >
-                        View Source
-                      </Button>
-                    </div>
+                    {project.statusNote ? (
+                      <div className="pt-6 border-t border-slate-200 dark:border-slate-700">
+                        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm leading-relaxed text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-100">
+                          <span className="font-semibold">Product update: </span>
+                          {project.statusNote}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-slate-200 dark:border-slate-700">
+                        {project.liveLink && (
+                          <Button
+                            variant="primary"
+                            icon={ExternalLink}
+                            href={project.liveLink}
+                            className="flex-1"
+                          >
+                            <span className="flex items-center gap-2">
+                              Live Demo
+                              <ArrowUpRight className="w-4 h-4" />
+                            </span>
+                          </Button>
+                        )}
+                        {project.github && (
+                          <Button
+                            variant="secondary"
+                            icon={Github}
+                            href={project.github}
+                            className="flex-1"
+                          >
+                            View Source
+                          </Button>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

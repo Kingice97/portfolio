@@ -65,7 +65,7 @@ const Experience = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle 
           title="Experience" 
-          subtitle="What I bring to the table as a Software Engineer"
+          subtitle="What I bring to the table as an engineer and product development manager"
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
@@ -108,21 +108,21 @@ const Experience = () => {
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500" />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 text-center">
               <div>
-                <div className="text-3xl md:text-4xl font-bold gradient-text mb-2">3+</div>
+                <div className="text-3xl md:text-4xl font-bold gradient-text mb-2">2</div>
                 <div className="text-sm text-slate-600 dark:text-slate-400">
-                  Years of Experience
+                  STAX Products Led
                 </div>
               </div>
               <div>
                 <div className="text-3xl md:text-4xl font-bold gradient-text mb-2">20+</div>
                 <div className="text-sm text-slate-600 dark:text-slate-400">
-                  Technologies Mastered
+                  Technologies Used
                 </div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-bold gradient-text mb-2">100%</div>
+                <div className="text-3xl md:text-4xl font-bold gradient-text mb-2">Remote</div>
                 <div className="text-sm text-slate-600 dark:text-slate-400">
-                  Client Satisfaction
+                  Nigeria-Based Collaboration
                 </div>
               </div>
             </div>

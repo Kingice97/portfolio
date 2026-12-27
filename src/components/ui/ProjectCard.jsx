@@ -106,7 +106,7 @@ const ProjectCard = ({ project, index = 0 }) => {
             {[
               { label: 'Tech Stack', value: project.tech.length },
               { label: 'Features', value: project.features.length },
-              { label: 'Status', value: 'Live' },
+              { label: 'Status', value: project.status || 'Live' },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="text-lg font-bold gradient-text">{stat.value}</div>
@@ -115,17 +115,28 @@ const ProjectCard = ({ project, index = 0 }) => {
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Button variant="primary" icon={ExternalLink} href={project.liveLink} className="flex-1">
-              <span className="flex items-center gap-2">
-                Live Demo
-                <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
-              </span>
-            </Button>
-            <Button variant="secondary" icon={Github} href={project.github} className="flex-1">
-              Source Code
-            </Button>
-          </div>
+          {project.statusNote ? (
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm leading-relaxed text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-100">
+              <span className="font-semibold">Product update: </span>
+              {project.statusNote}
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row gap-3">
+              {project.liveLink && (
+                <Button variant="primary" icon={ExternalLink} href={project.liveLink} className="flex-1">
+                  <span className="flex items-center gap-2">
+                    Live Demo
+                    <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
+                  </span>
+                </Button>
+              )}
+              {project.github && (
+                <Button variant="secondary" icon={Github} href={project.github} className="flex-1">
+                  Source Code
+                </Button>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
