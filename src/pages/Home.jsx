@@ -22,8 +22,8 @@ const work = [
   {
     no: '01',
     name: 'KingIce StoreOS',
-    kind: 'Multi-store management platform · Live',
-    body: 'A working platform for running more than one store from one place: inventory, sales records, role-based access, and media handling. I built the React front end and the Node/Express API behind it, with JWT authentication, Redis, and Cloudinary — then deployed it and kept it running.',
+    kind: 'Multi-store management platform · Live demo',
+    body: 'A self-built platform for running more than one store from one place: inventory, POS sales, expenses, debtors, analytics, and role-based access. I built it to test myself end to end — React front end, Node/Express API, JWT authentication, Redis, and Cloudinary — and deployed it with demo data so interviewers can explore it.',
     stack: 'React · Tailwind CSS · Node.js · Express · MongoDB · JWT/RBAC · Redis · Cloudinary · Vercel · Render',
     image: 'https://kingice-storeos.vercel.app/screenshots/dashboard.png',
     imageAlt: 'KingIce StoreOS dashboard with revenue analytics and store overview',
@@ -137,7 +137,7 @@ export default function Home() {
         <dl className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {[
             ['Now', 'Product Development Manager, STAX Nigeria'],
-            ['Live product', 'KingIce StoreOS, deployed and running'],
+            ['Live demo', 'KingIce StoreOS, deployed with demo data'],
             ['In build', 'Chefteen & StoreBook at STAX'],
             ['Core stack', 'React · Next.js · Node · Flutter'],
           ].map(([k, v], i) => (
@@ -250,7 +250,7 @@ export default function Home() {
               products get hosted and shipped.
             </p>
             <p>
-              Outside STAX I build my own products — StoreOS is live, and King Ice Quiz is being
+              Outside STAX I build my own products — StoreOS is live as a demo, and King Ice Quiz is being
               rebuilt as an EdTech SaaS. I like systems that are honest about what they do, and
               portfolios that are honest about what’s finished.
             </p>
