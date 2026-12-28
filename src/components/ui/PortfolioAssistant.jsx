@@ -36,8 +36,11 @@ const questions = [
     id: 'time',
     question: 'How long does it take?',
     answer: [
-      'A website refresh usually takes 7 to 10 working days. A fuller business website takes about 2 to 3 weeks.',
-      'Custom systems and mobile apps are scoped first, then I give you a clear timeline before we start.',
+      'Google Business Profile setup: usually 2 to 5 working days. Verification timing depends on Google.',
+      'Website refresh: 7 to 10 working days.',
+      'Fuller business website with forms: about 2 to 3 weeks.',
+      'E-commerce, custom system, or mobile app: scoped first, with a clear timeline before we start. Often 4 weeks or more, depending on features.',
+      'Timeline starts when content, photos, and access are ready. You get progress updates along the way, no disappearing.',
     ],
     related: ['price', 'start'],
   },
