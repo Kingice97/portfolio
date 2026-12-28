@@ -27,8 +27,8 @@ const questions = [
     id: 'price',
     question: 'How much does a website cost?',
     answer: [
-      'Pricing depends on scope. As a guide, a website refresh starts from NGN 350,000. A fuller business website with forms or booking starts from NGN 650,000.',
-      'A custom system or dashboard starts from NGN 1,200,000 after scoping. Your final quote comes after a short call, so you only pay for what you need.',
+      'Pricing depends on scope, features, timeline, and content readiness. A simple website refresh costs less than a full admissions website, an e-commerce store, or a custom system.',
+      'The best next step is a short WhatsApp chat to understand what you need. Then I will give you a clear quote with no obligation, so you only pay for what your business actually needs.',
     ],
     related: ['time', 'start'],
   },
