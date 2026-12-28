@@ -87,7 +87,10 @@ const questions = [
       'Yes. KingIce StoreOS is a self-built multi-store platform I created to prove end to end engineering.',
       'It is a live demo with demo data, with POS, inventory, analytics, and role-based access. You can explore it safely.',
     ],
-    link: { label: 'Open StoreOS demo', href: STOREOS_URL },
+    links: [
+      { label: 'Read the case study', href: '/storeos-case-study' },
+      { label: 'Open StoreOS demo', href: STOREOS_URL },
+    ],
     related: ['dashboard', 'services'],
   },
   {
@@ -236,16 +239,20 @@ export default function PortfolioAssistant() {
                   ))}
                 </div>
 
-                {selected.link && (
-                  <a
-                    href={selected.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 bg-ink px-4 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent"
-                  >
-                    {selected.link.label}
-                    <ExternalLink size={16} aria-hidden />
-                  </a>
+                {selected.links && (
+                  <div className="mt-5 flex flex-wrap gap-2.5">
+                    {selected.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        {...(link.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                        className="inline-flex items-center gap-2 bg-ink px-4 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent"
+                      >
+                        {link.label}
+                        <ExternalLink size={16} aria-hidden />
+                      </a>
+                    ))}
+                  </div>
                 )}
 
                 <div className="mt-8 border-t border-line pt-5">

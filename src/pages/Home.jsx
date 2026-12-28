@@ -28,6 +28,7 @@ const work = [
     image: 'https://kingice-storeos.vercel.app/screenshots/dashboard.png',
     imageAlt: 'KingIce StoreOS dashboard with revenue analytics and store overview',
     links: [
+      ['Read case study', '/storeos-case-study'],
       ['Visit live site', 'https://kingice-storeos.vercel.app'],
       ['GitHub', 'https://github.com/Kingice97/kingice-storeos'],
     ],
@@ -178,7 +179,7 @@ export default function Home() {
                 {p.links.length > 0 && (
                   <p className="mt-5 flex flex-wrap gap-6">
                     {p.links.map(([label, href]) => (
-                      <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em]">
+                      <a key={href} href={href} {...(href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="link-underline inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em]">
                         {label} <ArrowUpRight size={14} aria-hidden />
                       </a>
                     ))}

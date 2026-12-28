@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const links = [
-  ['Work', '#work'],
-  ['What I do', '#services'],
-  ['Experience', '#experience'],
-  ['About', '#about'],
-  ['Contact', '#contact'],
+  ['Work', '/#work'],
+  ['What I do', '/#services'],
+  ['Experience', '/#experience'],
+  ['About', '/#about'],
+  ['Contact', '/#contact'],
 ];
 
 export default function Navbar() {
@@ -14,7 +14,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-sm">
       <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <a href="#top" className="font-display text-lg font-semibold tracking-tight">Olubiyi Isaac Anu</a>
+        <a href="/" className="font-display text-lg font-semibold tracking-tight">Olubiyi Isaac Anu</a>
         <ul className="hidden items-center gap-7 md:flex">
           {links.map(([label, href]) => (
             <li key={href}><a href={href} className="font-mono text-xs uppercase tracking-[0.18em] text-muted hover:text-accent">{label}</a></li>
