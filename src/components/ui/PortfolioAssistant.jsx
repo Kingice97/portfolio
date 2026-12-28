@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MessageCircle, Send, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, MessageCircle, X } from 'lucide-react';
 
 const WHATSAPP_URL = 'https://wa.me/2348145659286?text=Hello%20Olubiyi%2C%20I%20saw%20your%20portfolio%20and%20I%20need%20help%20with%20a%20website%20or%20app.';
 const EMAIL_URL = 'mailto:olubiyiisaacanu@gmail.com?subject=Website%20or%20app%20enquiry';
+const STOREOS_URL = 'https://kingice-storeos.vercel.app';
 
 function WhatsAppIcon() {
   return (
@@ -12,65 +13,113 @@ function WhatsAppIcon() {
   );
 }
 
-const quickQuestions = [
-  'What services do you offer?',
-  'How much does a website cost?',
-  'How long does it take?',
-  'Can you redesign my existing website?',
-  'Do you set up Google Business Profile?',
-  'How do I start?',
+const questions = [
+  {
+    id: 'services',
+    question: 'What services do you offer?',
+    answer: [
+      'I build business websites and redesigns, e-commerce stores, web applications and dashboards, mobile apps, and backend APIs.',
+      'I also set up Google Business Profiles and lead product planning from idea to launch.',
+    ],
+    related: ['price', 'start'],
+  },
+  {
+    id: 'price',
+    question: 'How much does a website cost?',
+    answer: [
+      'Pricing depends on scope. As a guide, a website refresh starts from NGN 350,000. A fuller business website with forms or booking starts from NGN 650,000.',
+      'A custom system or dashboard starts from NGN 1,200,000 after scoping. Your final quote comes after a short call, so you only pay for what you need.',
+    ],
+    related: ['time', 'start'],
+  },
+  {
+    id: 'time',
+    question: 'How long does it take?',
+    answer: [
+      'A website refresh usually takes 7 to 10 working days. A fuller business website takes about 2 to 3 weeks.',
+      'Custom systems and mobile apps are scoped first, then I give you a clear timeline before we start.',
+    ],
+    related: ['price', 'start'],
+  },
+  {
+    id: 'redesign',
+    question: 'Can you redesign my existing website?',
+    answer: [
+      'Yes. Redesigns and upgrades are a core part of my work.',
+      'I can keep what already works, fix what confuses customers, and add missing pieces like booking, enquiry forms, payments, or WhatsApp handoff.',
+    ],
+    related: ['price', 'google'],
+  },
+  {
+    id: 'google',
+    question: 'Do you set up Google Business Profile?',
+    answer: [
+      'Yes. I set up and optimise Google Business Profiles with your location, photos, opening hours, and contact details.',
+      'I also connect it to your website and WhatsApp, so customers searching on Google can find and trust your business.',
+    ],
+    related: ['services', 'start'],
+  },
+  {
+    id: 'mobile',
+    question: 'Can you build a mobile app?',
+    answer: [
+      'Yes. I build mobile apps with Flutter and React Native, including backend integration, authentication, and release preparation.',
+      'We scope the core features first, so the first version stays focused and useful.',
+    ],
+    related: ['dashboard', 'price'],
+  },
+  {
+    id: 'dashboard',
+    question: 'Can you build a dashboard or business system?',
+    answer: [
+      'Yes. Dashboards and business systems are a strength. I build tools for sales, inventory, bookings, staff roles, reports, and daily operations.',
+      'KingIce StoreOS is my live demo with POS, inventory, debtors, expenses, analytics, and staff roles, using demo data.',
+    ],
+    related: ['storeos', 'start'],
+  },
+  {
+    id: 'storeos',
+    question: 'Can I see the StoreOS demo?',
+    answer: [
+      'Yes. KingIce StoreOS is a self-built multi-store platform I created to prove end to end engineering.',
+      'It is a live demo with demo data, with POS, inventory, analytics, and role-based access. You can explore it safely.',
+    ],
+    link: { label: 'Open StoreOS demo', href: STOREOS_URL },
+    related: ['dashboard', 'services'],
+  },
+  {
+    id: 'start',
+    question: 'How do I start?',
+    answer: [
+      'Simple. Send me a WhatsApp message or email with what your business does and what you need.',
+      'We do a short call, I confirm scope, price, and timeline in writing, then we start with a 50 percent deposit.',
+    ],
+    related: ['price', 'services'],
+  },
 ];
 
-const answers = {
-  services: 'I build business websites and redesigns, e-commerce stores, web applications and dashboards, mobile apps, backend APIs, and I set up Google Business Profiles so customers can find your business on Google. I also lead product planning from idea to launch.',
-  price: 'Pricing depends on scope. As a guide, a website refresh starts from NGN 350,000, a fuller business website with forms or booking starts from NGN 650,000, and a custom system or dashboard starts from NGN 1,200,000 after scoping. Your final quote comes after a short call, so you only pay for what you need.',
-  time: 'A website refresh usually takes 7 to 10 working days. A fuller business website takes about 2 to 3 weeks. Custom systems and mobile apps are scoped first, then I give you a clear timeline before we start.',
-  redesign: 'Yes. Redesigns and upgrades are a core part of my work. I can keep what already works, fix what confuses customers, and add missing pieces like booking, enquiry forms, payments, or WhatsApp handoff.',
-  google: 'Yes. I set up and optimise Google Business Profiles with your location, photos, opening hours, contact details, and website and WhatsApp links, so customers searching on Google can find and trust your business.',
-  start: 'Simple. Send me a WhatsApp message or email with what your business does and what you need. We do a short call, I confirm scope, price, and timeline in writing, then we start with a 50 percent deposit.',
-  mobile: 'Yes, I build mobile apps with Flutter and React Native, including backend integration, authentication, and release preparation.',
-  dashboard: 'Yes. Dashboards and business systems are a strength. KingIce StoreOS is my live demo with POS, inventory, debtors, expenses, analytics, and staff roles. It uses demo data, so you can explore it safely.',
-  storeos: 'KingIce StoreOS is a self-built multi-store platform I created to prove end to end engineering. It is a live demo with demo data at kingice-storeos.vercel.app, with POS, inventory, analytics, and role-based access.',
-  contact: 'You can reach Olubiyi on WhatsApp at +234 814 565 9286 or by email at olubiyiisaacanu@gmail.com. The buttons below open both options.',
-  portfolio: 'You are on the portfolio. Selected work is in the Work section, services are under What I do, and the contact section is at the bottom. KingIce StoreOS is the live demo to try first.',
-  ecommerce: 'Yes. I build e-commerce stores with product pages, cart, checkout, payment integration, order management, and WhatsApp handoff for customers who prefer to chat.',
-  fallback: 'I can help with services, pricing, timelines, redesigns, Google Business Profile, mobile apps, and dashboards. For anything specific to your business, WhatsApp Olubiyi directly and he will reply personally.',
-};
-
-function answerFor(text) {
-  const q = text.toLowerCase();
-  if (/(price|cost|charge|how much|budget|fee)/.test(q)) return answers.price;
-  if (/(how long|timeline|duration|when|take)/.test(q)) return answers.time;
-  if (/(redesign|existing|upgrade|improve|fix my|old website)/.test(q)) return answers.redesign;
-  if (/(google|business profile|maps|search)/.test(q)) return answers.google;
-  if (/(storeos|kingice|demo)/.test(q)) return answers.storeos;
-  if (/(dashboard|system|pos|inventory|admin)/.test(q)) return answers.dashboard;
-  if (/(mobile|flutter|android|ios|phone app)/.test(q)) return answers.mobile;
-  if (/(ecommerce|e-commerce|online store|shop|sell online)/.test(q)) return answers.ecommerce;
-  if (/(start|begin|hire|work with|process)/.test(q)) return answers.start;
-  if (/(contact|whatsapp|email|call|reach)/.test(q)) return answers.contact;
-  if (/(portfolio|work|project|example)/.test(q)) return answers.portfolio;
-  if (/(service|offer|do you do|build|website|app)/.test(q)) return answers.services;
-  return answers.fallback;
-}
+const questionById = Object.fromEntries(questions.map((item) => [item.id, item]));
 
 export default function PortfolioAssistant() {
   const [open, setOpen] = useState(false);
-  const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([
-    { from: 'assistant', text: 'Hello, I am the Portfolio Assistant. Ask about services, pricing, timelines, or tap a question below.' },
-  ]);
-  const panelRef = useRef(null);
-  const inputRef = useRef(null);
-  const listRef = useRef(null);
+  const [selectedId, setSelectedId] = useState(null);
+  const scrollRef = useRef(null);
+  const closeRef = useRef(null);
+  const selected = selectedId ? questionById[selectedId] : null;
 
   useEffect(() => {
-    if (open && inputRef.current) inputRef.current.focus();
+    if (!open) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    if (closeRef.current) closeRef.current.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
   }, [open]);
 
   useEffect(() => {
-    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
-  }, [messages, open]);
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [selectedId, open]);
 
   useEffect(() => {
     function onKey(event) {
@@ -80,136 +129,168 @@ export default function PortfolioAssistant() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  function ask(question) {
-    const clean = question.trim();
-    if (!clean) return;
-    setMessages((prev) => [
-      ...prev,
-      { from: 'user', text: clean },
-      { from: 'assistant', text: answerFor(clean) },
-    ]);
-    setInput('');
+  function closePanel() {
+    setOpen(false);
+    setSelectedId(null);
   }
 
   return (
     <>
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Olubiyi on WhatsApp"
-        className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[60] flex h-14 items-center gap-0 rounded-full bg-[#25D366] px-4 text-white shadow-[0_10px_30px_rgba(22,19,14,0.28)] transition-all hover:bg-[#1ebe5b] focus-visible:ring-[#25D366] sm:right-7"
-      >
-        <WhatsAppIcon />
-        <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">
-          Chat on WhatsApp
-        </span>
-      </a>
+      {!open && (
+        <>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Olubiyi on WhatsApp"
+            className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[60] flex h-14 items-center gap-0 rounded-full bg-[#25D366] px-4 text-white shadow-[0_10px_30px_rgba(22,19,14,0.28)] transition-all hover:bg-[#1ebe5b] focus-visible:ring-[#25D366] sm:right-7"
+          >
+            <WhatsAppIcon />
+            <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">
+              Chat on WhatsApp
+            </span>
+          </a>
 
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-controls="portfolio-assistant-panel"
-        aria-label="Ask about my services"
-        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-[60] flex h-14 items-center gap-2 rounded-full border border-ink bg-paper px-4 text-ink shadow-[0_10px_30px_rgba(22,19,14,0.22)] transition-colors hover:bg-accent hover:text-paper sm:left-7"
-      >
-        <MessageCircle size={22} aria-hidden />
-        <span className="hidden text-sm font-semibold sm:inline">Ask about my services</span>
-        <span className="text-sm font-semibold sm:hidden">Ask me</span>
-      </button>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-expanded={open}
+            aria-controls="portfolio-assistant-panel"
+            aria-label="Ask about my services"
+            className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-[60] flex h-14 items-center gap-2 rounded-full border border-ink bg-paper px-4 text-ink shadow-[0_10px_30px_rgba(22,19,14,0.22)] transition-colors hover:bg-accent hover:text-paper sm:left-7"
+          >
+            <MessageCircle size={22} aria-hidden />
+            <span className="hidden text-sm font-semibold sm:inline">Ask about my services</span>
+            <span className="text-sm font-semibold sm:hidden">Ask me</span>
+          </button>
+        </>
+      )}
 
       {open && (
         <section
           id="portfolio-assistant-panel"
-          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
           aria-label="Portfolio Assistant"
-          className="fixed bottom-24 left-4 z-[61] flex max-h-[min(620px,calc(100dvh-8rem))] w-[min(92vw,380px)] flex-col overflow-hidden border border-ink bg-paper shadow-[8px_8px_0_#1E4D3B] sm:left-7"
+          className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[70] flex flex-col overflow-hidden border border-ink bg-paper shadow-[8px_8px_0_#1E4D3B] sm:bottom-7 sm:left-7 sm:right-auto sm:top-auto sm:h-[min(640px,calc(100dvh-3.5rem))] sm:w-[400px]"
         >
-          <header className="flex items-start justify-between gap-4 bg-accent px-5 py-4 text-paper">
+          <header className="flex shrink-0 items-start justify-between gap-4 bg-accent px-5 py-4 text-paper">
             <div>
               <h2 className="font-display text-xl font-medium leading-tight">Portfolio Assistant</h2>
-              <p className="mt-1 text-xs text-paper/80">Quick answers about services and pricing.</p>
+              <p className="mt-1 text-xs text-paper/80">Tap a question to see the answer.</p>
             </div>
             <button
+              ref={closeRef}
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={closePanel}
               aria-label="Close Portfolio Assistant"
-              className="rounded-full p-1 text-paper hover:bg-paper/15 focus-visible:ring-paper"
+              className="shrink-0 rounded-full p-1.5 text-paper hover:bg-paper/15 focus-visible:ring-paper"
             >
-              <X size={20} aria-hidden />
+              <X size={22} aria-hidden />
             </button>
           </header>
 
-          <div ref={listRef} className="min-h-[180px] flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
-            {messages.map((message, index) => (
-              <div key={index} className={message.from === 'user' ? 'flex justify-end' : 'flex justify-start'}>
-                <p className={message.from === 'user'
-                  ? 'max-w-[85%] bg-ink px-3.5 py-2.5 text-sm leading-relaxed text-paper'
-                  : 'max-w-[88%] border border-line bg-white/60 px-3.5 py-2.5 text-sm leading-relaxed text-ink'}>
-                  {message.text}
+          <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5" aria-live="polite">
+            {!selected ? (
+              <div>
+                <p className="text-[15px] leading-relaxed text-ink">
+                  Hello, I am the Portfolio Assistant. Choose a question below and I will show you a clear answer.
                 </p>
+                <div className="mt-5 space-y-2.5">
+                  {questions.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setSelectedId(item.id)}
+                      className="flex w-full items-center justify-between gap-3 border border-line bg-white/60 px-4 py-3.5 text-left text-sm font-medium leading-snug text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper"
+                    >
+                      <span>{item.question}</span>
+                      <ArrowRight size={17} className="shrink-0" aria-hidden />
+                    </button>
+                  ))}
+                </div>
               </div>
-            ))}
+            ) : (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(null)}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accentdark"
+                >
+                  <ArrowLeft size={17} aria-hidden />
+                  Back to questions
+                </button>
+
+                <h3 className="mt-5 font-display text-2xl font-medium leading-tight text-ink">
+                  {selected.question}
+                </h3>
+
+                <div className="mt-4 space-y-3.5">
+                  {selected.answer.map((paragraph) => (
+                    <p key={paragraph} className="text-[15px] leading-relaxed text-ink">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+                {selected.link && (
+                  <a
+                    href={selected.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-2 bg-ink px-4 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent"
+                  >
+                    {selected.link.label}
+                    <ExternalLink size={16} aria-hidden />
+                  </a>
+                )}
+
+                <div className="mt-8 border-t border-line pt-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                    Related questions
+                  </p>
+                  <div className="mt-3 space-y-2.5">
+                    {selected.related.map((relatedId) => {
+                      const related = questionById[relatedId];
+                      return (
+                        <button
+                          key={related.id}
+                          type="button"
+                          onClick={() => setSelectedId(related.id)}
+                          className="flex w-full items-center justify-between gap-3 border border-line bg-white/60 px-4 py-3 text-left text-sm font-medium leading-snug text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper"
+                        >
+                          <span>{related.question}</span>
+                          <ArrowRight size={17} className="shrink-0" aria-hidden />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
-          <div className="border-t border-line px-4 py-3">
-            <div className="flex flex-wrap gap-2">
-              {quickQuestions.map((question) => (
-                <button
-                  key={question}
-                  type="button"
-                  onClick={() => ask(question)}
-                  className="border border-accent px-2.5 py-1.5 text-left text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-paper"
-                >
-                  {question}
-                </button>
-              ))}
-            </div>
-
-            <form
-              className="mt-3 flex gap-2"
-              onSubmit={(event) => {
-                event.preventDefault();
-                ask(input);
-              }}
-            >
-              <label htmlFor="portfolio-assistant-input" className="sr-only">Ask a question</label>
-              <input
-                id="portfolio-assistant-input"
-                ref={inputRef}
-                value={input}
-                onChange={(event) => setInput(event.target.value)}
-                placeholder="Ask about price, time, redesign..."
-                className="min-w-0 flex-1 border border-line bg-white/70 px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Send question"
-                className="flex items-center gap-1 bg-accent px-3.5 py-2.5 text-sm font-semibold text-paper hover:bg-accentdark"
-              >
-                <Send size={16} aria-hidden />
-                <span className="hidden sm:inline">Ask</span>
-              </button>
-            </form>
-
-            <div className="mt-3 grid grid-cols-2 gap-2">
+          <footer className="shrink-0 border-t border-line bg-paper px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+            <p className="mb-3 text-center text-xs text-muted">
+              Need something specific? Talk to Olubiyi directly.
+            </p>
+            <div className="grid grid-cols-2 gap-2.5">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#25D366] px-3 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#1ebe5b]"
+                className="bg-[#25D366] px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#1ebe5b]"
               >
                 WhatsApp Olubiyi
               </a>
               <a
                 href={EMAIL_URL}
-                className="border border-ink px-3 py-2.5 text-center text-sm font-semibold text-ink hover:bg-ink hover:text-paper"
+                className="border border-ink px-3 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
               >
                 Send email
               </a>
             </div>
-          </div>
+          </footer>
         </section>
       )}
     </>
