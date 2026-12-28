@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, MessageCircle, X } from 'lucide-react';
 
-const WHATSAPP_URL = 'https://wa.me/2348145659286?text=Hello%20Olubiyi%2C%20I%20saw%20your%20portfolio.%0AI%20am%20reaching%20out%20about%3A%20business%20project%20%2F%20job%20opportunity%20%2F%20other%0ADetails%3A%0APlease%20guide%20me%20on%20the%20next%20step.';
+const WHATSAPP_URL = 'https://wa.me/2348145659286?text=Hello%20Olubiyi%2C%20I%20saw%20your%20portfolio.%0AI%20am%20reaching%20out%20about%3A%20business%20project%20%2F%20job%20opportunity%20%2F%20other%0ADetails%3A';
 const EMAIL_URL = 'mailto:olubiyiisaacanu@gmail.com?subject=Website%20or%20app%20enquiry';
 const STOREOS_URL = 'https://kingice-storeos.vercel.app';
 
