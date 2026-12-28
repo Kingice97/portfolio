@@ -105,9 +105,9 @@ export default function Home() {
               I build full-stack products, <span className="italic text-accent">and lead them</span> to production.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-              Full-stack software engineer and Product Development Manager at STAX Nigeria.
+              Full-stack software engineer and Product Development Manager at STAX Nigeria, working remotely.
               I work across React, Next.js, Node.js, and Flutter, and I’m responsible for
-              the plan, not just the code.
+              the plan, not just the code. Open to better remote roles and select freelance projects.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="#work" className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
@@ -139,7 +139,7 @@ export default function Home() {
       <section aria-label="Summary" className="border-y border-line">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {[
-            ['Now', 'Product Development Manager, STAX Nigeria'],
+            ['Now', 'Product Development Manager, STAX Nigeria (remote)'],
             ['Live demo', 'KingIce StoreOS, deployed with demo data'],
             ['In build', 'Chefteen & StoreBook at STAX'],
             ['Core stack', 'React · Next.js · Node · Flutter'],
@@ -297,7 +297,7 @@ export default function Home() {
             <a href="https://github.com/Kingice97" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-paper/70">
               GitHub <ArrowUpRight size={14} aria-hidden />
             </a>
-            <span className="text-paper/60">Nigeria · Open to remote worldwide</span>
+            <span className="text-paper/60">Nigeria · Open to remote roles and freelance projects worldwide</span>
           </div>
         </div>
       </section>
