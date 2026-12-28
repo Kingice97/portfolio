@@ -7,7 +7,7 @@ const STOREOS_URL = 'https://kingice-storeos.vercel.app';
 
 function WhatsAppIcon() {
   return (
-    <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className="h-6 w-6 shrink-0" fill="currentColor" aria-hidden="true">
       <path d="M16.04 3C8.85 3 3 8.83 3 16.01c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.7A13 13 0 0 0 16.04 29c7.19 0 13.03-5.83 13.03-12.99S23.23 3 16.04 3Zm0 23.66c-2.07 0-4.1-.56-5.87-1.61l-.42-.25-4.37 1.12 1.17-4.25-.27-.44a10.65 10.65 0 0 1-1.63-5.68c0-5.88 4.8-10.66 10.7-10.66 5.89 0 10.68 4.78 10.68 10.66 0 5.89-4.8 10.67-10.69 10.67Zm5.87-7.99c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.22-.32.32-.53.11-.22.06-.41-.02-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56h-.62c-.21 0-.56.08-.86.4-.29.32-1.12 1.1-1.12 2.68s1.15 3.1 1.31 3.32c.16.21 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.03.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.29-.22-.61-.38Z" />
     </svg>
   );
@@ -140,33 +140,33 @@ export default function PortfolioAssistant() {
   return (
     <>
       {!open && (
-        <>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat with Olubiyi on WhatsApp"
-            className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[60] flex h-14 items-center gap-0 rounded-full bg-[#25D366] px-4 text-white shadow-[0_10px_30px_rgba(22,19,14,0.28)] transition-all hover:bg-[#1ebe5b] focus-visible:ring-[#25D366] sm:right-7"
-          >
-            <WhatsAppIcon />
-            <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">
-              Chat on WhatsApp
-            </span>
-          </a>
-
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-2.5 sm:right-6">
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="portfolio-assistant-panel"
             aria-label="Ask about my services"
-            className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-[60] flex h-14 items-center gap-2 rounded-full border border-ink bg-paper px-4 text-ink shadow-[0_10px_30px_rgba(22,19,14,0.22)] transition-colors hover:bg-accent hover:text-paper sm:left-7"
+            className="flex h-12 items-center gap-2 rounded-full border border-ink/80 bg-paper/90 px-3.5 text-ink shadow-[0_8px_24px_rgba(22,19,14,0.20)] backdrop-blur transition-colors hover:bg-accent hover:text-paper"
           >
-            <MessageCircle size={22} aria-hidden />
-            <span className="hidden text-sm font-semibold sm:inline">Ask about my services</span>
-            <span className="text-sm font-semibold sm:hidden">Ask me</span>
+            <MessageCircle size={20} aria-hidden />
+            <span className="hidden text-[13px] font-semibold sm:inline">Ask about my services</span>
+            <span className="text-[13px] font-semibold sm:hidden">Ask me</span>
           </button>
-        </>
+
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Olubiyi on WhatsApp"
+            className="group flex h-12 items-center gap-0 rounded-full bg-[#25D366]/95 px-3.5 text-white shadow-[0_8px_24px_rgba(22,19,14,0.24)] backdrop-blur transition-all hover:bg-[#1ebe5b] focus-visible:ring-[#25D366]"
+          >
+            <WhatsAppIcon />
+            <span className="max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-semibold transition-all duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">
+              Chat on WhatsApp
+            </span>
+          </a>
+        </div>
       )}
 
       {open && (
@@ -175,7 +175,7 @@ export default function PortfolioAssistant() {
           role="dialog"
           aria-modal="true"
           aria-label="Portfolio Assistant"
-          className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[70] flex flex-col overflow-hidden border border-ink bg-paper shadow-[8px_8px_0_#1E4D3B] sm:bottom-7 sm:left-7 sm:right-auto sm:top-auto sm:h-[min(640px,calc(100dvh-3.5rem))] sm:w-[400px]"
+          className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[70] flex flex-col overflow-hidden border border-ink bg-paper shadow-[8px_8px_0_#1E4D3B] sm:bottom-6 sm:left-auto sm:right-6 sm:top-auto sm:h-[min(640px,calc(100dvh-3.5rem))] sm:w-[400px]"
         >
           <header className="flex shrink-0 items-start justify-between gap-4 bg-accent px-5 py-4 text-paper">
             <div>
