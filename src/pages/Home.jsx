@@ -51,6 +51,8 @@ const work = [
 ];
 
 const services = [
+  ['Websites & redesigns', 'Business websites that look premium and bring enquiries, plus redesigns and upgrades for sites that already exist but are not working hard enough.'],
+  ['Google Business Profile setup', 'Get found on Google with your location, photos, opening hours, and contact details set up properly and connected to your website and WhatsApp.'],
   ['Web applications', 'Dashboards, platforms, and business tools in React and Next.js: interfaces people can actually use, backed by APIs that hold up.'],
   ['Mobile applications', 'Flutter and React Native apps, from Figma design to backend integration and release preparation.'],
   ['Backend & APIs', 'Node.js, Express, and NestJS services: authentication, role-based access, databases, caching, and third-party integrations.'],
