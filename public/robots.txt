@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://olubiyi-isaac.vercel.app/sitemap.xml

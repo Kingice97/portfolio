@@ -129,6 +129,10 @@ export default function Home() {
               alt="Portrait of Olubiyi Isaac Anu"
               className="aspect-[4/5] w-full border border-ink object-cover object-top"
               loading="eager"
+              fetchPriority="high"
+              width="808"
+              height="1080"
+              decoding="async"
             />
             <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
               Engineer · Product lead · Nigeria (WAT)
@@ -168,7 +172,7 @@ export default function Home() {
               <div className="md:col-span-7">
                 <p className="max-w-2xl leading-relaxed text-muted">{p.body}</p>
                 {p.image && (
-                  <img src={p.image} alt={p.imageAlt} loading="lazy" className="mt-6 w-full border border-ink" />
+                  <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="mt-6 w-full border border-ink" />
                 )}
                 <p className="mt-4 font-mono text-xs leading-relaxed text-ink">{p.stack}</p>
                 {p.links.length > 0 && (

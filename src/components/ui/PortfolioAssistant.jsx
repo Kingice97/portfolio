@@ -159,7 +159,7 @@ export default function PortfolioAssistant() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Olubiyi on WhatsApp"
-            className="group flex h-12 items-center gap-0 rounded-full bg-[#25D366]/95 px-3.5 text-white shadow-[0_8px_24px_rgba(22,19,14,0.24)] backdrop-blur transition-all hover:bg-[#1ebe5b] focus-visible:ring-[#25D366]"
+            className="group flex h-12 items-center gap-0 rounded-full bg-[#0B6B3A]/95 px-3.5 text-white shadow-[0_8px_24px_rgba(22,19,14,0.24)] backdrop-blur transition-all hover:bg-[#09572F] focus-visible:ring-[#0B6B3A]"
           >
             <WhatsAppIcon />
             <span className="max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-semibold transition-all duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">
@@ -282,7 +282,7 @@ export default function PortfolioAssistant() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#25D366] px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#1ebe5b]"
+                className="bg-[#25D366] px-3 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#09572F]"
               >
                 WhatsApp Olubiyi
               </a>
