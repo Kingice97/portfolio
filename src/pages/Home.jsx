@@ -107,7 +107,7 @@ export default function Home() {
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
               Full-stack software engineer and Product Development Manager at STAX Nigeria, working remotely.
               I work across React, Next.js, Node.js, and Flutter, and I’m responsible for
-              the plan, not just the code. Open to better remote roles and select freelance projects.
+              the plan, not just the code. Open to new remote opportunities and select freelance projects.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="#work" className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
