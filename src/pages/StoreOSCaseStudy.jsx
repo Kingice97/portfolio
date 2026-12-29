@@ -124,6 +124,7 @@ const honestLimits = [
   'Demo data: StoreOS is a self-built live demo, not used by a live business. No stores, customers, or revenue are claimed.',
   'Email dispatch needs a provider: newsletter and scheduled report emails are built to send through an email service, which a real deployment must connect.',
   'Billing needs a provider: charging owners for plans requires a payment provider integration before it can take real money.',
+  'Signup is a trial: visitors can open their own store and follow a getting started checklist, scoped private to their team and separate from the shared demo, but with no payment or marketing email provider connected yet it is for trying the workflow, not a full production service.',
   'KingIce AI answers from store data only. It is not a general chatbot and will not answer questions the store records cannot support.',
 ];
 
