@@ -65,7 +65,7 @@ const featureGroups = [
     items: [
       ['Online storefront and online orders', 'A public online storefront fed by the same inventory, with online orders flowing back into the dashboard.'],
       ['Storefront themes', 'Owners choose a premium storefront theme, Deep Green, Warm Restaurant, Fashion Minimal, Fintech Dark, Healthcare Calm, or Royal Boutique, preview it exactly as customers see it, and save it to their store settings. The shared demo theme stays protected.'],
-      ['Wishlist, Ask AI and updates', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock, with an honest fallback outside that.'],
+      ['Wishlist, Ask AI and owner alerts', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock. Owners get the other side: bell badge and Alerts page for online order requests, reviews, newsletter signups and anonymous wishlist interest counts, beside low stock, with mark read and deep links into orders and reviews.'],
       ['Product reviews and newsletter', 'Reviews on products and a newsletter list, so the storefront builds trust and repeat visits.'],
       ['Multi store and signup onboarding', 'More than one store under one account, with signup onboarding that walks a new owner into their first store.'],
     ],
