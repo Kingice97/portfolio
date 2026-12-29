@@ -65,7 +65,7 @@ const featureGroups = [
     items: [
       ['Online storefront and online orders', 'A public online storefront fed by the same inventory, with online orders flowing back into the dashboard.'],
       ['Storefront themes', 'Owners choose a premium storefront theme, Deep Green, Warm Restaurant, Fashion Minimal, Fintech Dark, Healthcare Calm, or Royal Boutique, preview it exactly as customers see it, and save it to their store settings. The shared demo theme stays protected.'],
-      ['Wishlist, Ask AI and owner alerts', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock. Owners get the other side: bell badge and Alerts page for online order requests, reviews, newsletter signups and anonymous wishlist interest counts, beside low stock, with mark read and deep links into orders and reviews.'],
+      ['Wishlist, Ask AI and owner alerts', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock. Owners get the other side: bell badge and Alerts page for online order requests, reviews, newsletter signups and anonymous wishlist interest counts, beside low stock, with mark read and deep links into orders and reviews. Owners are guided to install StoreOS as a web app and enable phone notifications so those alerts can reach the top of the phone when the app is closed.'],
       ['Product reviews and newsletter', 'Reviews on products and a newsletter list, so the storefront builds trust and repeat visits.'],
       ['Multi store and signup onboarding', 'More than one store under one account, with signup onboarding that walks a new owner into their first store.'],
     ],
@@ -127,6 +127,7 @@ const honestLimits = [
   'Email dispatch needs a provider: newsletter and scheduled report emails are built to send through an email service, which a real deployment must connect.',
   'Billing needs a provider: charging owners for plans requires a payment provider integration before it can take real money.',
   'Signup is a trial: visitors can open their own store and follow a getting started checklist, scoped private to their team and separate from the shared demo, but with no payment or marketing email provider connected yet it is for trying the workflow, not a full production service.',
+  'Phone notifications need server push keys: owners can install StoreOS as a web app (Android Chrome Install app, iPhone Safari Add to Home Screen) and turn on notifications in Alerts or Settings, but delivery stays honestly off until VAPID push keys are configured on the server. In app bell and Alerts still work.',
   'KingIce AI answers from store data only. It is not a general chatbot and will not answer questions the store records cannot support.',
 ];
 
@@ -381,6 +382,12 @@ export default function StoreOSCaseStudy() {
             trying the workflow and managing carefully. If you need a production dashboard,
             store system, online storefront, or business platform, message me and we will scope
             it properly.
+          </p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/80">
+            Owners can install StoreOS on their phone: Android Chrome, Install app or Add to
+            Home screen. iPhone Safari, Share then Add to Home Screen. Then sign in, open Alerts
+            or Settings, turn on Phone notifications and send a test, so new orders and reviews
+            reach the top of the phone even when StoreOS is closed.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="https://kingice-storeos.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-accent hover:text-paper">
