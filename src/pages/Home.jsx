@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -58,8 +58,8 @@ const work = [
 const services = [
   ['Websites & redesigns', 'Business websites that look premium and bring enquiries, plus redesigns and upgrades for sites that already exist but are not working hard enough.'],
   ['Google Business Profile setup', 'Get found on Google with your location, photos, opening hours, and contact details set up properly and connected to your website and WhatsApp.'],
-  ['Web applications', 'Dashboards, platforms, and business tools in React and Next.js: interfaces people can actually use, backed by APIs that hold up.'],
-  ['Mobile applications', 'Flutter and React Native apps, from Figma design to backend integration and release preparation.'],
+  ['Custom software and web apps', 'Business management systems, dashboards, internal tools, and customer platforms in React and Next.js, scoped around the workflow they need to support.'],
+  ['Mobile applications', 'Flutter and React Native apps, from Figma design to backend integration and release preparation. We agree first whether a web app, a mobile app, or both is the right format.'],
   ['Backend & APIs', 'Node.js, Express, and NestJS services: authentication, role-based access, databases, caching, and third-party integrations.'],
   ['Product leadership', 'Planning, requirements, hosting decisions, and coordinating engineers: the part between “good idea” and “in production.”'],
 ];
@@ -73,6 +73,10 @@ const buildList = [
   ['Secure online payments', 'Checkout, payment links, invoices, and receipts through trusted payment providers, connected to your orders or bookings.'],
   ['Redesigns and upgrades', 'Keep what already works, fix what confuses customers, and add missing pieces like forms, payments, or booking.'],
   ['Google Business Profile setup', 'Location, photos, opening hours, services, and contact details set up properly, linked to your website and WhatsApp.'],
+  ['Custom business management systems', 'Systems shaped around sales, stock, customers, staff roles, expenses, approvals, and reports, like StoreOS, my self-built live demo with demo data.'],
+  ['Fintech and crypto dashboards', 'Account, wallet, transaction, and reporting views with clear numbers and agreed third-party integrations. Dashboard and integration work, not trading advice.'],
+  ['Internal tools', 'Staff-only tools for records, approvals, operations, support, and reporting, with role-based access and audit trails where the workflow needs them.'],
+  ['Web app or mobile app, as agreed', 'We agree the right format before building: a website, a web app, a mobile app, or a connected combination, based on your users, workflow, and timeline.'],
 ];
 
 const popularSystems = [
@@ -84,6 +88,8 @@ const popularSystems = [
   ['Fashion and beauty stores', 'Catalogue, sizes and variants, cart, checkout, and delivery options.'],
   ['Logistics and shipment tracking', 'Waybill lookup, shipment status, delivery updates, and customer notifications.'],
   ['Events and ticketing', 'Event pages, ticket sales, attendee lists, and QR check-in at the door.'],
+  ['Business management systems', 'Sales, stock, customers, staff, expenses, and reports in one system, shaped around your operation.'],
+  ['Fintech and crypto dashboards', 'Balances, transactions, wallet activity, and reports in a clear dashboard, connected to agreed providers.'],
 ];
 
 const designDirections = [
@@ -103,19 +109,49 @@ const designDirections = [
     radius: 'rounded-none',
   },
   {
-    name: 'Fintech clean',
-    fit: 'Payments, savings, dashboards, SaaS',
-    note: 'Clean blue, clear numbers, rounded cards, trust first layout.',
-    headline: 'Your money, clearly in view.',
-    cta: 'Open account',
-    items: ['Balance', 'Transfers', 'Cards'],
-    shell: 'bg-[#EEF4FF] text-[#0B1F4A]',
-    panel: 'bg-white border-[#C9D9F6] shadow-[0_10px_24px_rgba(37,99,235,0.12)]',
-    accent: 'bg-[#2563EB] text-white',
-    bar: 'bg-[#0B1F4A]/70',
-    soft: 'bg-[#2563EB]/12',
+    name: 'Fintech crypto dark',
+    fit: 'Fintech, crypto dashboards, SaaS',
+    note: 'Dark interface, clear numbers, sharp contrast, calm data hierarchy.',
+    headline: 'Balances, clear at a glance.',
+    cta: 'View dashboard',
+    items: ['Balance', 'Activity', 'Cards'],
+    shell: 'bg-[#07111F] text-[#E8F4FF]',
+    panel: 'bg-[#0D1D33] border-[#1E3A5F] shadow-[0_10px_24px_rgba(0,0,0,0.28)]',
+    accent: 'bg-[#B7F34A] text-[#07111F]',
+    bar: 'bg-[#E8F4FF]/80',
+    soft: 'bg-[#38BDF8]/20',
     headlineClass: 'font-sans font-semibold tracking-tight',
-    radius: 'rounded-2xl',
+    radius: 'rounded-xl',
+  },
+  {
+    name: 'Healthcare calm',
+    fit: 'Clinics, pharmacies, care services',
+    note: 'Soft mint, white space, rounded panels, reassuring and easy to scan.',
+    headline: 'Care, without the confusion.',
+    cta: 'Book a visit',
+    items: ['Appointments', 'Services', 'Contact'],
+    shell: 'bg-[#EAF6F1] text-[#123B36]',
+    panel: 'bg-white border-[#BFE3D6] shadow-[0_10px_24px_rgba(18,59,54,0.08)]',
+    accent: 'bg-[#0F766E] text-white',
+    bar: 'bg-[#123B36]/70',
+    soft: 'bg-[#5EEAD4]/30',
+    headlineClass: 'font-sans font-semibold tracking-tight',
+    radius: 'rounded-3xl',
+  },
+  {
+    name: 'Real estate luxury',
+    fit: 'Property, developments, premium listings',
+    note: 'Charcoal, cream, muted gold, editorial serif, generous spacing.',
+    headline: 'Homes with presence.',
+    cta: 'View listings',
+    items: ['Listings', 'Viewing', 'Enquiry'],
+    shell: 'bg-[#171512] text-[#F4EAD8]',
+    panel: 'bg-[#211D18] border-[#4A3F2E]',
+    accent: 'bg-[#C6A15B] text-[#171512]',
+    bar: 'bg-[#F4EAD8]/80',
+    soft: 'bg-[#C6A15B]/20',
+    headlineClass: 'font-display',
+    radius: 'rounded-sm',
   },
   {
     name: 'Restaurant warm',
@@ -133,34 +169,49 @@ const designDirections = [
     radius: 'rounded-[1.4rem]',
   },
   {
-    name: 'School friendly',
-    fit: 'Schools, training centres, EdTech',
-    note: 'Bright, rounded, parent friendly, clear admissions path.',
-    headline: 'Learning that feels like home.',
-    cta: 'Apply now',
-    items: ['Admissions', 'Classes', 'Parents'],
-    shell: 'bg-[#FFF8E1] text-[#263238]',
-    panel: 'bg-white border-[#F2D492] shadow-[0_10px_24px_rgba(245,158,11,0.14)]',
-    accent: 'bg-[#F59E0B] text-[#263238]',
-    bar: 'bg-[#263238]/70',
-    soft: 'bg-[#38BDF8]/20',
-    headlineClass: 'font-sans font-semibold tracking-tight',
-    radius: 'rounded-[1.8rem]',
+    name: 'Logistics bold',
+    fit: 'Delivery, freight, shipment tracking',
+    note: 'Deep navy, signal orange, compact panels, direct uppercase type.',
+    headline: 'Move it. Track it.',
+    cta: 'Track shipment',
+    items: ['Pickup', 'Tracking', 'Delivery'],
+    shell: 'bg-[#0B2341] text-white',
+    panel: 'bg-[#12325C] border-[#2A4E7A]',
+    accent: 'bg-[#FF7A1A] text-white',
+    bar: 'bg-white/85',
+    soft: 'bg-[#FF7A1A]/25',
+    headlineClass: 'font-sans font-semibold uppercase tracking-tight',
+    radius: 'rounded-md',
   },
   {
-    name: 'Ecommerce bold',
-    fit: 'Stores, fashion, beauty, product brands',
-    note: 'Bold contrast, product first cards, strong prices and offers.',
-    headline: 'New drops. No long talk.',
-    cta: 'Shop now',
-    items: ['Sneakers', 'Watches', 'Bags'],
-    shell: 'bg-[#111111] text-white',
-    panel: 'bg-[#1D1D1D] border-white/15',
-    accent: 'bg-[#FACC15] text-[#111111]',
-    bar: 'bg-white/80',
-    soft: 'bg-white/12',
-    headlineClass: 'font-sans font-semibold uppercase tracking-tight',
-    radius: 'rounded-xl',
+    name: 'Church community',
+    fit: 'Churches, ministries, community groups',
+    note: 'Warm plum and cream, welcoming serif, soft rounded sections.',
+    headline: 'You are welcome here.',
+    cta: 'Plan a visit',
+    items: ['Services', 'Groups', 'Events'],
+    shell: 'bg-[#FBF1E8] text-[#402334]',
+    panel: 'bg-white/75 border-[#E4C7B8]',
+    accent: 'bg-[#7C2D4E] text-[#FFF7ED]',
+    bar: 'bg-[#402334]/70',
+    soft: 'bg-[#D97706]/18',
+    headlineClass: 'font-display',
+    radius: 'rounded-[2rem]',
+  },
+  {
+    name: 'Fashion beauty minimal',
+    fit: 'Fashion, beauty, lifestyle brands',
+    note: 'Ivory, blush, black type, fine lines, product led restraint.',
+    headline: 'Less noise. More presence.',
+    cta: 'Shop the edit',
+    items: ['New in', 'Collections', 'Book'],
+    shell: 'bg-[#FAF3EF] text-[#1C1917]',
+    panel: 'bg-white/70 border-[#E7D8D2]',
+    accent: 'bg-[#1C1917] text-[#FAF3EF]',
+    bar: 'bg-[#1C1917]/70',
+    soft: 'bg-[#E9B8A6]/35',
+    headlineClass: 'font-display italic',
+    radius: 'rounded-[0.35rem]',
   },
 ];
 
@@ -234,6 +285,26 @@ const process = [
 ];
 
 export default function Home() {
+  const designCarouselRef = useRef(null);
+  const [activeDesignCard, setActiveDesignCard] = useState(0);
+
+  function handleDesignScroll(event) {
+    const carousel = event.currentTarget;
+    const firstCard = carousel.children[0];
+    if (!firstCard) return;
+    const cardStep = firstCard.getBoundingClientRect().width + 20;
+    const nextIndex = Math.round(carousel.scrollLeft / cardStep);
+    setActiveDesignCard(Math.max(0, Math.min(designDirections.length, nextIndex)));
+  }
+
+  function scrollToDesignCard(index) {
+    const carousel = designCarouselRef.current;
+    const card = carousel && carousel.children[index];
+    if (!carousel || !card) return;
+    carousel.scrollTo({ left: card.offsetLeft - carousel.offsetLeft - 20, behavior: 'smooth' });
+    setActiveDesignCard(index);
+  }
+
   return (
     <main id="main">
       {/* Hero */}
@@ -345,19 +416,22 @@ export default function Home() {
 
       {/* What I build */}
       <section id="what-i-build" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
-        <SectionHead no="03" label="What I build" title="Systems for real businesses." />
+        <SectionHead no="03" label="What I build" title="Custom software for real businesses." />
         <div className="mb-10 grid gap-6 md:grid-cols-12">
           <p className="text-lg leading-relaxed text-muted md:col-span-8">
             If your business runs on calls, chats, notebooks, and spreadsheets, I can turn the
-            repeatable parts into a clear online system: a website that brings enquiries, a store
-            that takes orders, or a dashboard your team can run the day from. This is product
-            engineering, not just pages: data, roles, payments, reports, and deployment are
-            planned together, so the system still makes sense as the business grows.
+            repeatable parts into clear custom software: a website that brings enquiries, a store
+            that takes orders, a business management system, an internal tool, or a fintech or
+            crypto dashboard your team can run the day from. This is product engineering, not just
+            pages: data, roles, payments, reports, integrations, and deployment are planned
+            together, so the system still makes sense as the business grows.
           </p>
           <p className="border-l-2 border-accent pl-5 font-medium leading-relaxed md:col-span-4">
             Based in Nigeria, working remotely. The list below is what I can build for you, shaped
-            around how your business already works. StoreOS, my self-built live demo, shows the
-            same pattern end to end: sales, stock, money, and an online storefront in one system.
+            around how your business already works and scoped with you before we start. It can be
+            a web app, a mobile app, or both, as agreed. StoreOS, my self-built live demo with
+            demo data, shows one pattern end to end: sales, stock, money, and an online
+            storefront in one business management system.
           </p>
         </div>
 
@@ -439,15 +513,15 @@ export default function Home() {
           <p className="text-lg leading-relaxed text-muted md:col-span-8">
             StoreOS and this portfolio share my signature deep green because they are my own products.
             Client work starts from your brand, your customers, and the job the site must do.
-            The cards below are style directions, not client projects. They show the range we can choose from together.
+            The eight cards below are style directions, not client projects or past client work. They show the range we can choose from together.
           </p>
           <p className="border-l-2 border-accent pl-5 font-medium leading-relaxed md:col-span-4">
             Your brand leads. My job is to make it clear, premium, and easy to act on.
           </p>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={designCarouselRef} onScroll={handleDesignScroll} className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {designDirections.map((direction) => (
-            <motion.article key={direction.name} {...fade} className="border border-line bg-white/50 p-5">
+            <motion.article key={direction.name} {...fade} className="w-[86%] shrink-0 snap-center border border-line bg-white/50 p-5 sm:w-auto">
               <DesignMock direction={direction} />
               <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Style direction</p>
               <h3 className="mt-2 font-display text-2xl font-medium">{direction.name}</h3>
@@ -455,7 +529,7 @@ export default function Home() {
               <p className="mt-3 leading-relaxed text-muted">{direction.note}</p>
             </motion.article>
           ))}
-          <motion.article {...fade} className="flex flex-col justify-between border border-ink bg-ink p-6 text-paper">
+          <motion.article {...fade} className="flex w-[86%] shrink-0 snap-center flex-col justify-between border border-ink bg-ink p-6 text-paper sm:w-auto">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">Not sure yet?</p>
               <h3 className="mt-3 font-display text-3xl font-medium leading-tight">We choose the direction before we build.</h3>
@@ -467,6 +541,18 @@ export default function Home() {
               Start with your brand <ArrowUpRight size={14} aria-hidden />
             </a>
           </motion.article>
+        </div>
+        <div className="mt-2 flex justify-center gap-2 sm:hidden" aria-label="Design direction cards">
+          {[...designDirections, { name: 'Choose your direction' }].map((direction, i) => (
+            <button
+              key={direction.name}
+              type="button"
+              onClick={() => scrollToDesignCard(i)}
+              aria-label={`Go to ${direction.name} card`}
+              aria-current={activeDesignCard === i ? 'true' : undefined}
+              className={`h-2.5 rounded-full transition-all ${activeDesignCard === i ? 'w-7 bg-accent' : 'w-2.5 bg-ink/25'}`}
+            />
+          ))}
         </div>
       </section>
 

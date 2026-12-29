@@ -18,7 +18,8 @@ const questions = [
     id: 'build',
     question: 'What can you build for my business?',
     answer: [
-      'Quite a lot, and we start from what your business needs most. Common builds: business websites, ecommerce stores, booking systems, web apps and dashboards, mobile apps, secure online payments, redesigns and upgrades, and Google Business Profile setup.',
+      'Quite a lot, and we start from what your business needs most. Common builds: business websites, ecommerce stores, booking systems, custom software, business management systems like StoreOS, fintech and crypto dashboards, internal tools, web apps, mobile apps, secure online payments, redesigns and upgrades, and Google Business Profile setup.',
+      'The format is scoped with you before we start: a website, a web app, a mobile app, or a connected combination, based on your users, workflow, and timeline.',
       'Popular systems include restaurant and food ordering, real estate listings, salon and barber booking, school portals and admissions, clinic and pharmacy websites, fashion and beauty stores, logistics and shipment tracking, and events and ticketing.',
       'Tell me what your business does and where work gets stuck. I will suggest the simplest system that fits, with scope, price, and timeline confirmed in writing before we start.',
     ],
@@ -31,7 +32,7 @@ const questions = [
     id: 'services',
     question: 'What services do you offer?',
     answer: [
-      'I build business websites and redesigns, e-commerce stores, web applications and dashboards, mobile apps, and backend APIs.',
+      'I build business websites and redesigns, e-commerce stores, custom software, business management systems, fintech and crypto dashboards, internal tools, web applications, mobile apps, and backend APIs.',
       'I also set up Google Business Profiles and lead product planning from idea to launch.',
     ],
     related: ['build', 'price'],
@@ -71,7 +72,7 @@ const questions = [
     question: 'Will my website look like your portfolio?',
     answer: [
       'No. This portfolio and StoreOS use my signature deep green because they are my own products.',
-      'Your website will start from your brand, your customers, and the job it must do. Directions can be editorial premium, fintech clean, restaurant warm, school friendly, or ecommerce bold.',
+      'Your website will start from your brand, your customers, and the job it must do. Directions can be editorial premium, fintech crypto dark, healthcare calm, real estate luxury, restaurant warm, logistics bold, church community, or fashion beauty minimal.',
       'You can see style direction examples on the portfolio. They are not client projects, they show the range we can choose from together.',
     ],
     links: [
@@ -93,15 +94,16 @@ const questions = [
     question: 'Can you build a mobile app?',
     answer: [
       'Yes. I build mobile apps with Flutter and React Native, including backend integration, authentication, and release preparation.',
-      'We scope the core features first, so the first version stays focused and useful.',
+      'We scope the core features first and agree whether a web app, a mobile app, or both is the right format, so the first version stays focused and useful.',
     ],
     related: ['dashboard', 'price'],
   },
   {
     id: 'dashboard',
-    question: 'Can you build a dashboard or business system?',
+    question: 'Can you build a dashboard, internal tool, or business system?',
     answer: [
-      'Yes. Dashboards and business systems are a strength. I build tools for sales, inventory, bookings, staff roles, reports, and daily operations.',
+      'Yes. Dashboards, internal tools, and business management systems are a strength. I build custom software for sales, inventory, bookings, staff roles, approvals, reports, and daily operations.',
+      'For fintech or crypto products, my scope is the dashboard and integrations: balances, transactions, wallet activity, reporting, and agreed provider connections. I do not offer trading advice or market calls.',
       'KingIce StoreOS is my live demo: POS with split payment and returns, inventory with suppliers and purchase orders, debtors, expenses, a payments ledger, daily closing, reports, an online storefront, and KingIce AI answering from store data. It uses demo data.',
     ],
     related: ['storeos', 'start'],
