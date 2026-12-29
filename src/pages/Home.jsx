@@ -1,24 +1,37 @@
 import React, { useRef, useState } from 'react';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
-const fade = {
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.55, ease: 'easeOut' },
-};
+function reveal(reduceMotion, index = 0, margin = '-60px') {
+  if (reduceMotion) return {};
+  return {
+    initial: { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin },
+    transition: { duration: 0.5, delay: Math.min(index, 5) * 0.06, ease: [0.22, 1, 0.36, 1] },
+  };
+}
+
+function heroReveal(reduceMotion, index = 0) {
+  if (reduceMotion) return {};
+  return {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] },
+  };
+}
 
 const BUSINESS_WHATSAPP_URL = `https://wa.me/2348145659286?text=${encodeURIComponent(
   'Hello Olubiyi, I saw your portfolio.\nI want to build a system for my business.\nBusiness type:\nWhat I need:\nTimeline:'
 )}`;
 
 function SectionHead({ no, label, title }) {
+  const reduceMotion = useReducedMotion();
   return (
-    <div className="mb-10 grid gap-3 border-t border-ink pt-5 md:grid-cols-12 md:items-baseline">
+    <motion.div {...reveal(reduceMotion)} className="mb-10 grid gap-3 border-t border-ink pt-5 md:grid-cols-12 md:items-baseline">
       <p className="eyebrow md:col-span-3">{no}: {label}</p>
       <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl md:col-span-9">{title}</h2>
-    </div>
+    </motion.div>
   );
 }
 
@@ -285,6 +298,7 @@ const process = [
 ];
 
 export default function Home() {
+  const reduceMotion = useReducedMotion();
   const designCarouselRef = useRef(null);
   const [activeDesignCard, setActiveDesignCard] = useState(0);
 
@@ -310,7 +324,7 @@ export default function Home() {
       {/* Hero */}
       <section id="top" className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20">
         <div className="grid gap-12 md:grid-cols-12">
-          <motion.div {...fade} className="md:col-span-8">
+          <motion.div {...heroReveal(reduceMotion, 0)} className="md:col-span-8">
             <p className="eyebrow">Olubiyi Isaac Anu, Nigeria · Open to remote</p>
             <h1 className="mt-6 font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
               I build full-stack products, <span className="italic text-accent">and lead them</span> to production.
@@ -321,10 +335,10 @@ export default function Home() {
               the plan, not just the code. Open to new remote opportunities and select freelance projects.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <a href="#work" className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
+              <a href="#work" className="motion-btn bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
                 See selected work
               </a>
-              <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
+              <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="motion-btn border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
                 View CV
               </a>
               <a href="/files/resume.pdf" download className="px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
@@ -332,11 +346,11 @@ export default function Home() {
               </a>
             </div>
           </motion.div>
-          <motion.figure {...fade} className="md:col-span-4">
+          <motion.figure {...heroReveal(reduceMotion, 1)} className="md:col-span-4">
             <img
               src="/images/profile.jpg"
               alt="Portrait of Olubiyi Isaac Anu"
-              className="aspect-[4/5] w-full border border-ink object-cover object-top"
+              className="motion-image aspect-[4/5] w-full border border-ink object-cover object-top"
               loading="eager"
               fetchPriority="high"
               width="808"
@@ -371,8 +385,8 @@ export default function Home() {
       <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
         <SectionHead no="01" label="Selected work" title="Work with a paper trail." />
         <div>
-          {work.map((p) => (
-            <motion.article key={p.no} {...fade} className="grid gap-4 border-t border-line py-10 md:grid-cols-12">
+          {work.map((p, i) => (
+            <motion.article key={p.no} {...reveal(reduceMotion, i)} className="grid gap-4 border-t border-line py-10 md:grid-cols-12">
               <p className="font-mono text-sm text-accent md:col-span-1">{p.no}</p>
               <div className="md:col-span-4">
                 <h3 className="font-display text-3xl font-medium leading-tight">{p.name}</h3>
@@ -381,7 +395,7 @@ export default function Home() {
               <div className="md:col-span-7">
                 <p className="max-w-2xl leading-relaxed text-muted">{p.body}</p>
                 {p.image && (
-                  <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="mt-6 w-full border border-ink" />
+                  <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="motion-image mt-6 w-full border border-ink" />
                 )}
                 <p className="mt-4 font-mono text-xs leading-relaxed text-ink">{p.stack}</p>
                 {p.links.length > 0 && (
@@ -404,7 +418,7 @@ export default function Home() {
         <SectionHead no="02" label="What I do" title="Problems I’m useful for." />
         <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {services.map(([title, body], i) => (
-            <motion.div key={title} {...fade} className="bg-paper p-7">
+            <motion.div key={title} {...reveal(reduceMotion, i)} className="motion-card bg-paper p-7">
               <p className="font-mono text-sm text-accent">0{i + 1}</p>
               <h3 className="mt-3 font-display text-2xl font-medium">{title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{body}</p>
@@ -437,7 +451,7 @@ export default function Home() {
 
         <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {buildList.map(([title, body], i) => (
-            <motion.div key={title} {...fade} className="bg-paper p-7">
+            <motion.div key={title} {...reveal(reduceMotion, i)} className="motion-card bg-paper p-7">
               <p className="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</p>
               <h3 className="mt-3 font-display text-2xl font-medium">{title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{body}</p>
@@ -445,7 +459,7 @@ export default function Home() {
           ))}
         </div>
 
-        <motion.div {...fade} className="mt-10 border border-ink bg-accent text-paper">
+        <motion.div {...reveal(reduceMotion)} className="mt-10 border border-ink bg-accent text-paper">
           <div className="grid gap-6 border-b border-paper/25 p-7 sm:p-9 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/65">Popular business systems</p>
@@ -480,14 +494,14 @@ export default function Home() {
               href={BUSINESS_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 bg-paper px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-ink hover:text-paper"
+              className="motion-btn inline-flex shrink-0 items-center gap-2 bg-paper px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-ink hover:text-paper"
             >
               Start on WhatsApp <ArrowUpRight size={14} aria-hidden />
             </a>
           </div>
         </motion.div>
 
-        <motion.div {...fade} className="mt-8 flex flex-col gap-4 border-t border-ink pt-6 md:flex-row md:items-center md:justify-between">
+        <motion.div {...reveal(reduceMotion)} className="mt-8 flex flex-col gap-4 border-t border-ink pt-6 md:flex-row md:items-center md:justify-between">
           <p className="max-w-md text-sm leading-relaxed text-muted">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Proof, not promises: </span>
             check the work behind this list before you enquire, whether you are hiring or buying.
@@ -519,9 +533,12 @@ export default function Home() {
             Your brand leads. My job is to make it clear, premium, and easy to act on.
           </p>
         </div>
+        <p className="swipe-hint mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent sm:hidden" aria-hidden="true">
+          Swipe to see more <ArrowUpRight size={14} className="swipe-hint-arrow" />
+        </p>
         <div ref={designCarouselRef} onScroll={handleDesignScroll} className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
-          {designDirections.map((direction) => (
-            <motion.article key={direction.name} {...fade} className="w-[86%] shrink-0 snap-center border border-line bg-white/50 p-5 sm:w-auto">
+          {designDirections.map((direction, i) => (
+            <motion.article key={direction.name} {...reveal(reduceMotion, Math.min(i, 2), '240px')} className="motion-card w-[86%] shrink-0 snap-center border border-line bg-white/50 p-5 sm:w-auto">
               <DesignMock direction={direction} />
               <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Style direction</p>
               <h3 className="mt-2 font-display text-2xl font-medium">{direction.name}</h3>
@@ -529,7 +546,7 @@ export default function Home() {
               <p className="mt-3 leading-relaxed text-muted">{direction.note}</p>
             </motion.article>
           ))}
-          <motion.article {...fade} className="flex w-[86%] shrink-0 snap-center flex-col justify-between border border-ink bg-ink p-6 text-paper sm:w-auto">
+          <motion.article {...reveal(reduceMotion, 2, '240px')} className="motion-card flex w-[86%] shrink-0 snap-center flex-col justify-between border border-ink bg-ink p-6 text-paper sm:w-auto">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">Not sure yet?</p>
               <h3 className="mt-3 font-display text-3xl font-medium leading-tight">We choose the direction before we build.</h3>
@@ -550,7 +567,7 @@ export default function Home() {
               onClick={() => scrollToDesignCard(i)}
               aria-label={`Go to ${direction.name} card`}
               aria-current={activeDesignCard === i ? 'true' : undefined}
-              className={`h-2.5 rounded-full transition-all ${activeDesignCard === i ? 'w-7 bg-accent' : 'w-2.5 bg-ink/25'}`}
+              className={`motion-dot h-2.5 rounded-full ${activeDesignCard === i ? 'w-7 bg-accent' : 'w-2.5 bg-ink/25'}`}
             />
           ))}
         </div>
@@ -561,7 +578,7 @@ export default function Home() {
         <SectionHead no="05" label="Experience" title="Where I’ve been doing it." />
         <ol>
           {experience.map((job) => (
-            <motion.li key={job.role + job.period} {...fade} className="grid gap-3 border-t border-line py-8 md:grid-cols-12">
+            <motion.li key={job.role + job.period} {...reveal(reduceMotion)} className="grid gap-3 border-t border-line py-8 md:grid-cols-12">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted md:col-span-3">{job.period}</p>
               <div className="md:col-span-9">
                 <h3 className="font-display text-2xl font-medium">{job.role}</h3>

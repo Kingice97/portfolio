@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, MessageCircle, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 const WHATSAPP_URL = 'https://wa.me/2348145659286?text=Hello%20Olubiyi%2C%20I%20saw%20your%20portfolio.%0AI%20am%20reaching%20out%20about%3A%20business%20project%20%2F%20job%20opportunity%20%2F%20other%0ADetails%3A';
 const EMAIL_URL = 'mailto:olubiyiisaacanu@gmail.com?subject=Website%20or%20app%20enquiry';
@@ -136,6 +137,7 @@ const questions = [
 const questionById = Object.fromEntries(questions.map((item) => [item.id, item]));
 
 export default function PortfolioAssistant() {
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const scrollRef = useRef(null);
@@ -235,7 +237,12 @@ export default function PortfolioAssistant() {
   return (
     <>
       {!open && (
-        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-2.5 sm:right-6">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }}
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-2.5 sm:right-6"
+        >
           <button
             ref={triggerRef}
             type="button"
@@ -262,11 +269,16 @@ export default function PortfolioAssistant() {
               Chat on WhatsApp
             </span>
           </a>
-        </div>
+        </motion.div>
       )}
 
+      <AnimatePresence>
       {open && (
-        <section
+        <motion.section
+          initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.99 }}
+          transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
           id="portfolio-assistant-panel"
           role="dialog"
           aria-modal="true"
@@ -301,7 +313,7 @@ export default function PortfolioAssistant() {
                       key={item.id}
                       type="button"
                       onClick={() => setSelectedId(item.id)}
-                      className="flex w-full items-center justify-between gap-3 border border-line bg-white/60 px-4 py-3.5 text-left text-sm font-medium leading-snug text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper"
+                      className="motion-card flex w-full items-center justify-between gap-3 border border-line bg-white/60 px-4 py-3.5 text-left text-sm font-medium leading-snug text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper"
                     >
                       <span>{item.question}</span>
                       <ArrowRight size={17} className="shrink-0" aria-hidden />
@@ -363,7 +375,7 @@ export default function PortfolioAssistant() {
                           key={related.id}
                           type="button"
                           onClick={() => setSelectedId(related.id)}
-                          className="flex w-full items-center justify-between gap-3 border border-line bg-white/60 px-4 py-3 text-left text-sm font-medium leading-snug text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper"
+                          className="motion-card flex w-full items-center justify-between gap-3 border border-line bg-white/60 px-4 py-3 text-left text-sm font-medium leading-snug text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper"
                         >
                           <span>{related.question}</span>
                           <ArrowRight size={17} className="shrink-0" aria-hidden />
@@ -397,8 +409,9 @@ export default function PortfolioAssistant() {
               </a>
             </div>
           </footer>
-        </section>
+        </motion.section>
       )}
+      </AnimatePresence>
     </>
   );
 }
