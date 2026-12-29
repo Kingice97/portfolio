@@ -26,32 +26,76 @@ const facts = [
   ['Front end', 'React and Tailwind CSS on Vercel'],
   ['Back end', 'Node.js and Express API on Render'],
   ['Data', 'MongoDB, Redis, and Cloudinary'],
-  ['Access', 'JWT authentication with role-based permissions'],
+  ['Access', 'JWT authentication, custom roles, audit log, password reset'],
+  ['Storefront', 'Public online storefront with online orders and product reviews'],
+  ['KingIce AI', 'Assistant that answers from store data, not a general chatbot'],
 ];
 
-const features = [
-  ['Point of sale', 'A POS flow for recording sales quickly, so daily trading does not depend on paper notes or memory.'],
-  ['Inventory', 'Products and stock levels in one place, with low stock visibility before items run out.'],
-  ['Analytics', 'Revenue and sales views that turn daily transactions into numbers an owner can act on.'],
-  ['Debtors', 'Customer balances tracked openly, so credit sales stay visible instead of becoming arguments.'],
-  ['Expenses', 'Running costs recorded beside revenue, giving a fuller picture of store performance.'],
-  ['Staff roles', 'Owner, manager, and cashier style access, so each person sees and does only what their role allows.'],
+const featureGroups = [
+  {
+    name: 'Sell',
+    summary: 'Fast at the counter, careful with the record.',
+    items: [
+      ['Point of sale', 'POS with split payment, credit sale, and held carts, so a sale can pause, part-pay, or go on a customer balance without losing the record.'],
+      ['Returns and discount rules', 'Returns are recorded against the original sale, and discount rules keep price cuts consistent instead of improvised at the till.'],
+      ['Receipts archive', 'Past receipts stay searchable, and a signed public receipt link lets a customer open their own receipt without an account.'],
+    ],
+  },
+  {
+    name: 'Stock',
+    summary: 'Know what you have, what is coming, and what is expiring.',
+    items: [
+      ['Inventory and stock movements', 'Products, stock levels, and every stock movement in one place, with low stock visibility before items run out.'],
+      ['Suppliers and purchase orders', 'Supplier records beside purchase orders, so restocking is a tracked flow, not a phone call and a memory.'],
+      ['Batch expiry', 'Stock tracked by batch with expiry dates, so soon-to-expire items surface before they become a loss.'],
+    ],
+  },
+  {
+    name: 'Money',
+    summary: 'Balances, costs, and closing, all reconciled.',
+    items: [
+      ['Debtors and customer detail', 'Customer detail pages with balances and a customer statement, so credit sales stay visible instead of becoming arguments.'],
+      ['Expenses and payments ledger', 'Running costs recorded beside revenue, and a payments ledger that shows what was paid, how, and when.'],
+      ['Daily closing and reports centre', 'A daily closing flow to end the day cleanly, plus a reports centre, analytics insight pages, and scheduled reports.'],
+    ],
+  },
+  {
+    name: 'Grow',
+    summary: 'Sell online from the same stock you sell in store.',
+    items: [
+      ['Online storefront and online orders', 'A public online storefront fed by the same inventory, with online orders flowing back into the dashboard.'],
+      ['Product reviews and newsletter', 'Reviews on products and a newsletter list, so the storefront builds trust and repeat visits.'],
+      ['Multi store and signup onboarding', 'More than one store under one account, with signup onboarding that walks a new owner into their first store.'],
+    ],
+  },
+  {
+    name: 'KingIce AI',
+    summary: 'Answers from your own numbers.',
+    items: [
+      ['Grounded in store data', 'KingIce AI answers questions from the store data itself: sales, stock, debtors, and expenses. It is not a general chatbot, and it does not invent figures.'],
+      ['Scoped by store and role', 'The assistant reads only the store and data the signed-in role is allowed to see, the same permission rules as the rest of the API.'],
+      ['A shortcut, not a replacement', 'Reports and ledgers remain the source of truth. KingIce AI is the fast way to ask, then check.'],
+    ],
+  },
 ];
 
 const screens = [
   ['dashboard', 'Dashboard', 'Store overview with revenue analytics and key numbers at a glance.'],
-  ['pos', 'Point of sale', 'Fast sale recording for daily trading.'],
-  ['inventory', 'Inventory', 'Products, stock levels, and low stock awareness.'],
-  ['analytics', 'Analytics', 'Sales patterns and performance over time.'],
+  ['pos', 'Point of sale', 'Split payment, credit sale, held carts, returns, and discount rules.'],
+  ['inventory', 'Inventory', 'Stock movements, batch expiry, suppliers, and purchase orders.'],
+  ['analytics', 'Analytics', 'Insight pages, reports centre, daily closing, and scheduled reports.'],
 ];
 
 const architecture = [
-  ['React front end', 'Component based interface with Tailwind CSS, deployed on Vercel. Screens are built around daily store tasks, not decoration.'],
-  ['Express API', 'REST endpoints for auth, stores, products, sales, debtors, expenses, and reports, deployed on Render.'],
-  ['MongoDB', 'Flexible documents for products, sales, and store records that change shape as features grow.'],
-  ['Redis', 'Caching layer for repeated reads, keeping common dashboard requests fast.'],
+  ['React front end', 'Component based interface with Tailwind CSS, deployed on Vercel. Screens are built around daily store tasks, not decoration, and stay usable on a phone.'],
+  ['Express API', 'REST endpoints for auth, stores, products, sales, returns, suppliers, purchase orders, debtors, expenses, payments, reports, storefront orders, and reviews, deployed on Render.'],
+  ['Online storefront', 'A public storefront reads the same product and stock data as the dashboard, so online orders and in-store sales never disagree about inventory.'],
+  ['KingIce AI', 'The assistant queries the store records through the API with the signed-in user permissions, then answers from those figures. No store data, no answer.'],
+  ['MongoDB', 'Flexible documents for products, sales, stock movements, and store records that change shape as features grow.'],
+  ['Redis', 'Caching layer for repeated reads, keeping common dashboard and storefront requests fast.'],
   ['Cloudinary', 'Image storage and delivery for product photos, kept out of the main database.'],
-  ['JWT and RBAC', 'Signed tokens for sessions, with role checks on the server for every protected action.'],
+  ['JWT, custom roles, audit log', 'Signed tokens for sessions, custom roles with permission checks on the server, an audit log of sensitive actions, advanced settings per store, and password reset.'],
+  ['Signed receipt links', 'Public receipt links are signed, so a receipt opens only for whoever holds the exact link, without exposing the dashboard.'],
 ];
 
 const decisions = [
@@ -59,20 +103,34 @@ const decisions = [
   ['Roles enforced on the server', 'Hiding a button is not security. Permission checks live in the API, so a cashier account cannot call owner actions directly, even outside the interface.'],
   ['One platform, many stores', 'Data is scoped by store from the start. That shaped the models, the queries, and the dashboard, and it is the difference between a single shop tool and a platform.'],
   ['Separate front end and API', 'Vercel serves the interface, Render runs the API. Each side deploys on its own, and the API stays usable by a future mobile app.'],
+  ['KingIce AI grounded, not general', 'A general chatbot would guess at numbers. KingIce AI answers only from the store data it can read through the API, scoped by store and role, so every figure can be checked in the reports.'],
+  ['One inventory, two shopfronts', 'The online storefront and the POS share products and stock movements. Selling online did not mean a second catalogue to keep in sync by hand.'],
+  ['Ledgers over edits', 'Stock movements, the payments ledger, returns, and the audit log record what happened instead of quietly rewriting totals. When a number looks wrong, the trail explains it.'],
 ];
 
 const security = [
-  'Passwords are hashed, never stored in plain text.',
-  'JWT sessions with role-based access control on protected routes.',
+  'Passwords are hashed, never stored in plain text, with a password reset flow for locked-out owners.',
+  'JWT sessions with custom roles and role-based access control on protected routes.',
+  'An audit log records sensitive actions, so changes can be traced to an account.',
+  'Signed public receipt links open one receipt only, never the dashboard.',
   'Input validation on API requests before data reaches the database.',
   'Demo accounts use seeded demo data only, never real customer records.',
   'Secrets live in environment variables, not in the codebase.',
 ];
 
+const honestLimits = [
+  'Demo data: StoreOS is a self-built live demo, not used by a live business. No stores, customers, or revenue are claimed.',
+  'Email dispatch needs a provider: newsletter and scheduled report emails are built to send through an email service, which a real deployment must connect.',
+  'Billing needs a provider: charging owners for plans requires a payment provider integration before it can take real money.',
+  'KingIce AI answers from store data only. It is not a general chatbot and will not answer questions the store records cannot support.',
+];
+
 const learned = [
   'Modelling multi-store data early saves painful rewrites later.',
   'A POS screen lives or dies on speed. Every extra click costs the cashier time.',
+  'Returns, split payments, and credit sales are where simple sale models break. Ledgers and movements keep the numbers honest.',
   'Reports are only useful if the underlying sales and expense data is captured cleanly.',
+  'An assistant is only trusted if its answers can be checked. Grounding KingIce AI in store data made that possible.',
   'Deployment is part of the product. Environment setup, CORS, and hosting choices need the same care as features.',
 ];
 
@@ -80,7 +138,7 @@ const next = [
   'Offline support for sales during network or power interruptions, with sync when connection returns.',
   'Barcode scanning and receipt printing for faster checkout.',
   'Automated test coverage across the API and critical POS flows.',
-  'Supplier records and purchase orders beside inventory.',
+  'Connect email and billing providers for a production deployment.',
   'A mobile companion app for owners checking performance away from the store.',
 ];
 
@@ -108,9 +166,11 @@ export default function StoreOSCaseStudy() {
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
               A multi-store retail management platform I designed and built end to end to prove
-              full-stack engineering in public. It runs live with demo data, so anyone can open
-              it, sign in with a demo account, and test the real product. It is not used by a
-              live business, and this page does not pretend otherwise.
+              full-stack engineering in public: POS and returns, stock and suppliers, debtors
+              and daily closing, an online storefront, and KingIce AI answering from store
+              data. It runs live with demo data, so anyone can open it, sign in with a demo
+              account, and test the real product. It is not used by a live business, and this
+              page does not pretend otherwise.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="https://kingice-storeos.vercel.app" target="_blank" rel="noopener noreferrer" className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
@@ -168,8 +228,9 @@ export default function StoreOSCaseStudy() {
             <h3 className="eyebrow">What success meant</h3>
             <ul className="mt-4 space-y-4">
               {[
-                'A working POS, inventory, debtors, expenses, and analytics in one product.',
-                'Role-based access that holds up at the API level, not just in the interface.',
+                'Sell, stock, money, and growth in one product: POS, returns, suppliers, purchase orders, debtors, payments ledger, daily closing, reports, and an online storefront.',
+                'KingIce AI that answers from store data, with figures that can be checked in the reports.',
+                'Custom roles and an audit log that hold up at the API level, not just in the interface.',
                 'Deployed live with demo accounts, so the work can be inspected, not just described.',
                 'Honest presentation: demo data, no invented stores, customers, or revenue.',
               ].map((item) => (
@@ -182,13 +243,25 @@ export default function StoreOSCaseStudy() {
 
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
         <SectionHead no="02" label="Features" title="Built around the daily work of a store." />
-        <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(([title, body], i) => (
-            <motion.div key={title} {...fade} className="bg-paper p-7">
-              <p className="font-mono text-sm text-accent">0{i + 1}</p>
-              <h3 className="mt-3 font-display text-2xl font-medium">{title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{body}</p>
-            </motion.div>
+        <div className="space-y-12">
+          {featureGroups.map((group, gi) => (
+            <div key={group.name}>
+              <div className="mb-5 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                <h3 className="font-display text-3xl font-medium">
+                  <span className="mr-3 font-mono text-sm text-accent">0{gi + 1}</span>
+                  {group.name}
+                </h3>
+                <p className="text-sm text-muted">{group.summary}</p>
+              </div>
+              <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+                {group.items.map(([title, body]) => (
+                  <motion.div key={title} {...fade} className="min-w-0 bg-paper p-7">
+                    <h4 className="font-display text-2xl font-medium leading-tight">{title}</h4>
+                    <p className="mt-3 leading-relaxed text-muted">{body}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>
@@ -225,7 +298,7 @@ export default function StoreOSCaseStudy() {
           ))}
         </dl>
         <p className="mt-6 font-mono text-xs leading-relaxed">
-          React · Tailwind CSS · Node.js · Express · MongoDB · JWT · RBAC · Redis · Cloudinary · Vercel · Render
+          React · Tailwind CSS · Node.js · Express · MongoDB · JWT · Custom roles · Audit log · Redis · Cloudinary · Online storefront · KingIce AI · Vercel · Render
         </p>
       </section>
 
@@ -242,12 +315,25 @@ export default function StoreOSCaseStudy() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-        <SectionHead no="06" label="Security" title="Demo data, real safeguards." />
-        <ul className="grid gap-x-10 gap-y-4 md:grid-cols-2">
-          {security.map((item) => (
-            <li key={item} className="border-t border-line pt-4 leading-relaxed text-muted">{item}</li>
-          ))}
-        </ul>
+        <SectionHead no="06" label="Security and honest limits" title="Demo data, real safeguards, clear limits." />
+        <div className="grid gap-12 md:grid-cols-2">
+          <div>
+            <h3 className="eyebrow">Security</h3>
+            <ul className="mt-4 space-y-4">
+              {security.map((item) => (
+                <li key={item} className="border-t border-line pt-4 leading-relaxed text-muted">{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="eyebrow">Honest limits</h3>
+            <ul className="mt-4 space-y-4">
+              {honestLimits.map((item) => (
+                <li key={item} className="border-t border-line pt-4 leading-relaxed text-muted">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
@@ -279,9 +365,10 @@ export default function StoreOSCaseStudy() {
             Want a system like this for your business?
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/80">
-            Open the live demo, explore it with the demo accounts, and check the code on GitHub.
-            If you need a dashboard, store system, or business platform of your own, message me
-            and we will scope it properly.
+            Open the live demo, explore the storefront and KingIce AI with the demo accounts,
+            and check the code on GitHub. If you need a dashboard, store system, online
+            storefront, or business platform of your own, message me and we will scope it
+            properly.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="https://kingice-storeos.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-accent hover:text-paper">

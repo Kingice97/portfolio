@@ -22,8 +22,8 @@ const work = [
   {
     no: '01',
     name: 'KingIce StoreOS',
-    kind: 'Multi-store management platform · Live demo',
-    body: 'A self-built platform for running more than one store from one place: inventory, POS sales, expenses, debtors, analytics, and role-based access. I built it to test myself end to end: React front end, Node/Express API, JWT authentication, Redis, and Cloudinary, and deployed it with demo data so interviewers can explore it.',
+    kind: 'Multi-store management platform · Online storefront · Live demo',
+    body: 'A self-built platform for running more than one store from one place, and selling online too. Sell: POS with split payment, credit sale, held carts, returns, and discount rules. Stock: inventory, stock movements, batch expiry, suppliers, and purchase orders. Money: debtors, expenses, payments ledger, daily closing, and a reports centre. Grow: an online storefront with online orders, product reviews, and a newsletter. KingIce AI answers questions from the store data itself. I built it end to end, React front end, Node/Express API, JWT authentication, Redis, and Cloudinary, and deployed it with demo data so interviewers can explore it.',
     stack: 'React · Tailwind CSS · Node.js · Express · MongoDB · JWT/RBAC · Redis · Cloudinary · Vercel · Render',
     image: 'https://kingice-storeos.vercel.app/screenshots/dashboard.png',
     imageAlt: 'KingIce StoreOS dashboard with revenue analytics and store overview',
@@ -147,7 +147,7 @@ export default function Home() {
         <dl className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {[
             ['Now', 'Product Development Manager, STAX Nigeria (remote)'],
-            ['Live demo', 'KingIce StoreOS, deployed with demo data'],
+            ['Live demo', 'KingIce StoreOS with storefront and KingIce AI, demo data'],
             ['In build', 'Chefteen & StoreBook at STAX'],
             ['Core stack', 'React · Next.js · Node · Flutter'],
           ].map(([k, v], i) => (

@@ -76,7 +76,7 @@ const questions = [
     question: 'Can you build a dashboard or business system?',
     answer: [
       'Yes. Dashboards and business systems are a strength. I build tools for sales, inventory, bookings, staff roles, reports, and daily operations.',
-      'KingIce StoreOS is my live demo with POS, inventory, debtors, expenses, analytics, and staff roles, using demo data.',
+      'KingIce StoreOS is my live demo: POS with split payment and returns, inventory with suppliers and purchase orders, debtors, expenses, a payments ledger, daily closing, reports, an online storefront, and KingIce AI answering from store data. It uses demo data.',
     ],
     related: ['storeos', 'start'],
   },
@@ -85,7 +85,8 @@ const questions = [
     question: 'Can I see the StoreOS demo?',
     answer: [
       'Yes. KingIce StoreOS is a self-built multi-store platform I created to prove end to end engineering.',
-      'It is a live demo with demo data, with POS, inventory, analytics, and role-based access. You can explore it safely.',
+      'It is a live demo with demo data. Sell with POS, returns, and discount rules. Track stock, suppliers, and purchase orders. Watch the money with debtors, a payments ledger, daily closing, and reports. Grow with an online storefront, online orders, product reviews, and a newsletter.',
+      'KingIce AI answers questions from the store data itself, not as a general chatbot. Custom roles and an audit log control who can do what. You can explore it safely.',
     ],
     links: [
       { label: 'Read the case study', href: '/storeos-case-study' },
