@@ -15,13 +15,26 @@ function WhatsAppIcon() {
 
 const questions = [
   {
+    id: 'build',
+    question: 'What can you build for my business?',
+    answer: [
+      'Quite a lot, and we start from what your business needs most. Common builds: business websites, ecommerce stores, booking systems, web apps and dashboards, mobile apps, secure online payments, redesigns and upgrades, and Google Business Profile setup.',
+      'Popular systems include restaurant and food ordering, real estate listings, salon and barber booking, school portals and admissions, clinic and pharmacy websites, fashion and beauty stores, logistics and shipment tracking, and events and ticketing.',
+      'Tell me what your business does and where work gets stuck. I will suggest the simplest system that fits, with scope, price, and timeline confirmed in writing before we start.',
+    ],
+    links: [
+      { label: 'See what I build', href: '/#what-i-build' },
+    ],
+    related: ['price', 'start'],
+  },
+  {
     id: 'services',
     question: 'What services do you offer?',
     answer: [
       'I build business websites and redesigns, e-commerce stores, web applications and dashboards, mobile apps, and backend APIs.',
       'I also set up Google Business Profiles and lead product planning from idea to launch.',
     ],
-    related: ['price', 'start'],
+    related: ['build', 'price'],
   },
   {
     id: 'price',

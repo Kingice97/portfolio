@@ -9,6 +9,10 @@ const fade = {
   transition: { duration: 0.55, ease: 'easeOut' },
 };
 
+const BUSINESS_WHATSAPP_URL = `https://wa.me/2348145659286?text=${encodeURIComponent(
+  'Hello Olubiyi, I saw your portfolio.\nI want to build a system for my business.\nBusiness type:\nWhat I need:\nTimeline:'
+)}`;
+
 function SectionHead({ no, label, title }) {
   return (
     <div className="mb-10 grid gap-3 border-t border-ink pt-5 md:grid-cols-12 md:items-baseline">
@@ -58,6 +62,28 @@ const services = [
   ['Mobile applications', 'Flutter and React Native apps, from Figma design to backend integration and release preparation.'],
   ['Backend & APIs', 'Node.js, Express, and NestJS services: authentication, role-based access, databases, caching, and third-party integrations.'],
   ['Product leadership', 'Planning, requirements, hosting decisions, and coordinating engineers: the part between “good idea” and “in production.”'],
+];
+
+const buildList = [
+  ['Business websites', 'Clear service pages, trust details, enquiry forms, and WhatsApp contact, built to turn visitors into conversations.'],
+  ['Ecommerce stores', 'Product catalogue, cart, checkout, delivery options, and order management for selling online with less manual work.'],
+  ['Booking systems', 'Services, staff choice, available time slots, appointment requests, and reminders in one simple flow.'],
+  ['Web apps and dashboards', 'Staff tools for sales, stock, customers, reports, and daily operations, with roles for who can see and do what.'],
+  ['Mobile apps', 'Customer or staff apps connected to your website and backend, scoped around the features people will use every week.'],
+  ['Secure online payments', 'Checkout, payment links, invoices, and receipts through trusted payment providers, connected to your orders or bookings.'],
+  ['Redesigns and upgrades', 'Keep what already works, fix what confuses customers, and add missing pieces like forms, payments, or booking.'],
+  ['Google Business Profile setup', 'Location, photos, opening hours, services, and contact details set up properly, linked to your website and WhatsApp.'],
+];
+
+const popularSystems = [
+  ['Restaurant and food ordering', 'Menu, table or delivery orders, online payment, and WhatsApp handoff.'],
+  ['Real estate listings', 'Searchable properties, photo galleries, filters, and viewing enquiries.'],
+  ['Salon and barber booking', 'Services, stylist or barber choice, time slots, and appointment reminders.'],
+  ['School portals and admissions', 'Admissions forms, parent updates, student records, and fee payment flow.'],
+  ['Clinic and pharmacy websites', 'Services, appointment requests, refill enquiries, opening hours, and trust information.'],
+  ['Fashion and beauty stores', 'Catalogue, sizes and variants, cart, checkout, and delivery options.'],
+  ['Logistics and shipment tracking', 'Waybill lookup, shipment status, delivery updates, and customer notifications.'],
+  ['Events and ticketing', 'Event pages, ticket sales, attendee lists, and QR check-in at the door.'],
 ];
 
 const designDirections = [
@@ -317,9 +343,98 @@ export default function Home() {
       </section>
 
 
+      {/* What I build */}
+      <section id="what-i-build" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+        <SectionHead no="03" label="What I build" title="Systems for real businesses." />
+        <div className="mb-10 grid gap-6 md:grid-cols-12">
+          <p className="text-lg leading-relaxed text-muted md:col-span-8">
+            If your business runs on calls, chats, notebooks, and spreadsheets, I can turn the
+            repeatable parts into a clear online system: a website that brings enquiries, a store
+            that takes orders, or a dashboard your team can run the day from. This is product
+            engineering, not just pages: data, roles, payments, reports, and deployment are
+            planned together, so the system still makes sense as the business grows.
+          </p>
+          <p className="border-l-2 border-accent pl-5 font-medium leading-relaxed md:col-span-4">
+            Based in Nigeria, working remotely. The list below is what I can build for you, shaped
+            around how your business already works. StoreOS, my self-built live demo, shows the
+            same pattern end to end: sales, stock, money, and an online storefront in one system.
+          </p>
+        </div>
+
+        <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+          {buildList.map(([title, body], i) => (
+            <motion.div key={title} {...fade} className="bg-paper p-7">
+              <p className="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</p>
+              <h3 className="mt-3 font-display text-2xl font-medium">{title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{body}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.div {...fade} className="mt-10 border border-ink bg-accent text-paper">
+          <div className="grid gap-6 border-b border-paper/25 p-7 sm:p-9 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/65">Popular business systems</p>
+              <h3 className="mt-3 font-display text-3xl font-medium leading-tight sm:text-4xl">
+                Start from a familiar shape, then fit it to your business.
+              </h3>
+            </div>
+            <p className="leading-relaxed text-paper/80 md:col-span-4">
+              These are common systems businesses ask for. Yours can start smaller and grow as
+              the need becomes clear.
+            </p>
+          </div>
+          <ol className="grid sm:grid-cols-2">
+            {popularSystems.map(([title, body], i) => (
+              <li
+                key={title}
+                className={`flex gap-5 border-paper/20 p-7 sm:p-8 ${i % 2 === 0 ? 'sm:border-r' : ''} ${i < popularSystems.length - 2 ? 'border-b' : ''} ${i === popularSystems.length - 2 ? 'max-sm:border-b' : ''}`}
+              >
+                <span className="font-mono text-sm text-paper/60">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h4 className="font-display text-xl font-medium leading-snug">{title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/80">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="flex flex-col gap-5 border-t border-paper/25 p-7 sm:p-9 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-xl font-display text-2xl font-medium leading-snug">
+              Tell me what your business does. I will suggest the simplest system that fits.
+            </p>
+            <a
+              href={BUSINESS_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 bg-paper px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-ink hover:text-paper"
+            >
+              Start on WhatsApp <ArrowUpRight size={14} aria-hidden />
+            </a>
+          </div>
+        </motion.div>
+
+        <motion.div {...fade} className="mt-8 flex flex-col gap-4 border-t border-ink pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-md text-sm leading-relaxed text-muted">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Proof, not promises: </span>
+            check the work behind this list before you enquire, whether you are hiring or buying.
+          </p>
+          <p className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-[0.18em]">
+            <a href="/storeos-case-study" className="link-underline inline-flex items-center gap-1">
+              StoreOS case study <ArrowUpRight size={14} aria-hidden />
+            </a>
+            <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1">
+              View CV <ArrowUpRight size={14} aria-hidden />
+            </a>
+            <a href="https://github.com/Kingice97" target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1">
+              GitHub <ArrowUpRight size={14} aria-hidden />
+            </a>
+          </p>
+        </motion.div>
+      </section>
+
       {/* Design range */}
       <section id="design" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
-        <SectionHead no="03" label="Design range" title="Design adapts to your business." />
+        <SectionHead no="04" label="Design range" title="Design adapts to your business." />
         <div className="mb-10 grid gap-6 md:grid-cols-12">
           <p className="text-lg leading-relaxed text-muted md:col-span-8">
             StoreOS and this portfolio share my signature deep green because they are my own products.
@@ -357,7 +472,7 @@ export default function Home() {
 
       {/* Experience */}
       <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
-        <SectionHead no="04" label="Experience" title="Where I’ve been doing it." />
+        <SectionHead no="05" label="Experience" title="Where I’ve been doing it." />
         <ol>
           {experience.map((job) => (
             <motion.li key={job.role + job.period} {...fade} className="grid gap-3 border-t border-line py-8 md:grid-cols-12">
@@ -374,7 +489,7 @@ export default function Home() {
 
       {/* Stack + process */}
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-        <SectionHead no="05" label="Stack & process" title="Tools, grouped by job." />
+        <SectionHead no="06" label="Stack & process" title="Tools, grouped by job." />
         <div className="grid gap-12 md:grid-cols-2">
           <dl>
             {stack.map(([k, v]) => (
@@ -400,7 +515,7 @@ export default function Home() {
 
       {/* About */}
       <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
-        <SectionHead no="06" label="About" title="Engineer first, manager by promotion." />
+        <SectionHead no="07" label="About" title="Engineer first, manager by promotion." />
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-5 text-lg leading-relaxed text-muted md:col-span-7">
             <p>
@@ -442,7 +557,7 @@ export default function Home() {
       {/* Contact */}
       <section id="contact" className="scroll-mt-24 border-t border-ink bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">07: Contact</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">08: Contact</p>
           <h2 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
             Have a product to build, or a team that needs one led?
           </h2>
