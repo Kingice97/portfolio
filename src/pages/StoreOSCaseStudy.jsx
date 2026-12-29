@@ -197,7 +197,7 @@ export default function StoreOSCaseStudy() {
         </motion.div>
         <motion.figure {...fade} className="mt-14">
           <img
-            src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg"
+            src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=logo20261229"
             alt="KingIce StoreOS dashboard with revenue analytics and store overview"
             className="w-full border border-ink"
             loading="eager"
@@ -274,7 +274,7 @@ export default function StoreOSCaseStudy() {
           {screens.map(([slug, title, body]) => (
             <motion.figure key={slug} {...fade}>
               <img
-                src={`https://kingice-storeos.vercel.app/screenshots/${slug}.svg`}
+                src={`https://kingice-storeos.vercel.app/screenshots/${slug}.svg?v=logo20261229`}
                 alt={`KingIce StoreOS ${title.toLowerCase()} screen with demo data`}
                 className="w-full border border-ink"
                 loading="lazy"
