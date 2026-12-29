@@ -64,6 +64,7 @@ const featureGroups = [
     summary: 'Sell online from the same stock you sell in store.',
     items: [
       ['Online storefront and online orders', 'A public online storefront fed by the same inventory, with online orders flowing back into the dashboard.'],
+      ['Storefront themes', 'Owners choose a premium storefront theme, Deep Green, Warm Restaurant, Fashion Minimal, Fintech Dark, Healthcare Calm, or Royal Boutique, preview it exactly as customers see it, and save it to their store settings. The shared demo theme stays protected.'],
       ['Product reviews and newsletter', 'Reviews on products and a newsletter list, so the storefront builds trust and repeat visits.'],
       ['Multi store and signup onboarding', 'More than one store under one account, with signup onboarding that walks a new owner into their first store.'],
     ],
