@@ -162,7 +162,7 @@ export default function StoreOSCaseStudy() {
         </a>
         <motion.div {...fade} className="mt-10 grid gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
-            <p className="eyebrow">Case study · Self-built live demo</p>
+            <div className="flex items-center gap-4"><img src="https://kingice-storeos.vercel.app/logo.svg" alt="KingIce StoreOS logo" width={56} height={56} className="h-14 w-14 rounded-2xl" /><p className="eyebrow">Case study · Self-built live demo</p></div>
             <h1 className="mt-6 font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl">
               KingIce StoreOS: <span className="italic text-accent">one dashboard</span> for every store.
             </h1>
