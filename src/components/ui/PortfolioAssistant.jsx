@@ -51,7 +51,20 @@ const questions = [
       'Yes. Redesigns and upgrades are a core part of my work.',
       'I can keep what already works, fix what confuses customers, and add missing pieces like booking, enquiry forms, payments, or WhatsApp handoff.',
     ],
-    related: ['price', 'google'],
+    related: ['design', 'price'],
+  },
+  {
+    id: 'design',
+    question: 'Will my website look like your portfolio?',
+    answer: [
+      'No. This portfolio and StoreOS use my signature deep green because they are my own products.',
+      'Your website will start from your brand, your customers, and the job it must do. Directions can be editorial premium, fintech clean, restaurant warm, school friendly, or ecommerce bold.',
+      'You can see style direction examples on the portfolio. They are not client projects, they show the range we can choose from together.',
+    ],
+    links: [
+      { label: 'See design directions', href: '/#design' },
+    ],
+    related: ['services', 'start'],
   },
   {
     id: 'google',

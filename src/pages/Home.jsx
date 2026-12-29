@@ -60,6 +60,117 @@ const services = [
   ['Product leadership', 'Planning, requirements, hosting decisions, and coordinating engineers: the part between “good idea” and “in production.”'],
 ];
 
+const designDirections = [
+  {
+    name: 'Editorial premium',
+    fit: 'Portfolio, consultancy, professional services',
+    note: 'My signature direction. Paper, ink, deep green, serif headlines, calm spacing.',
+    headline: 'Work with a paper trail.',
+    cta: 'See selected work',
+    items: ['Case study', 'Services', 'Contact'],
+    shell: 'bg-[#F7F3EC] text-[#16130E]',
+    panel: 'bg-white/60 border-[#D8D0C2]',
+    accent: 'bg-[#1E4D3B] text-[#F7F3EC]',
+    bar: 'bg-[#16130E]/70',
+    soft: 'bg-[#1E4D3B]/15',
+    headlineClass: 'font-display',
+    radius: 'rounded-none',
+  },
+  {
+    name: 'Fintech clean',
+    fit: 'Payments, savings, dashboards, SaaS',
+    note: 'Clean blue, clear numbers, rounded cards, trust first layout.',
+    headline: 'Your money, clearly in view.',
+    cta: 'Open account',
+    items: ['Balance', 'Transfers', 'Cards'],
+    shell: 'bg-[#EEF4FF] text-[#0B1F4A]',
+    panel: 'bg-white border-[#C9D9F6] shadow-[0_10px_24px_rgba(37,99,235,0.12)]',
+    accent: 'bg-[#2563EB] text-white',
+    bar: 'bg-[#0B1F4A]/70',
+    soft: 'bg-[#2563EB]/12',
+    headlineClass: 'font-sans font-semibold tracking-tight',
+    radius: 'rounded-2xl',
+  },
+  {
+    name: 'Restaurant warm',
+    fit: 'Restaurants, cafes, food brands, hospitality',
+    note: 'Warm cream, rich brown, appetising type, menu led sections.',
+    headline: 'Fresh plates, warm welcome.',
+    cta: 'View menu',
+    items: ['Jollof plate', 'Grill', 'Drinks'],
+    shell: 'bg-[#FFF4E6] text-[#3B2113]',
+    panel: 'bg-[#FFFBF4] border-[#E8C9A8]',
+    accent: 'bg-[#B45309] text-white',
+    bar: 'bg-[#3B2113]/70',
+    soft: 'bg-[#B45309]/15',
+    headlineClass: 'font-display',
+    radius: 'rounded-[1.4rem]',
+  },
+  {
+    name: 'School friendly',
+    fit: 'Schools, training centres, EdTech',
+    note: 'Bright, rounded, parent friendly, clear admissions path.',
+    headline: 'Learning that feels like home.',
+    cta: 'Apply now',
+    items: ['Admissions', 'Classes', 'Parents'],
+    shell: 'bg-[#FFF8E1] text-[#263238]',
+    panel: 'bg-white border-[#F2D492] shadow-[0_10px_24px_rgba(245,158,11,0.14)]',
+    accent: 'bg-[#F59E0B] text-[#263238]',
+    bar: 'bg-[#263238]/70',
+    soft: 'bg-[#38BDF8]/20',
+    headlineClass: 'font-sans font-semibold tracking-tight',
+    radius: 'rounded-[1.8rem]',
+  },
+  {
+    name: 'Ecommerce bold',
+    fit: 'Stores, fashion, beauty, product brands',
+    note: 'Bold contrast, product first cards, strong prices and offers.',
+    headline: 'New drops. No long talk.',
+    cta: 'Shop now',
+    items: ['Sneakers', 'Watches', 'Bags'],
+    shell: 'bg-[#111111] text-white',
+    panel: 'bg-[#1D1D1D] border-white/15',
+    accent: 'bg-[#FACC15] text-[#111111]',
+    bar: 'bg-white/80',
+    soft: 'bg-white/12',
+    headlineClass: 'font-sans font-semibold uppercase tracking-tight',
+    radius: 'rounded-xl',
+  },
+];
+
+function DesignMock({ direction }) {
+  return (
+    <div className={`${direction.shell} ${direction.radius} overflow-hidden border border-ink/10 p-4`} aria-hidden="true">
+      <div className="flex items-center justify-between">
+        <div className="flex gap-1.5">
+          <span className={`h-2 w-2 rounded-full ${direction.soft}`} />
+          <span className={`h-2 w-2 rounded-full ${direction.soft}`} />
+          <span className={`h-2 w-2 rounded-full ${direction.soft}`} />
+        </div>
+        <div className="flex gap-2">
+          <span className={`h-1.5 w-8 rounded-full ${direction.bar} opacity-40`} />
+          <span className={`h-1.5 w-8 rounded-full ${direction.bar} opacity-40`} />
+        </div>
+      </div>
+      <p className={`mt-5 text-[1.45rem] leading-[1.08] ${direction.headlineClass}`}>{direction.headline}</p>
+      <div className="mt-4 space-y-2">
+        <span className={`block h-2 w-11/12 rounded-full ${direction.bar} opacity-25`} />
+        <span className={`block h-2 w-8/12 rounded-full ${direction.bar} opacity-20`} />
+      </div>
+      <span className={`mt-5 inline-flex px-4 py-2 text-xs font-semibold ${direction.accent} ${direction.radius}`}>{direction.cta}</span>
+      <div className="mt-5 grid grid-cols-3 gap-2">
+        {direction.items.map((item) => (
+          <div key={item} className={`${direction.panel} ${direction.radius} border p-2.5`}>
+            <span className={`block h-7 ${direction.soft} ${direction.radius}`} />
+            <span className="mt-2 block truncate text-[11px] font-medium">{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
 const experience = [
   {
     period: 'Oct 2026 - Present',
@@ -205,9 +316,48 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* Design range */}
+      <section id="design" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+        <SectionHead no="03" label="Design range" title="Design adapts to your business." />
+        <div className="mb-10 grid gap-6 md:grid-cols-12">
+          <p className="text-lg leading-relaxed text-muted md:col-span-8">
+            StoreOS and this portfolio share my signature deep green because they are my own products.
+            Client work starts from your brand, your customers, and the job the site must do.
+            The cards below are style directions, not client projects. They show the range we can choose from together.
+          </p>
+          <p className="border-l-2 border-accent pl-5 font-medium leading-relaxed md:col-span-4">
+            Your brand leads. My job is to make it clear, premium, and easy to act on.
+          </p>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {designDirections.map((direction) => (
+            <motion.article key={direction.name} {...fade} className="border border-line bg-white/50 p-5">
+              <DesignMock direction={direction} />
+              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Style direction</p>
+              <h3 className="mt-2 font-display text-2xl font-medium">{direction.name}</h3>
+              <p className="mt-1 text-sm font-medium">{direction.fit}</p>
+              <p className="mt-3 leading-relaxed text-muted">{direction.note}</p>
+            </motion.article>
+          ))}
+          <motion.article {...fade} className="flex flex-col justify-between border border-ink bg-ink p-6 text-paper">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">Not sure yet?</p>
+              <h3 className="mt-3 font-display text-3xl font-medium leading-tight">We choose the direction before we build.</h3>
+              <p className="mt-4 leading-relaxed text-paper/75">
+                Send your logo, colours, or a site you like. I will recommend a direction that fits your customers, then design around your brand, not mine.
+              </p>
+            </div>
+            <a href="#contact" className="mt-8 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em] underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+              Start with your brand <ArrowUpRight size={14} aria-hidden />
+            </a>
+          </motion.article>
+        </div>
+      </section>
+
       {/* Experience */}
       <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
-        <SectionHead no="03" label="Experience" title="Where I’ve been doing it." />
+        <SectionHead no="04" label="Experience" title="Where I’ve been doing it." />
         <ol>
           {experience.map((job) => (
             <motion.li key={job.role + job.period} {...fade} className="grid gap-3 border-t border-line py-8 md:grid-cols-12">
@@ -224,7 +374,7 @@ export default function Home() {
 
       {/* Stack + process */}
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-        <SectionHead no="04" label="Stack & process" title="Tools, grouped by job." />
+        <SectionHead no="05" label="Stack & process" title="Tools, grouped by job." />
         <div className="grid gap-12 md:grid-cols-2">
           <dl>
             {stack.map(([k, v]) => (
@@ -250,7 +400,7 @@ export default function Home() {
 
       {/* About */}
       <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
-        <SectionHead no="05" label="About" title="Engineer first, manager by promotion." />
+        <SectionHead no="06" label="About" title="Engineer first, manager by promotion." />
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-5 text-lg leading-relaxed text-muted md:col-span-7">
             <p>
@@ -292,7 +442,7 @@ export default function Home() {
       {/* Contact */}
       <section id="contact" className="scroll-mt-24 border-t border-ink bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">06: Contact</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">07: Contact</p>
           <h2 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
             Have a product to build, or a team that needs one led?
           </h2>
