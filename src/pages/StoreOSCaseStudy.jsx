@@ -171,13 +171,17 @@ export default function StoreOSCaseStudy() {
               A multi-store retail management platform I designed and built end to end to prove
               full-stack engineering in public: POS and returns, stock and suppliers, debtors
               and daily closing, an online storefront, and KingIce AI answering from store
-              data. It runs live with demo data, so anyone can open it, sign in with a demo
-              account, and test the real product. It is not used by a live business, and this
-              page does not pretend otherwise.
+              data. It runs live with demo data, so anyone can explore the shared demo with a
+              sample account, no signup needed, or create their own private store on a trial
+              and sign in to manage it. It is not used by a live business, and this page does
+              not pretend otherwise.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="https://kingice-storeos.vercel.app" target="_blank" rel="noopener noreferrer" className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
-                Open live demo
+                Explore shared demo
+              </a>
+              <a href="https://kingice-storeos.vercel.app/signup" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
+                Create your own store
               </a>
               <a href="https://github.com/Kingice97/kingice-storeos" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
                 View GitHub
@@ -368,14 +372,20 @@ export default function StoreOSCaseStudy() {
             Want a system like this for your business?
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/80">
-            Open the live demo, explore the storefront and KingIce AI with the demo accounts,
-            and check the code on GitHub. If you need a dashboard, store system, online
-            storefront, or business platform of your own, message me and we will scope it
-            properly.
+            Start with the shared demo, no account to create, and explore the storefront and
+            KingIce AI with the sample accounts. Then create your own private store on a trial,
+            sign in, and manage it yourself, separate from the demo. Honest limits: no payment
+            provider and no marketing email provider are connected yet, so the trial is for
+            trying the workflow and managing carefully. If you need a production dashboard,
+            store system, online storefront, or business platform, message me and we will scope
+            it properly.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="https://kingice-storeos.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-accent hover:text-paper">
-              Open live demo <ArrowUpRight size={14} aria-hidden />
+              Explore shared demo <ArrowUpRight size={14} aria-hidden />
+            </a>
+            <a href="https://kingice-storeos.vercel.app/signup" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-paper hover:text-ink">
+              Create your own store <ArrowUpRight size={14} aria-hidden />
             </a>
             <a href="https://github.com/Kingice97/kingice-storeos" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-paper hover:text-ink">
               GitHub <ArrowUpRight size={14} aria-hidden />
