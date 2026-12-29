@@ -140,33 +140,96 @@ export default function PortfolioAssistant() {
   const [selectedId, setSelectedId] = useState(null);
   const scrollRef = useRef(null);
   const closeRef = useRef(null);
+  const triggerRef = useRef(null);
+  const previousOverflowRef = useRef(null);
   const selected = selectedId ? questionById[selectedId] : null;
+
+  function releaseScrollLock() {
+    if (previousOverflowRef.current) {
+      document.body.style.overflow = previousOverflowRef.current.body;
+      document.documentElement.style.overflow = previousOverflowRef.current.html;
+      previousOverflowRef.current = null;
+    }
+  }
 
   useEffect(() => {
     if (!open) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    if (closeRef.current) closeRef.current.focus();
-    return () => {
-      document.body.style.overflow = previousOverflow;
+    previousOverflowRef.current = {
+      body: document.body.style.overflow,
+      html: document.documentElement.style.overflow,
     };
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    if (closeRef.current) closeRef.current.focus();
+    return releaseScrollLock;
   }, [open]);
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [selectedId, open]);
 
+  function closePanel(returnFocus = true) {
+    releaseScrollLock();
+    setOpen(false);
+    setSelectedId(null);
+    if (returnFocus) {
+      window.requestAnimationFrame(() => {
+        if (triggerRef.current) triggerRef.current.focus();
+      });
+    }
+  }
+
   useEffect(() => {
+    if (!open) return undefined;
     function onKey(event) {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') closePanel();
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [open]);
 
-  function closePanel() {
-    setOpen(false);
-    setSelectedId(null);
+  function goToSection(hash) {
+    const id = hash.replace(/^#/, '');
+    // On another page (for example the case study), load home at the section.
+    if (window.location.pathname !== '/') {
+      window.location.href = `/#${id}`;
+      return;
+    }
+    window.history.pushState(null, '', `#${id}`);
+    // Wait for the panel to unmount and the scroll lock to release.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const section = document.getElementById(id);
+        if (!section) return;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        const heading = section.querySelector('h1, h2, h3');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1');
+          heading.classList.add('focus:outline-none');
+          window.setTimeout(() => heading.focus({ preventScroll: true }), reduceMotion ? 0 : 650);
+        }
+      });
+    });
+  }
+
+  function handleAnswerLink(event, href) {
+    const hashMatch = href.match(/^(?:\/#|#)([\w-]+)$/);
+    if (hashMatch) {
+      // Internal section: close first, then scroll, so the section is
+      // never hidden under the panel or blocked by the scroll lock.
+      event.preventDefault();
+      closePanel(false);
+      goToSection(hashMatch[1]);
+      return;
+    }
+    if (href.startsWith('/')) {
+      // Internal page such as the case study: close and release the
+      // scroll lock, then let the browser navigate normally.
+      closePanel(false);
+    }
+    // External links open in a new tab and email opens the mail app.
+    // The panel stays open behind them, which is the expected behaviour.
   }
 
   return (
@@ -174,6 +237,7 @@ export default function PortfolioAssistant() {
       {!open && (
         <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-2.5 sm:right-6">
           <button
+            ref={triggerRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-expanded={open}
@@ -217,7 +281,7 @@ export default function PortfolioAssistant() {
             <button
               ref={closeRef}
               type="button"
-              onClick={closePanel}
+              onClick={() => closePanel()}
               aria-label="Close Portfolio Assistant"
               className="shrink-0 rounded-full p-1.5 text-paper hover:bg-paper/15 focus-visible:ring-paper"
             >
@@ -274,11 +338,14 @@ export default function PortfolioAssistant() {
                       <a
                         key={link.href}
                         href={link.href}
+                        onClick={(event) => handleAnswerLink(event, link.href)}
                         {...(link.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                         className="inline-flex items-center gap-2 bg-ink px-4 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent"
                       >
                         {link.label}
-                        <ExternalLink size={16} aria-hidden />
+                        {link.href.startsWith('/')
+                          ? <ArrowRight size={16} aria-hidden />
+                          : <ExternalLink size={16} aria-hidden />}
                       </a>
                     ))}
                   </div>
