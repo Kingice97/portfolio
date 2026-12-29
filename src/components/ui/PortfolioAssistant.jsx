@@ -250,7 +250,7 @@ export default function PortfolioAssistant() {
             aria-expanded={open}
             aria-controls="portfolio-assistant-panel"
             aria-label="Ask about my services"
-            className="flex h-12 items-center gap-2 rounded-full border border-ink/80 bg-paper/90 px-3.5 text-ink shadow-[0_8px_24px_rgba(22,19,14,0.20)] backdrop-blur transition-colors hover:bg-accent hover:text-paper"
+            className="flex h-12 items-center gap-2 rounded-full border border-ink/80 bg-paper px-3.5 text-ink shadow-[0_4px_14px_rgba(22,19,14,0.18)] transition-colors hover:bg-accent hover:text-paper sm:bg-paper/90 sm:shadow-[0_8px_24px_rgba(22,19,14,0.20)] sm:backdrop-blur"
           >
             <MessageCircle size={20} aria-hidden />
             <span className="hidden text-[13px] font-semibold sm:inline">Ask about my services</span>
@@ -262,10 +262,10 @@ export default function PortfolioAssistant() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Olubiyi on WhatsApp"
-            className="group flex h-12 items-center gap-0 rounded-full bg-[#0B6B3A]/95 px-3.5 text-white shadow-[0_8px_24px_rgba(22,19,14,0.24)] backdrop-blur transition-all hover:bg-[#09572F] focus-visible:ring-[#0B6B3A]"
+            className="group flex h-12 items-center gap-0 rounded-full bg-[#0B6B3A] px-3.5 text-white shadow-[0_4px_14px_rgba(22,19,14,0.20)] transition-colors hover:bg-[#09572F] focus-visible:ring-[#0B6B3A] sm:bg-[#0B6B3A]/95 sm:shadow-[0_8px_24px_rgba(22,19,14,0.24)] sm:backdrop-blur"
           >
             <WhatsAppIcon />
-            <span className="max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-semibold transition-all duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">
+            <span className="max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-semibold transition-[max-width,margin] duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">
               Chat on WhatsApp
             </span>
           </a>

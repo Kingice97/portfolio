@@ -13,7 +13,7 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper sm:bg-paper/95 sm:backdrop-blur-sm">
       <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <a href="/" className="font-display text-lg font-semibold tracking-tight">Olubiyi Isaac Anu</a>
         <ul className="hidden items-center gap-5 lg:flex lg:gap-7">

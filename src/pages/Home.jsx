@@ -1,23 +1,23 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 function reveal(reduceMotion, index = 0, margin = '-60px') {
   if (reduceMotion) return {};
   return {
-    initial: { opacity: 0, y: 18 },
+    initial: { opacity: 0, y: 14 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, margin },
-    transition: { duration: 0.5, delay: Math.min(index, 5) * 0.06, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.45, delay: Math.min(index, 3) * 0.05, ease: [0.22, 1, 0.36, 1] },
   };
 }
 
-function heroReveal(reduceMotion, index = 0) {
+function heroReveal(reduceMotion, index = 0, distance = 12) {
   if (reduceMotion) return {};
   return {
-    initial: { opacity: 0, y: 20 },
+    initial: { opacity: 0, y: distance },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] },
   };
 }
 
@@ -230,7 +230,7 @@ const designDirections = [
 
 function DesignMock({ direction }) {
   return (
-    <div className={`${direction.shell} ${direction.radius} overflow-hidden border border-ink/10 p-4`} aria-hidden="true">
+    <div className={`design-mock ${direction.shell} ${direction.radius} overflow-hidden border border-ink/10 p-4`} aria-hidden="true">
       <div className="flex items-center justify-between">
         <div className="flex gap-1.5">
           <span className={`h-2 w-2 rounded-full ${direction.soft}`} />
@@ -300,22 +300,52 @@ const process = [
 export default function Home() {
   const reduceMotion = useReducedMotion();
   const designCarouselRef = useRef(null);
+  const designScrollRafRef = useRef(0);
+  const activeDesignRef = useRef(0);
   const [activeDesignCard, setActiveDesignCard] = useState(0);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 639px)');
+    const onChange = (event) => setIsMobile(event.matches);
+    setIsMobile(query.matches);
+    query.addEventListener('change', onChange);
+    return () => {
+      query.removeEventListener('change', onChange);
+      if (designScrollRafRef.current) cancelAnimationFrame(designScrollRafRef.current);
+    };
+  }, []);
 
   function handleDesignScroll(event) {
     const carousel = event.currentTarget;
-    const firstCard = carousel.children[0];
-    if (!firstCard) return;
-    const cardStep = firstCard.getBoundingClientRect().width + 20;
-    const nextIndex = Math.round(carousel.scrollLeft / cardStep);
-    setActiveDesignCard(Math.max(0, Math.min(designDirections.length, nextIndex)));
+    if (designScrollRafRef.current) return;
+    designScrollRafRef.current = requestAnimationFrame(() => {
+      designScrollRafRef.current = 0;
+      const firstCard = carousel.children[0];
+      if (!firstCard) return;
+      const cardStep = firstCard.offsetWidth + 20;
+      const nextIndex = Math.max(
+        0,
+        Math.min(designDirections.length, Math.round(carousel.scrollLeft / cardStep))
+      );
+      if (nextIndex !== activeDesignRef.current) {
+        activeDesignRef.current = nextIndex;
+        setActiveDesignCard(nextIndex);
+      }
+    });
   }
 
   function scrollToDesignCard(index) {
     const carousel = designCarouselRef.current;
     const card = carousel && carousel.children[index];
     if (!carousel || !card) return;
-    carousel.scrollTo({ left: card.offsetLeft - carousel.offsetLeft - 20, behavior: 'smooth' });
+    carousel.scrollTo({
+      left: card.offsetLeft - carousel.offsetLeft - 20,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+    activeDesignRef.current = index;
     setActiveDesignCard(index);
   }
 
@@ -346,15 +376,17 @@ export default function Home() {
               </a>
             </div>
           </motion.div>
-          <motion.figure {...heroReveal(reduceMotion, 1)} className="md:col-span-4">
+          <motion.figure {...heroReveal(reduceMotion, 1, 0)} className="md:col-span-4">
             <img
-              src="/images/profile.jpg"
+              src="/images/profile-720.svg"
+              srcSet="/images/profile-480.svg 480w, /images/profile-720.svg 720w"
+              sizes="(max-width: 767px) calc(100vw - 40px), 360px"
               alt="Portrait of Olubiyi Isaac Anu"
               className="motion-image aspect-[4/5] w-full border border-ink object-cover object-top"
               loading="eager"
               fetchPriority="high"
-              width="808"
-              height="1080"
+              width="720"
+              height="962"
               decoding="async"
             />
             <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
@@ -536,9 +568,9 @@ export default function Home() {
         <p className="swipe-hint mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent sm:hidden" aria-hidden="true">
           Swipe to see more <ArrowUpRight size={14} className="swipe-hint-arrow" />
         </p>
-        <div ref={designCarouselRef} onScroll={handleDesignScroll} className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        <div ref={designCarouselRef} onScroll={handleDesignScroll} className="design-carousel -mx-5 flex snap-x snap-proximity gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {designDirections.map((direction, i) => (
-            <motion.article key={direction.name} {...reveal(reduceMotion, Math.min(i, 2), '240px')} className="motion-card w-[86%] shrink-0 snap-center border border-line bg-white/50 p-5 sm:w-auto">
+            <motion.article key={direction.name} {...(isMobile ? {} : reveal(reduceMotion, Math.min(i, 2)))} className="motion-card w-[86%] shrink-0 snap-center border border-line bg-white/50 p-5 sm:w-auto">
               <DesignMock direction={direction} />
               <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Style direction</p>
               <h3 className="mt-2 font-display text-2xl font-medium">{direction.name}</h3>
@@ -546,7 +578,7 @@ export default function Home() {
               <p className="mt-3 leading-relaxed text-muted">{direction.note}</p>
             </motion.article>
           ))}
-          <motion.article {...reveal(reduceMotion, 2, '240px')} className="motion-card flex w-[86%] shrink-0 snap-center flex-col justify-between border border-ink bg-ink p-6 text-paper sm:w-auto">
+          <motion.article {...(isMobile ? {} : reveal(reduceMotion, 2))} className="motion-card flex w-[86%] shrink-0 snap-center flex-col justify-between border border-ink bg-ink p-6 text-paper sm:w-auto">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">Not sure yet?</p>
               <h3 className="mt-3 font-display text-3xl font-medium leading-tight">We choose the direction before we build.</h3>
@@ -567,7 +599,8 @@ export default function Home() {
               onClick={() => scrollToDesignCard(i)}
               aria-label={`Go to ${direction.name} card`}
               aria-current={activeDesignCard === i ? 'true' : undefined}
-              className={`motion-dot h-2.5 rounded-full ${activeDesignCard === i ? 'w-7 bg-accent' : 'w-2.5 bg-ink/25'}`}
+              style={{ transform: activeDesignCard === i ? 'scaleX(1)' : 'scaleX(0.36)' }}
+              className={`motion-dot h-2.5 w-7 origin-center rounded-full ${activeDesignCard === i ? 'bg-accent' : 'bg-ink/25'}`}
             />
           ))}
         </div>
