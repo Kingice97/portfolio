@@ -84,6 +84,8 @@ const screens = [
   ['pos', 'Point of sale', 'Split payment, credit sale, held carts, returns, and discount rules.'],
   ['inventory', 'Inventory', 'Stock movements, batch expiry, suppliers, and purchase orders.'],
   ['analytics', 'Analytics', 'Insight pages, reports centre, daily closing, and scheduled reports.'],
+  ['storefront', 'Online storefront', 'Public catalog, cart and order requests fed by the same inventory.'],
+  ['kingice-ai', 'KingIce AI', 'Guided questions answered from store records, with related follow ups.'],
 ];
 
 const architecture = [
@@ -195,7 +197,7 @@ export default function StoreOSCaseStudy() {
         </motion.div>
         <motion.figure {...fade} className="mt-14">
           <img
-            src="https://kingice-storeos.vercel.app/screenshots/dashboard.png"
+            src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg"
             alt="KingIce StoreOS dashboard with revenue analytics and store overview"
             className="w-full border border-ink"
             loading="eager"
@@ -272,7 +274,7 @@ export default function StoreOSCaseStudy() {
           {screens.map(([slug, title, body]) => (
             <motion.figure key={slug} {...fade}>
               <img
-                src={`https://kingice-storeos.vercel.app/screenshots/${slug}.png`}
+                src={`https://kingice-storeos.vercel.app/screenshots/${slug}.svg`}
                 alt={`KingIce StoreOS ${title.toLowerCase()} screen with demo data`}
                 className="w-full border border-ink"
                 loading="lazy"
