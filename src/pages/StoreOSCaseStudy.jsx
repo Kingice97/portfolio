@@ -65,7 +65,7 @@ const featureGroups = [
     items: [
       ['Online storefront and online orders', 'A public online storefront fed by the same inventory, with online orders flowing back into the dashboard.'],
       ['Storefront themes', 'Owners choose a premium storefront theme, Deep Green, Warm Restaurant, Fashion Minimal, Fintech Dark, Healthcare Calm, or Royal Boutique, preview it exactly as customers see it, and save it to their store settings. The shared demo theme stays protected.'],
-      ['Wishlist, Ask AI and owner alerts', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock. Owners get the other side: bell badge and Alerts page for online order requests, reviews, newsletter signups and anonymous wishlist interest counts, beside low stock, with mark read and deep links into orders and reviews. Owners are guided to install StoreOS as a web app and enable phone notifications so those alerts can reach the top of the phone when the app is closed.'],
+      ['Wishlist, Ask AI and owner alerts', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock. Owners get the other side: bell badge and Alerts page for online order requests, reviews, newsletter signups and anonymous wishlist interest counts, beside low stock, with mark read and deep links into orders and reviews. Owners are guided to install StoreOS as a web app and enable device notifications so those alerts can reach their phone or computer when the app is closed.'],
       ['Product reviews and newsletter', 'Reviews on products and a newsletter list, so the storefront builds trust and repeat visits.'],
       ['Multi store and signup onboarding', 'More than one store under one account, with signup onboarding that walks a new owner into their first store.'],
     ],
@@ -127,7 +127,7 @@ const honestLimits = [
   'Email is connected: newsletter campaigns and scheduled reports send through SMTP for a signed up store, with delivered and failed counts recorded. Shared demo accounts cannot send external email.',
   'Billing needs a provider: charging owners for plans requires a payment provider integration before it can take real money.',
   'Signup is a trial: visitors can open their own store and follow a getting started checklist, scoped private to their team and separate from the shared demo, with email sending connected and no payment provider yet, so it is for trying the workflow and managing carefully, not a full production service.',
-  'Phone notifications: server push keys are configured, and owners install StoreOS as a web app (Android Chrome Install app, iPhone Safari Add to Home Screen), then turn on notifications in Alerts or Settings and send a test. In app bell and Alerts work either way.',
+  'Device notifications: server push keys are configured. Owners turn on phone notifications on mobile or computer notifications on desktop in Alerts or Settings and send a test. Desktop Chrome and Edge work in the browser or installed app, Android works from Chrome or the installed app, and iPhone needs Add to Home Screen first. In app bell and Alerts work either way.',
   'Redis is live in production: rate limit counters and the storefront cache run in Redis through an Upstash TLS connection on Render, verified connected on the API health endpoint. If Redis is ever unreachable, the same features fall back to process memory and health reports it honestly.',
   'KingIce AI answers from store data only. It is not a general chatbot and will not answer questions the store records cannot support.',
 ];
@@ -385,10 +385,10 @@ export default function StoreOSCaseStudy() {
             it properly.
           </p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/80">
-            Owners can install StoreOS on their phone: Android Chrome, Install app or Add to
+            Owners can install StoreOS on their phone or computer: Android Chrome, Install app or Add to
             Home screen. iPhone Safari, Share then Add to Home Screen. Then sign in, open Alerts
-            or Settings, turn on Phone notifications and send a test, so new orders and reviews
-            reach the top of the phone even when StoreOS is closed.
+            or Settings, turn on notifications and send a test, so new orders and reviews
+            reach their phone or computer even when StoreOS is closed.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="https://kingice-storeos.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-accent hover:text-paper">
