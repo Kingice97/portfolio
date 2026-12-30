@@ -67,7 +67,8 @@ const featureGroups = [
     items: [
       ['Online storefront and online orders', 'A public online storefront fed by the same inventory, with online orders flowing back into the dashboard.'],
       ['Storefront themes', 'Owners choose a premium storefront theme, Deep Green, Warm Restaurant, Fashion Minimal, Fintech Dark, Healthcare Calm, or Royal Boutique, preview it exactly as customers see it, and save it to their store settings. The shared demo theme stays protected.'],
-      ['Wishlist, Ask AI and owner alerts', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock. Owners get the other side: bell badge and Alerts page for online order requests, reviews, newsletter signups and anonymous wishlist interest counts, beside low stock, with mark read and deep links into orders and reviews. Owners are guided to install StoreOS as a web app and enable device notifications so those alerts can reach their phone or computer when the app is closed.'],
+      ['Wishlist and Ask AI', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock.'],
+      ['Owner alerts that reach the device', 'Owners get the other side: bell badge and Alerts page for online order requests, reviews, newsletter signups and anonymous wishlist interest counts, beside low stock, with mark read and deep links into orders and reviews. Owners are guided to install StoreOS as a web app and enable device notifications so those alerts can reach their phone or computer when the app is closed.'],
       ['Product reviews and newsletter', 'Reviews on products and a newsletter list, so the storefront builds trust and repeat visits.'],
       ['Multi store and signup onboarding', 'More than one store under one account, with signup onboarding that walks a new owner into their first store. A signed-up owner sees only their own private store, clearly separate from the shared demo sample data.'],
       ['Support inside the product', 'Owners and managers contact support from inside StoreOS, keep replies in one thread, and receive email and device push notifications according to their preferences. Urgent requests are marked clearly, and demo accounts cannot send real external messages.'],
@@ -276,8 +277,8 @@ export default function StoreOSCaseStudy() {
                 <p className="text-sm text-muted">{group.summary}</p>
               </div>
               <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-                {group.items.map(([title, body]) => (
-                  <motion.div key={title} {...fade} className="min-w-0 bg-paper p-7">
+                {group.items.map(([title, body], ii) => (
+                  <motion.div key={title} {...fade} className={`min-w-0 bg-paper p-7${ii === group.items.length - 1 && group.items.length % 2 === 1 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
                     <h4 className="font-display text-2xl font-medium leading-tight">{title}</h4>
                     <p className="mt-3 leading-relaxed text-muted">{body}</p>
                   </motion.div>
