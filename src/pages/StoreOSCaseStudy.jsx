@@ -124,10 +124,11 @@ const security = [
 
 const honestLimits = [
   'Demo data: StoreOS is a self-built live demo, not used by a live business. No stores, customers, or revenue are claimed.',
-  'Email dispatch needs a provider: newsletter and scheduled report emails are built to send through an email service, which a real deployment must connect.',
+  'Email is connected: newsletter campaigns and scheduled reports send through SMTP for a signed up store, with delivered and failed counts recorded. Shared demo accounts cannot send external email.',
   'Billing needs a provider: charging owners for plans requires a payment provider integration before it can take real money.',
-  'Signup is a trial: visitors can open their own store and follow a getting started checklist, scoped private to their team and separate from the shared demo, but with no payment or marketing email provider connected yet it is for trying the workflow, not a full production service.',
-  'Phone notifications need server push keys: owners can install StoreOS as a web app (Android Chrome Install app, iPhone Safari Add to Home Screen) and turn on notifications in Alerts or Settings, but delivery stays honestly off until VAPID push keys are configured on the server. In app bell and Alerts still work.',
+  'Signup is a trial: visitors can open their own store and follow a getting started checklist, scoped private to their team and separate from the shared demo, with email sending connected and no payment provider yet, so it is for trying the workflow and managing carefully, not a full production service.',
+  'Phone notifications: server push keys are configured, and owners install StoreOS as a web app (Android Chrome Install app, iPhone Safari Add to Home Screen), then turn on notifications in Alerts or Settings and send a test. In app bell and Alerts work either way.',
+  'Redis: rate limit counters and the storefront cache run in Redis when REDIS_URL is set, for example an Upstash TLS URL. Until that environment value is added, the same features run in process memory and the health endpoint reports the fallback honestly.',
   'KingIce AI answers from store data only. It is not a general chatbot and will not answer questions the store records cannot support.',
 ];
 
@@ -377,9 +378,9 @@ export default function StoreOSCaseStudy() {
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/80">
             Start with the shared demo, no account to create, and explore the storefront and
             KingIce AI with the sample accounts. Then create your own private store on a trial,
-            sign in, and manage it yourself, separate from the demo. Honest limits: no payment
-            provider and no marketing email provider are connected yet, so the trial is for
-            trying the workflow and managing carefully. If you need a production dashboard,
+            sign in, and manage it yourself, separate from the demo. Newsletter and scheduled
+            report email send for your own store. Honest limit: no payment provider is connected
+            yet, so the trial is for trying the workflow and managing carefully. If you need a production dashboard,
             store system, online storefront, or business platform, message me and we will scope
             it properly.
           </p>
