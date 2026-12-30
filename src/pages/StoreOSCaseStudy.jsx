@@ -142,10 +142,10 @@ const learned = [
 ];
 
 const next = [
-  'Offline support for sales during network or power interruptions, with sync when connection returns.',
+  'Full offline sales during network or power interruptions. Today saved pages and products stay readable offline, safe changes queue, and money or stock changes wait for connection.',
   'Barcode scanning and receipt printing for faster checkout.',
   'Automated test coverage across the API and critical POS flows.',
-  'Connect email and billing providers for a production deployment.',
+  'Connect a billing provider for paid plans.',
   'A mobile companion app for owners checking performance away from the store.',
 ];
 
