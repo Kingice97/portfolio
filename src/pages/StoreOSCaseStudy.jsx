@@ -26,7 +26,7 @@ const facts = [
   ['Front end', 'React and Tailwind CSS on Vercel'],
   ['Back end', 'Node.js and Express API on Render'],
   ['Data', 'MongoDB, Redis, and Cloudinary'],
-  ['Access', 'JWT authentication, custom roles, audit log, password reset'],
+  ['Access', 'JWT authentication, custom roles assigned to staff and enforced on the server, audit log, password reset'],
   ['Support and control', 'In-app support, notification preferences, unsubscribe, data export, account deletion'],
   ['Till hardware', 'Camera, USB and Bluetooth barcode scanning, shelf labels, 58 mm and 80 mm thermal receipts'],
   ['Responsive', 'Mobile checked layouts with no horizontal overflow'],
@@ -105,7 +105,7 @@ const architecture = [
   ['MongoDB', 'Flexible documents for products, sales, stock movements, and store records that change shape as features grow.'],
   ['Redis', 'Caching layer for repeated reads, keeping common dashboard and storefront requests fast.'],
   ['Cloudinary', 'Image storage and delivery for product photos, kept out of the main database.'],
-  ['JWT, custom roles, audit log', 'Signed tokens for sessions, custom roles with permission checks on the server, an audit log of sensitive actions, advanced settings per store, and password reset.'],
+  ['JWT, custom roles, audit log', 'Signed tokens for sessions, and custom roles owners assign to managers and cashiers from the Users page. An assigned custom role replaces the built-in permissions entirely, deny by default, and every API request resolves the current role from the database, so edits apply at once and token claims are never trusted for access. Owner-only actions such as full data export, account deletion, billing and security settings, and role management cannot be granted away. Role create, edit, delete, assign, and unassign are audit logged, and a role still assigned to staff cannot be deleted.'],
   ['Barcode and label engine', 'Native BarcodeDetector is used first where the browser supports it, with html5-qrcode as fallback. JsBarcode renders EAN and Code 128 labels, and the API validates check digits and store-scoped uniqueness.'],
   ['Thermal print pipeline', 'Receipt and label HTML is generated with exact 58 mm and 80 mm page sizes and printed through a hidden iframe, so auto print is not blocked like a popup. QR codes point to signed receipt links.'],
   ['Signed receipt links', 'Public receipt links are signed, so a receipt opens only for whoever holds the exact link, without exposing the dashboard.'],
@@ -115,7 +115,7 @@ const architecture = [
 
 const decisions = [
   ['Demo data, clearly labelled', 'StoreOS is not used by a live business, and the product says so. I built it to assess myself and to let interviewers and clients explore real working software safely. Honest framing protects trust, and the demo accounts make exploration easy.'],
-  ['Roles enforced on the server', 'Hiding a button is not security. Permission checks live in the API, so a cashier account cannot call owner actions directly, even outside the interface.'],
+  ['Roles enforced on the server', 'Hiding a button is not security. Permission checks live in the API, so a cashier account cannot call owner actions directly, even outside the interface. A custom role is judged only by what the owner granted it: a stock clerk with inventory read gets a clear 403 from reports, team, and settings endpoints, and nobody with team access can grant more than they hold or create an owner.'],
   ['One platform, many stores', 'Data is scoped by store from the start. That shaped the models, the queries, and the dashboard, and it is the difference between a single shop tool and a platform.'],
   ['Separate front end and API', 'Vercel serves the interface, Render runs the API. Each side deploys on its own, and the API stays usable by a future mobile app.'],
   ['KingIce AI grounded, not general', 'A general chatbot would guess at numbers. KingIce AI answers only from the store data it can read through the API, scoped by store and role, so every figure can be checked in the reports.'],
@@ -127,7 +127,7 @@ const decisions = [
 
 const security = [
   'Passwords are hashed, never stored in plain text, with a password reset flow for locked-out owners.',
-  'JWT sessions with custom roles and role-based access control on protected routes.',
+  'JWT sessions with custom roles assigned to staff and permission checks on every protected route. A missing, switched-off, or other-store role grants nothing.',
   'An audit log records sensitive actions, so changes can be traced to an account.',
   'Signed public receipt links open one receipt only, never the dashboard.',
   'Input validation on API requests before data reaches the database.',
@@ -160,7 +160,6 @@ const learned = [
 const next = [
   'Full offline sales during network or power interruptions. Today saved pages and products stay readable offline, safe changes queue, and money or stock changes wait for connection.',
   'Connect a billing provider for paid plans, with clear pricing, renewal, refund, and cancellation terms.',
-  'Enforce custom role assignment through the whole API, beyond the built-in owner, manager, and cashier roles.',
   'Deeper browser end-to-end tests for checkout, scanning, printing, signup, and storefront ordering on real device sizes.',
   'A mobile companion app for owners checking performance away from the store.',
 ];

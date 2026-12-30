@@ -18,7 +18,7 @@ const Projects = () => {
         "Reports centre, analytics insight pages, and scheduled reports",
         "Grow: online storefront, online orders, product reviews, newsletter",
         "KingIce AI answers from store data, not a general chatbot",
-        "Custom roles, audit log, advanced settings, password reset",
+        "Custom roles assigned to staff and enforced on the server, audit log, advanced settings, password reset",
       "In-app support, notification preferences, unsubscribe, data export, account deletion",
         "58 mm and 80 mm thermal receipts, auto print, reprints, signed QR receipt links",
         "Signup onboarding and multi-store management"

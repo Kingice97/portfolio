@@ -115,7 +115,7 @@ const questions = [
     answer: [
       'Yes. KingIce StoreOS is a self-built multi-store platform I created to prove end to end engineering.',
       'It is a live demo with demo data. Sell with POS, returns, and discount rules. Track stock, suppliers, and purchase orders. Watch the money with debtors, a payments ledger, daily closing, and reports. Grow with an online storefront, online orders, product reviews, and a newsletter.',
-      'KingIce AI answers questions from the store data itself, not as a general chatbot. Custom roles and an audit log control who can do what. Staff can scan with a camera or USB scanner and print 58 mm or 80 mm receipts with a signed QR link. Owners also get in-app support, email or device notification choices, unsubscribe for optional email, full data export, and account deletion with a grace period. You can explore the demo safely.',
+      'KingIce AI answers questions from the store data itself, not as a general chatbot. Owners assign custom roles to staff and the server enforces them on every request, with an audit log of who did what. Staff can scan with a camera or USB scanner and print 58 mm or 80 mm receipts with a signed QR link. Owners also get in-app support, email or device notification choices, unsubscribe for optional email, full data export, and account deletion with a grace period. You can explore the demo safely.',
     ],
     links: [
       { label: 'Read the case study', href: '/storeos-case-study' },
