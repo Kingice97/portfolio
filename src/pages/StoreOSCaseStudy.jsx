@@ -128,7 +128,7 @@ const honestLimits = [
   'Billing needs a provider: charging owners for plans requires a payment provider integration before it can take real money.',
   'Signup is a trial: visitors can open their own store and follow a getting started checklist, scoped private to their team and separate from the shared demo, with email sending connected and no payment provider yet, so it is for trying the workflow and managing carefully, not a full production service.',
   'Phone notifications: server push keys are configured, and owners install StoreOS as a web app (Android Chrome Install app, iPhone Safari Add to Home Screen), then turn on notifications in Alerts or Settings and send a test. In app bell and Alerts work either way.',
-  'Redis: rate limit counters and the storefront cache run in Redis when REDIS_URL is set, for example an Upstash TLS URL. Until that environment value is added, the same features run in process memory and the health endpoint reports the fallback honestly.',
+  'Redis is live in production: rate limit counters and the storefront cache run in Redis through an Upstash TLS connection on Render, verified connected on the API health endpoint. If Redis is ever unreachable, the same features fall back to process memory and health reports it honestly.',
   'KingIce AI answers from store data only. It is not a general chatbot and will not answer questions the store records cannot support.',
 ];
 
