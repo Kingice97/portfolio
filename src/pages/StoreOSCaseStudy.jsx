@@ -129,6 +129,7 @@ const honestLimits = [
   'Signup is a trial: visitors can open their own store and follow a getting started checklist, scoped private to their team and separate from the shared demo, with email sending connected and no payment provider yet, so it is for trying the workflow and managing carefully, not a full production service.',
   'Device notifications: server push keys are configured. Owners install StoreOS with one button, or keep using the browser, then turn on notifications in Alerts or Settings and send a test. In app bell and Alerts work either way.',
   'Redis is live in production: rate limit counters and the storefront cache run in Redis through an Upstash TLS connection on Render, verified connected on the API health endpoint. If Redis is ever unreachable, the same features fall back to process memory and health reports it honestly.',
+  'Founder platform dashboard: an allowlisted super admin sees all stores, owners, users, activity and system health read-only at /founder, with audit logging, no passwords shown and no impersonation. The shared demo super admin sees a read-only sample of demo stores only.',
   'KingIce AI answers from store data only. It is not a general chatbot and will not answer questions the store records cannot support.',
 ];
 
