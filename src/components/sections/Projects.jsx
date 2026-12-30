@@ -12,15 +12,15 @@ const Projects = () => {
       type: "Multi-Store Platform, Online Storefront, Live Demo",
       description: "A self-built multi-store retail management platform with an online storefront and KingIce AI, deployed as a live demo with demo data.",
       features: [
-        "Sell: POS with split payment, credit sale, held carts, returns, discount rules",
-        "Stock: inventory, stock movements, batch expiry, suppliers, purchase orders",
+        "Sell: POS with camera, USB and Bluetooth barcode scanning, split payment, credit sale, held carts, returns, discount rules",
+        "Stock: inventory, generated barcodes, printable shelf labels, stock movements, batch expiry, suppliers, purchase orders",
         "Money: debtors, customer statements, expenses, payments ledger, daily closing",
         "Reports centre, analytics insight pages, and scheduled reports",
         "Grow: online storefront, online orders, product reviews, newsletter",
         "KingIce AI answers from store data, not a general chatbot",
         "Custom roles, audit log, advanced settings, password reset",
       "In-app support, notification preferences, unsubscribe, data export, account deletion",
-        "Receipts archive with signed public receipt links",
+        "58 mm and 80 mm thermal receipts, auto print, reprints, signed QR receipt links",
         "Signup onboarding and multi-store management"
       ],
       tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Redis", "Cloudinary"],

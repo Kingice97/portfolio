@@ -28,6 +28,7 @@ const facts = [
   ['Data', 'MongoDB, Redis, and Cloudinary'],
   ['Access', 'JWT authentication, custom roles, audit log, password reset'],
   ['Support and control', 'In-app support, notification preferences, unsubscribe, data export, account deletion'],
+  ['Till hardware', 'Camera, USB and Bluetooth barcode scanning, shelf labels, 58 mm and 80 mm thermal receipts'],
   ['Responsive', 'Mobile checked layouts with no horizontal overflow'],
   ['Storefront', 'Public online storefront with online orders and product reviews'],
   ['KingIce AI', 'Assistant that answers from store data, not a general chatbot'],
@@ -38,16 +39,16 @@ const featureGroups = [
     name: 'Sell',
     summary: 'Fast at the counter, careful with the record.',
     items: [
-      ['Point of sale', 'POS with split payment, credit sale, and held carts, so a sale can pause, part-pay, or go on a customer balance without losing the record.'],
+      ['Point of sale and scanning', 'POS with split payment, credit sale, and held carts. Staff scan by camera using native BarcodeDetector with a fallback reader, by USB or Bluetooth keyboard-wedge scanner anywhere on the POS page, or by typing the SKU. Scanning again adds quantity with stock limits, and unknown codes open search or a permission-aware create flow.'],
       ['Returns and discount rules', 'Returns are recorded against the original sale, and discount rules keep price cuts consistent instead of improvised at the till.'],
-      ['Receipts archive', 'Past receipts stay searchable, and a signed public receipt link lets a customer open their own receipt without an account.'],
+      ['Thermal receipts and archive', 'Receipts print through the browser on 58 mm or 80 mm paper with branch, logo, items, totals, payments, copies, auto print after sale, test print, invoice barcode, and a signed QR link. Past receipts stay searchable and reprint on the saved settings.'],
     ],
   },
   {
     name: 'Stock',
     summary: 'Know what you have, what is coming, and what is expiring.',
     items: [
-      ['Inventory and stock movements', 'Products, stock levels, and every stock movement in one place, with low stock visibility before items run out.'],
+      ['Inventory, barcodes and labels', 'Products, stock levels, and every stock movement in one place. SKU and barcode uniqueness is scoped per store, EAN-13 check digits are validated, UPC equivalents resolve to the same product, in-store EAN-13 codes can be generated, and labels print for one or selected products on A4 or thermal rolls.'],
       ['Suppliers and purchase orders', 'Supplier records beside purchase orders, so restocking is a tracked flow, not a phone call and a memory.'],
       ['Batch expiry', 'Stock tracked by batch with expiry dates, so soon-to-expire items surface before they become a loss.'],
     ],
@@ -89,7 +90,7 @@ const featureGroups = [
 
 const screens = [
   ['dashboard', 'Dashboard', 'Store overview with revenue analytics and key numbers at a glance.'],
-  ['pos', 'Point of sale', 'Split payment, credit sale, held carts, returns, and discount rules.'],
+  ['pos', 'Point of sale', 'Camera and USB barcode scanning, split payment, credit sale, held carts, returns, discount rules, and thermal receipts.'],
   ['inventory', 'Inventory', 'Stock movements, batch expiry, suppliers, and purchase orders.'],
   ['analytics', 'Analytics', 'Insight pages, reports centre, daily closing, and scheduled reports.'],
   ['storefront', 'Online storefront', 'Public catalog, cart and order requests fed by the same inventory.'],
@@ -105,6 +106,8 @@ const architecture = [
   ['Redis', 'Caching layer for repeated reads, keeping common dashboard and storefront requests fast.'],
   ['Cloudinary', 'Image storage and delivery for product photos, kept out of the main database.'],
   ['JWT, custom roles, audit log', 'Signed tokens for sessions, custom roles with permission checks on the server, an audit log of sensitive actions, advanced settings per store, and password reset.'],
+  ['Barcode and label engine', 'Native BarcodeDetector is used first where the browser supports it, with html5-qrcode as fallback. JsBarcode renders EAN and Code 128 labels, and the API validates check digits and store-scoped uniqueness.'],
+  ['Thermal print pipeline', 'Receipt and label HTML is generated with exact 58 mm and 80 mm page sizes and printed through a hidden iframe, so auto print is not blocked like a popup. QR codes point to signed receipt links.'],
   ['Signed receipt links', 'Public receipt links are signed, so a receipt opens only for whoever holds the exact link, without exposing the dashboard.'],
   ['Support, preferences and privacy controls', 'Support threads, notification preferences, signed unsubscribe links, data export requests, and deletion grace periods are backed by API rules and audit records, not decorative buttons.'],
   ['Responsive product surface', 'Landing, dashboard, storefront, tables, modals, and dropdowns are checked at phone widths so amounts, emails, badges, and actions wrap instead of overflowing.'],
@@ -118,6 +121,7 @@ const decisions = [
   ['KingIce AI grounded, not general', 'A general chatbot would guess at numbers. KingIce AI answers only from the store data it can read through the API, scoped by store and role, so every figure can be checked in the reports.'],
   ['One inventory, two shopfronts', 'The online storefront and the POS share products and stock movements. Selling online did not mean a second catalogue to keep in sync by hand.'],
   ['Real controls, not trust theatre', 'Unsubscribe, export, deletion, and notification choices only help trust if they work end to end. Each control has server enforcement, clear limits for security email, and an audit trail.'],
+  ['Hardware without fake drivers', 'Barcode scanners and thermal printers vary by shop. StoreOS uses browser standards staff already have: camera detection, keyboard-wedge scanners, and browser print with exact paper sizes. It does not pretend to control a printer the browser cannot see.'],
   ['Ledgers over edits', 'Stock movements, the payments ledger, returns, and the audit log record what happened instead of quietly rewriting totals. When a number looks wrong, the trail explains it.'],
 ];
 
@@ -145,7 +149,7 @@ const honestLimits = [
 
 const learned = [
   'Modelling multi-store data early saves painful rewrites later.',
-  'A POS screen lives or dies on speed. Every extra click costs the cashier time.',
+  'A POS screen lives or dies on speed. Every extra click costs the cashier time, and a scanner should work without hunting for the right field first.',
   'Returns, split payments, and credit sales are where simple sale models break. Ledgers and movements keep the numbers honest.',
   'Reports are only useful if the underlying sales and expense data is captured cleanly.',
   'An assistant is only trusted if its answers can be checked. Grounding KingIce AI in store data made that possible.',
@@ -155,9 +159,9 @@ const learned = [
 
 const next = [
   'Full offline sales during network or power interruptions. Today saved pages and products stay readable offline, safe changes queue, and money or stock changes wait for connection.',
-  'Barcode scanning and receipt printing for faster checkout.',
-  'Automated test coverage across the API and critical POS flows.',
-  'Connect a billing provider for paid plans.',
+  'Connect a billing provider for paid plans, with clear pricing, renewal, refund, and cancellation terms.',
+  'Enforce custom role assignment through the whole API, beyond the built-in owner, manager, and cashier roles.',
+  'Deeper browser end-to-end tests for checkout, scanning, printing, signup, and storefront ordering on real device sizes.',
   'A mobile companion app for owners checking performance away from the store.',
 ];
 
@@ -321,7 +325,7 @@ export default function StoreOSCaseStudy() {
           ))}
         </dl>
         <p className="mt-6 font-mono text-xs leading-relaxed">
-          React · Tailwind CSS · Node.js · Express · MongoDB · JWT · Custom roles · Audit log · Redis · Cloudinary · Online storefront · KingIce AI · Vercel · Render
+          React · Tailwind CSS · Node.js · Express · MongoDB · JWT · Custom roles · Audit log · Redis · Cloudinary · BarcodeDetector · JsBarcode · QR receipts · Online storefront · KingIce AI · Vercel · Render
         </p>
       </section>
 
