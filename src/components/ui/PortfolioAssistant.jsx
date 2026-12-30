@@ -105,7 +105,7 @@ const questions = [
     answer: [
       'Yes. Dashboards, internal tools, and business management systems are a strength. I build custom software for sales, inventory, bookings, staff roles, approvals, reports, and daily operations.',
       'For fintech or crypto products, my scope is the dashboard and integrations: balances, transactions, wallet activity, reporting, and agreed provider connections. I do not offer trading advice or market calls.',
-      'KingIce StoreOS is my live demo: POS with split payment and returns, inventory with suppliers and purchase orders, debtors, expenses, a payments ledger, daily closing, reports, an online storefront, and KingIce AI answering from store data. It uses demo data.',
+      'KingIce StoreOS is my live demo: POS with split payment and returns, inventory with suppliers and purchase orders, debtors, expenses, a payments ledger, daily closing, reports, an online storefront, in-app support, notification choices, data export, and KingIce AI answering from store data. It uses demo data and works on phone and computer.',
     ],
     related: ['storeos', 'start'],
   },
@@ -115,7 +115,7 @@ const questions = [
     answer: [
       'Yes. KingIce StoreOS is a self-built multi-store platform I created to prove end to end engineering.',
       'It is a live demo with demo data. Sell with POS, returns, and discount rules. Track stock, suppliers, and purchase orders. Watch the money with debtors, a payments ledger, daily closing, and reports. Grow with an online storefront, online orders, product reviews, and a newsletter.',
-      'KingIce AI answers questions from the store data itself, not as a general chatbot. Custom roles and an audit log control who can do what. You can explore it safely.',
+      'KingIce AI answers questions from the store data itself, not as a general chatbot. Custom roles and an audit log control who can do what. Owners also get in-app support, email or device notification choices, unsubscribe for optional email, full data export, and account deletion with a grace period. You can explore the demo safely.',
     ],
     links: [
       { label: 'Read the case study', href: '/storeos-case-study' },

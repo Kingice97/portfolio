@@ -11,11 +11,12 @@ export const projects = [
       "Grow: online storefront, online orders, product reviews, newsletter",
       "KingIce AI answers from store data, not a general chatbot",
       "Custom roles, audit log, advanced settings, password reset",
+      "In-app support, notification preferences, unsubscribe, data export, account deletion",
       "Receipts archive with signed public receipt links",
       "Signup onboarding and multi-store management",
       "Mobile responsive design"
     ],
-    tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "NestJS", "MongoDB", "JWT", "Redis", "Cloudinary", "Vercel", "Render"],
+    tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Redis", "Cloudinary", "Vercel", "Render"],
     liveLink: "https://kingice-storeos.vercel.app",
     github: "https://github.com/Kingice97/kingice-storeos",
     gradient: "from-blue-500 via-purple-500 to-pink-500",

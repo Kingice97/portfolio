@@ -27,6 +27,8 @@ const facts = [
   ['Back end', 'Node.js and Express API on Render'],
   ['Data', 'MongoDB, Redis, and Cloudinary'],
   ['Access', 'JWT authentication, custom roles, audit log, password reset'],
+  ['Support and control', 'In-app support, notification preferences, unsubscribe, data export, account deletion'],
+  ['Responsive', 'Mobile checked layouts with no horizontal overflow'],
   ['Storefront', 'Public online storefront with online orders and product reviews'],
   ['KingIce AI', 'Assistant that answers from store data, not a general chatbot'],
 ];
@@ -67,7 +69,10 @@ const featureGroups = [
       ['Storefront themes', 'Owners choose a premium storefront theme, Deep Green, Warm Restaurant, Fashion Minimal, Fintech Dark, Healthcare Calm, or Royal Boutique, preview it exactly as customers see it, and save it to their store settings. The shared demo theme stays protected.'],
       ['Wishlist, Ask AI and owner alerts', 'Customers save favourites with a heart into a per store browser wishlist, see order, review and wishlist updates from a notification bell, and Ask AI about products with answers grounded only in the catalogue, prices and stock. Owners get the other side: bell badge and Alerts page for online order requests, reviews, newsletter signups and anonymous wishlist interest counts, beside low stock, with mark read and deep links into orders and reviews. Owners are guided to install StoreOS as a web app and enable device notifications so those alerts can reach their phone or computer when the app is closed.'],
       ['Product reviews and newsletter', 'Reviews on products and a newsletter list, so the storefront builds trust and repeat visits.'],
-      ['Multi store and signup onboarding', 'More than one store under one account, with signup onboarding that walks a new owner into their first store.'],
+      ['Multi store and signup onboarding', 'More than one store under one account, with signup onboarding that walks a new owner into their first store. A signed-up owner sees only their own private store, clearly separate from the shared demo sample data.'],
+      ['Support inside the product', 'Owners and managers contact support from inside StoreOS, keep replies in one thread, and receive email and device push notifications according to their preferences. Urgent requests are marked clearly, and demo accounts cannot send real external messages.'],
+      ['Notification choices and unsubscribe', 'A preference centre lets owners choose email, push, both, or none for support, store alerts, orders, reviews, newsletter, scheduled reports, product updates, and marketing. Optional email carries signed one-click unsubscribe. Password, setup, security, and billing email cannot be unsubscribed, and that limit is explained plainly.'],
+      ['Data export and account deletion', 'Owners can export store records as CSV and JSON through a signed expiring download link. Deletion requires password and typed confirmation, starts a 14 day grace period with cancel, takes the storefront offline, revokes team access, and anonymises records that must be retained for legal or accounting reasons.'],
     ],
   },
   {
@@ -100,6 +105,8 @@ const architecture = [
   ['Cloudinary', 'Image storage and delivery for product photos, kept out of the main database.'],
   ['JWT, custom roles, audit log', 'Signed tokens for sessions, custom roles with permission checks on the server, an audit log of sensitive actions, advanced settings per store, and password reset.'],
   ['Signed receipt links', 'Public receipt links are signed, so a receipt opens only for whoever holds the exact link, without exposing the dashboard.'],
+  ['Support, preferences and privacy controls', 'Support threads, notification preferences, signed unsubscribe links, data export requests, and deletion grace periods are backed by API rules and audit records, not decorative buttons.'],
+  ['Responsive product surface', 'Landing, dashboard, storefront, tables, modals, and dropdowns are checked at phone widths so amounts, emails, badges, and actions wrap instead of overflowing.'],
 ];
 
 const decisions = [
@@ -109,6 +116,7 @@ const decisions = [
   ['Separate front end and API', 'Vercel serves the interface, Render runs the API. Each side deploys on its own, and the API stays usable by a future mobile app.'],
   ['KingIce AI grounded, not general', 'A general chatbot would guess at numbers. KingIce AI answers only from the store data it can read through the API, scoped by store and role, so every figure can be checked in the reports.'],
   ['One inventory, two shopfronts', 'The online storefront and the POS share products and stock movements. Selling online did not mean a second catalogue to keep in sync by hand.'],
+  ['Real controls, not trust theatre', 'Unsubscribe, export, deletion, and notification choices only help trust if they work end to end. Each control has server enforcement, clear limits for security email, and an audit trail.'],
   ['Ledgers over edits', 'Stock movements, the payments ledger, returns, and the audit log record what happened instead of quietly rewriting totals. When a number looks wrong, the trail explains it.'],
 ];
 
@@ -118,13 +126,15 @@ const security = [
   'An audit log records sensitive actions, so changes can be traced to an account.',
   'Signed public receipt links open one receipt only, never the dashboard.',
   'Input validation on API requests before data reaches the database.',
-  'Demo accounts use seeded demo data only, never real customer records.',
+  'Demo accounts use seeded demo data only, never real customer records, and a signed-up owner is scoped to their own store.',
+  'Signed unsubscribe and export links expire or identify one account only, and exports never include passwords or tokens.',
+  'Account deletion uses password confirmation, typed confirmation, a grace period, storefront shutdown, and team access revocation.',
   'Secrets live in environment variables, not in the codebase.',
 ];
 
 const honestLimits = [
   'Demo data: StoreOS is a self-built live demo, not used by a live business. No stores, customers, or revenue are claimed.',
-  'Email is connected: newsletter campaigns and scheduled reports send through SMTP for a signed up store, with delivered and failed counts recorded. Shared demo accounts cannot send external email.',
+  'Email is connected through Brevo HTTPS: newsletter campaigns, scheduled reports, support replies, and account email send for a signed up store. Optional email supports signed one-click unsubscribe. Shared demo accounts cannot send external email.',
   'Billing needs a provider: charging owners for plans requires a payment provider integration before it can take real money.',
   'Signup is a trial: visitors can open their own store and follow a getting started checklist, scoped private to their team and separate from the shared demo, with email sending connected and no payment provider yet, so it is for trying the workflow and managing carefully, not a full production service.',
   'Device notifications: server push keys are configured. Owners install StoreOS with one button, or keep using the browser, then turn on notifications in Alerts or Settings and send a test. In app bell and Alerts work either way.',
@@ -139,6 +149,7 @@ const learned = [
   'Reports are only useful if the underlying sales and expense data is captured cleanly.',
   'An assistant is only trusted if its answers can be checked. Grounding KingIce AI in store data made that possible.',
   'Deployment is part of the product. Environment setup, CORS, and hosting choices need the same care as features.',
+  'Trust features need the same testing as sales features. Support, unsubscribe, export, deletion, and mobile overflow are part of product quality, not polish added later.',
 ];
 
 const next = [

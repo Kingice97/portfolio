@@ -19,10 +19,11 @@ const Projects = () => {
         "Grow: online storefront, online orders, product reviews, newsletter",
         "KingIce AI answers from store data, not a general chatbot",
         "Custom roles, audit log, advanced settings, password reset",
+      "In-app support, notification preferences, unsubscribe, data export, account deletion",
         "Receipts archive with signed public receipt links",
         "Signup onboarding and multi-store management"
       ],
-      tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "NestJS", "MongoDB", "JWT", "Redis", "Cloudinary"],
+      tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Redis", "Cloudinary"],
       deployment: ["Vercel", "Render"],
       liveLink: "https://kingice-storeos.vercel.app",
       github: "https://github.com/Kingice97/kingice-storeos",
