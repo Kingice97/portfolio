@@ -10,14 +10,15 @@ const CV_VIEW_URL =
   'https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true';
 
 const links = [
-  ['Work', '/#work'],
-  ['What I do', '/#services'],
-  ['What I build', '/#what-i-build'],
-  ['Design range', '/#design'],
-  ['Experience', '/#experience'],
-  ['About', '/#about'],
-  ['Notes', '/notes'],
-  ['Contact', '/#contact'],
+  ['01', 'Work', '/#work', 'work'],
+  ['02', 'What I do', '/#services', 'services'],
+  ['03', 'What I build', '/#what-i-build', 'what-i-build'],
+  ['04', 'Design range', '/#design', 'design'],
+  ['05', 'Experience', '/#experience', 'experience'],
+  ['06', 'Stack & process', '/#stack', 'stack'],
+  ['07', 'About', '/#about', 'about'],
+  ['08', 'Notes', '/notes', 'notes'],
+  ['09', 'Contact', '/#contact', 'contact'],
 ];
 
 function Monogram() {
@@ -33,22 +34,39 @@ function Monogram() {
 }
 
 function NavList({ onNavigate, currentPath }) {
+  const [activeId, setActiveId] = useState(null);
+  useEffect(() => {
+    if (currentPath !== '/') return undefined;
+    const ids = links.map(([, , , id]) => id).filter((id) => id !== 'notes');
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, [currentPath]);
   return (
-    <ul className="space-y-1">
-      {links.map(([label, href], index) => {
-        const active = href === '/notes' && currentPath.startsWith('/notes');
+    <ul className="space-y-0.5">
+      {links.map(([no, label, href, id]) => {
+        const active =
+          id === 'notes' ? currentPath.startsWith('/notes') : currentPath === '/' && activeId === id;
         return (
           <li key={href}>
             <a
               href={href}
               onClick={onNavigate}
               aria-current={active ? 'page' : undefined}
-              className={`group flex items-baseline gap-3 px-3 py-2 font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
+              className={`group flex items-baseline gap-3 px-3 py-[7px] font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
                 active ? 'bg-accent text-paper' : 'text-muted hover:bg-accent/10 hover:text-accent'
               }`}
             >
               <span className={active ? 'text-paper/70' : 'text-accent/60'}>
-                {String(index + 1).padStart(2, '0')}
+                {no}
               </span>
               {label}
             </a>
@@ -86,12 +104,12 @@ export default function Navbar() {
           </div>
         </div>
 
-        <nav aria-label="Primary" className="flex-1 overflow-y-auto px-4 py-6">
+        <nav aria-label="Primary" className="flex-1 overflow-y-auto px-4 py-5">
           <p className="eyebrow px-3">Index</p>
           <div className="mt-3">
             <NavList currentPath={currentPath} />
           </div>
-          <div className="mt-8 space-y-3 px-3">
+          <div className="mt-6 space-y-3 px-3">
             <a
               href={START_PROJECT_URL}
               target="_blank"

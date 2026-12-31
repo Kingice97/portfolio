@@ -140,6 +140,7 @@ export default function PortfolioAssistant() {
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
+  const [pillHidden, setPillHidden] = useState(false);
   const scrollRef = useRef(null);
   const closeRef = useRef(null);
   const triggerRef = useRef(null);
@@ -165,6 +166,27 @@ export default function PortfolioAssistant() {
     if (closeRef.current) closeRef.current.focus();
     return releaseScrollLock;
   }, [open]);
+
+  useEffect(() => {
+    const targets = ['hero-preview', 'contact']
+      .map((id) => document.getElementById(id))
+      .concat(Array.from(document.querySelectorAll('footer')))
+      .filter(Boolean);
+    if (!targets.length || typeof IntersectionObserver === 'undefined') return undefined;
+    const visible = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        setPillHidden(visible.size > 0);
+      },
+      { threshold: 0.12 }
+    );
+    targets.forEach((t) => observer.observe(t));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
@@ -239,9 +261,9 @@ export default function PortfolioAssistant() {
       {!open && (
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={{ opacity: pillHidden ? 0 : 1, y: pillHidden ? 16 : 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }}
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex items-center gap-2 rounded-full border border-ink/15 bg-paper/85 p-1.5 shadow-[0_8px_24px_rgba(22,19,14,0.18)] backdrop-blur sm:right-6"
+          className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex ${pillHidden ? 'pointer-events-none' : ''} items-center gap-2 rounded-full border border-ink/15 bg-paper/85 p-1.5 shadow-[0_8px_24px_rgba(22,19,14,0.18)] backdrop-blur sm:right-6`}
         >
           <button
             ref={triggerRef}

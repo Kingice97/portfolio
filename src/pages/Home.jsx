@@ -353,8 +353,8 @@ export default function Home() {
   return (
     <main id="main">
       {/* Hero */}
-      <section id="top" className="mx-auto max-w-6xl border-b-2 border-accent bg-[radial-gradient(circle_at_88%_8%,rgba(198,161,91,0.38),transparent_40%),radial-gradient(circle_at_8%_92%,rgba(30,77,59,0.22),transparent_42%),linear-gradient(135deg,#F7F3EC_0%,#F0E2C8_52%,#D9E7D8_100%)] px-5 pb-14 pt-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] sm:px-8 sm:pt-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col lg:justify-center">
-        <div className="grid items-center gap-10 md:grid-cols-12">
+      <section id="top" className="w-full border-b-2 border-accent bg-[radial-gradient(circle_at_90%_6%,rgba(227,192,120,0.55),transparent_42%),radial-gradient(circle_at_4%_96%,rgba(11,107,58,0.45),transparent_45%),linear-gradient(100deg,#0F2B20_0%,#1E4D3B_14%,#7FA88B_30%,#EAD9AE_52%,#F0E2C8_68%,#C6A15B_88%,#143628_100%)] px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col lg:justify-center">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 rounded-sm bg-[#F7F3EC]/88 px-5 py-8 shadow-[0_18px_50px_rgba(15,43,32,0.28)] backdrop-blur-[2px] sm:px-8 md:grid-cols-12">
           <motion.div {...heroReveal(reduceMotion, 0)} className="md:col-span-8">
             <p className="inline-flex bg-accent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper shadow-[4px_4px_0_#C6A15B]">Olubiyi Isaac Anu · Nigeria · Open to remote</p>
             <h1 className="mt-5 font-display text-5xl font-medium leading-[1.02] tracking-tight [text-wrap:balance] sm:text-6xl lg:text-7xl">
@@ -367,19 +367,21 @@ export default function Home() {
               websites, systems, and apps customers can actually use, then lead them to launch.
               Open to new remote opportunities and select freelance projects.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <a href={BUSINESS_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="motion-btn w-full bg-[#0B6B3A] px-6 py-4 text-center font-mono text-xs uppercase tracking-[0.18em] text-white shadow-[6px_6px_0_#143628] hover:bg-accentdark sm:w-auto">
                 Start a project on WhatsApp
               </a>
               <a href="#work" className="motion-btn w-full border-2 border-ink bg-ink px-6 py-4 text-center font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent sm:w-auto">
                 See selected work
               </a>
-              <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="px-1 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
-                View CV
-              </a>
-              <a href="/files/resume.pdf" download className="px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
-                Download
-              </a>
+              <span className="flex w-full flex-nowrap items-center gap-5 sm:w-auto">
+                <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap px-1 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
+                  View CV
+                </a>
+                <a href="/files/resume.pdf" download className="whitespace-nowrap px-1 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
+                  Download CV
+                </a>
+              </span>
             </div>
             <p className="mt-7 bg-accentdark px-4 py-3.5 text-sm leading-relaxed text-paper shadow-[6px_6px_0_rgba(198,161,91,0.85)]">
               <span className="font-semibold text-[#E3C078]">Proof:</span> Product Development Manager at
@@ -403,8 +405,7 @@ export default function Home() {
               Nigeria · Remote worldwide
             </figcaption>
           </motion.figure>
-        </div>
-        <motion.figure {...heroReveal(reduceMotion, 2, 0)} className="mt-12 hidden border-2 border-ink bg-white shadow-[10px_10px_0_rgba(30,77,59,0.9)] sm:block">
+        <motion.figure id="hero-preview" {...heroReveal(reduceMotion, 2, 0)} className="mt-12 hidden w-full border-2 md:col-span-12 border-ink bg-white shadow-[10px_10px_0_rgba(30,77,59,0.9)] sm:block">
           <figcaption className="flex flex-wrap items-center justify-between gap-2 bg-accentdark px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper">
             <span className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-[#E3C078]" />
@@ -416,6 +417,7 @@ export default function Home() {
           </figcaption>
           <img src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=screens20261230" alt="KingIce StoreOS dashboard with revenue analytics and store overview" loading="lazy" decoding="async" className="max-h-[340px] w-full object-cover object-top saturate-[1.12]" />
         </motion.figure>
+        </div>
       </section>
 
       {/* Proof strip */}
@@ -655,7 +657,7 @@ export default function Home() {
       </section>
 
       {/* Stack + process */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section id="stack" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
         <SectionHead no="06" label="Stack & process" title="Tools, grouped by job." />
         <div className="grid gap-12 md:grid-cols-2">
           <dl>

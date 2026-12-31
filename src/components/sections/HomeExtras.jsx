@@ -25,12 +25,12 @@ export function ProblemBand() {
         <h2 className="mt-4 max-w-3xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
           Customers search first. Businesses lose them in the gap.
         </h2>
-        <div className="mt-9 grid gap-4 md:grid-cols-3">
+        <div className="mt-9 grid auto-rows-fr gap-4 md:grid-cols-3">
           {losses.map(([title, body], index) => (
-            <article key={title} className="motion-card border border-paper/20 bg-[#F7F3EC] p-6 text-ink shadow-[7px_7px_0_rgba(198,161,91,0.75)]">
+            <article key={title} className="motion-card flex h-full flex-col border border-paper/20 bg-[#F7F3EC] p-6 text-ink shadow-[7px_7px_0_rgba(198,161,91,0.75)]">
               <p className="inline-block bg-accent px-2 py-1 font-mono text-sm text-[#E3C078]">0{index + 1}</p>
               <h3 className="mt-3 font-display text-xl font-medium leading-snug">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{body}</p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{body}</p>
             </article>
           ))}
         </div>
