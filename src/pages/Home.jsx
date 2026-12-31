@@ -494,8 +494,32 @@ export default function Home() {
             <motion.article key={p.no} {...reveal(reduceMotion, i)} className="mb-8 grid gap-4 border-2 border-ink bg-[#FFFDF8] p-5 shadow-[8px_8px_0_rgba(30,77,59,0.85)] sm:p-7 md:grid-cols-12">
               <p className="font-mono text-sm text-accent md:col-span-1">{p.no}</p>
               <div className="md:col-span-4">
-                <h3 className="font-display text-3xl font-medium leading-tight">{p.name}</h3>
+                <h3 className="font-display text-3xl font-semibold leading-tight">{p.name}</h3>
                 <p className="mt-3 inline-block bg-accentdark px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#E3C078]">{p.kind}</p>
+                {p.no === '01' ? (
+                  <div className="mt-6 border-2 border-ink bg-[#143628] p-5 text-[#F7F3EC] shadow-[7px_7px_0_#C6A15B]">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E3C078]">Proof you can click</p>
+                    <ul className="mt-4 space-y-3 font-medium leading-snug">
+                      <li className="flex gap-2.5"><ShieldCheck size={18} aria-hidden className="mt-0.5 shrink-0 text-[#E3C078]" /><span><strong>Live demo</strong> with sample accounts, no signup needed to look around.</span></li>
+                      <li className="flex gap-2.5"><Sparkles size={18} aria-hidden className="mt-0.5 shrink-0 text-[#E3C078]" /><span><strong>KingIce AI</strong> answers from store data, figures checkable in reports.</span></li>
+                      <li className="flex gap-2.5"><Smartphone size={18} aria-hidden className="mt-0.5 shrink-0 text-[#E3C078]" /><span><strong>Barcode POS</strong>, thermal receipts, storefront, roles enforced on the server.</span></li>
+                    </ul>
+                    <p className="mt-5 flex flex-wrap gap-2">
+                      {['Sell', 'Stock', 'Money', 'Grow', 'AI'].map((t) => <span key={t} className="bg-[#C6A15B] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#143628]">{t}</span>)}
+                    </p>
+                    <p className="mt-5 border-t border-[#F7F3EC]/25 pt-4 text-sm font-medium leading-relaxed text-[#F7F3EC]/90">Self-built live demo with demo data. Not used by a live business, no invented users or revenue.</p>
+                    <p className="mt-4 grid gap-2.5">
+                      <a href="https://kingice-storeos.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-between bg-[#F7F3EC] px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#143628] hover:bg-[#E3C078]">Explore demo <ArrowUpRight size={14} aria-hidden /></a>
+                      <a href="/storeos-case-study" className="inline-flex items-center justify-between border border-[#E3C078] px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E3C078] hover:bg-[#E3C078] hover:text-[#143628]">Read case study <ArrowUpRight size={14} aria-hidden /></a>
+                    </p>
+                  </div>
+                ) : (
+                  <div className={`mt-6 border-2 border-ink p-5 shadow-[7px_7px_0_#C6A15B] ${p.no === '02' ? 'bg-[#3B2A5D] text-[#EFE9FF]' : 'bg-[#7C4A12] text-[#FFF6DF]'}`}>
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E3C078]">{p.no === '02' ? 'Role in the work' : 'Status, honestly'}</p>
+                    <p className="mt-3 font-medium leading-relaxed">{p.no === '02' ? 'Product and technical planning, mobile UI against Figma, backend integration, hosting architecture, and overseeing another engineer build work.' : 'Rebuilding as a SaaS product for educators and learners. Public access paused, repository private, back when the new version is ready.'}</p>
+                    <p className="mt-4 flex flex-wrap gap-2">{(p.no === '02' ? ['Planning', 'Mobile UI', 'Integration', 'Hosting'] : ['EdTech', 'SaaS rebuild', 'Private repo']).map((t) => <span key={t} className="bg-[#C6A15B] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#143628]">{t}</span>)}</p>
+                  </div>
+                )}
               </div>
               <div className="md:col-span-7">
                 {p.no === '01' ? <StoreOSGroups /> : <p className="max-w-2xl border-l-4 border-[#C6A15B] bg-[#FFF8E8] px-4 py-3 text-[1.02rem] leading-relaxed text-ink/85">{p.body}</p>}
