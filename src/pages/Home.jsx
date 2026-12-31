@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ProblemBand, NotesPreview } from '../components/sections/HomeExtras';
 
 function reveal(reduceMotion, index = 0, margin = '-60px') {
   if (reduceMotion) return {};
@@ -352,52 +353,73 @@ export default function Home() {
   return (
     <main id="main">
       {/* Hero */}
-      <section id="top" className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20">
-        <div className="grid gap-12 md:grid-cols-12">
+      <section id="top" className="mx-auto max-w-6xl border-b-2 border-accent bg-[radial-gradient(circle_at_88%_8%,rgba(198,161,91,0.38),transparent_40%),radial-gradient(circle_at_8%_92%,rgba(30,77,59,0.22),transparent_42%),linear-gradient(135deg,#F7F3EC_0%,#F0E2C8_52%,#D9E7D8_100%)] px-5 pb-14 pt-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] sm:px-8 sm:pt-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col lg:justify-center">
+        <div className="grid items-center gap-10 md:grid-cols-12">
           <motion.div {...heroReveal(reduceMotion, 0)} className="md:col-span-8">
-            <p className="eyebrow">Olubiyi Isaac Anu, Nigeria · Open to remote</p>
-            <h1 className="mt-6 font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              I build full-stack products, <span className="italic text-accent">and lead them</span> to production.
+            <p className="inline-flex bg-accent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper shadow-[4px_4px_0_#C6A15B]">Olubiyi Isaac Anu · Nigeria · Open to remote</p>
+            <h1 className="mt-5 font-display text-5xl font-medium leading-[1.02] tracking-tight [text-wrap:balance] sm:text-6xl lg:text-7xl">
+              <span className="block">I build products.</span>
+              <span className="block italic text-accent underline decoration-[#C6A15B] decoration-[5px] underline-offset-8">And lead them</span>
+              <span className="block">to production.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-              Full-stack software engineer and Product Development Manager at STAX Nigeria, working remotely.
-              I work across React, Next.js, Node.js, and Flutter, and I’m responsible for
-              the plan, not just the code. Open to new remote opportunities and select freelance projects.
+              Software engineer and Product Development Manager. I turn business problems into
+              websites, systems, and apps customers can actually use, then lead them to launch.
+              Open to new remote opportunities and select freelance projects.
             </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a href="#work" className="motion-btn bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a href={BUSINESS_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="motion-btn w-full bg-[#0B6B3A] px-6 py-4 text-center font-mono text-xs uppercase tracking-[0.18em] text-white shadow-[6px_6px_0_#143628] hover:bg-accentdark sm:w-auto">
+                Start a project on WhatsApp
+              </a>
+              <a href="#work" className="motion-btn w-full border-2 border-ink bg-ink px-6 py-4 text-center font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent sm:w-auto">
                 See selected work
               </a>
-              <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="motion-btn border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
+              <a href="https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true" target="_blank" rel="noopener noreferrer" className="px-1 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
                 View CV
               </a>
               <a href="/files/resume.pdf" download className="px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
                 Download
               </a>
             </div>
+            <p className="mt-7 bg-accentdark px-4 py-3.5 text-sm leading-relaxed text-paper shadow-[6px_6px_0_rgba(198,161,91,0.85)]">
+              <span className="font-semibold text-[#E3C078]">Proof:</span> Product Development Manager at
+              STAX Nigeria (remote) · KingIce StoreOS live demo · React, Next.js, Node, Flutter
+            </p>
           </motion.div>
-          <motion.figure {...heroReveal(reduceMotion, 1, 0)} className="md:col-span-4">
+          <motion.figure {...heroReveal(reduceMotion, 1, 0)} className="mr-3 md:col-span-4 md:mr-0">
             <img
               src="/images/profile-720.svg"
               srcSet="/images/profile-480.svg 480w, /images/profile-720.svg 720w"
               sizes="(max-width: 767px) calc(100vw - 40px), 360px"
               alt="Portrait of Olubiyi Isaac Anu"
-              className="motion-image aspect-[4/5] w-full border border-ink object-cover object-top"
+              className="motion-image aspect-[5/4] w-full border-2 border-ink object-cover object-top shadow-[12px_12px_0_#1E4D3B] saturate-[1.08] md:aspect-[4/5]"
               loading="eager"
               fetchPriority="high"
               width="720"
               height="962"
               decoding="async"
             />
-            <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-              Engineer · Product lead · Nigeria (WAT)
+            <figcaption className="mt-4 inline-block bg-ink px-3 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#E3C078]">
+              Nigeria · Remote worldwide
             </figcaption>
           </motion.figure>
         </div>
+        <motion.figure {...heroReveal(reduceMotion, 2, 0)} className="mt-12 hidden border-2 border-ink bg-white shadow-[10px_10px_0_rgba(30,77,59,0.9)] sm:block">
+          <figcaption className="flex flex-wrap items-center justify-between gap-2 bg-accentdark px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper">
+            <span className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#E3C078]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#3FA46A]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-paper/70" />
+            </span>
+            <span>KingIce StoreOS · Self-built live demo with demo data</span>
+            <a href="/storeos-case-study" className="text-[#E3C078] underline underline-offset-4">Case study</a>
+          </figcaption>
+          <img src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=screens20261230" alt="KingIce StoreOS dashboard with revenue analytics and store overview" loading="lazy" decoding="async" className="max-h-[340px] w-full object-cover object-top saturate-[1.12]" />
+        </motion.figure>
       </section>
 
       {/* Proof strip */}
-      <section aria-label="Summary" className="border-y border-line">
+      <section aria-label="Summary" className="border-y-2 border-[#C6A15B] bg-accentdark text-paper">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {[
             ['Now', 'Product Development Manager, STAX Nigeria (remote)'],
@@ -405,13 +427,15 @@ export default function Home() {
             ['In build', 'Chefteen & StoreBook at STAX'],
             ['Core stack', 'React · Next.js · Node · Flutter'],
           ].map(([k, v], i) => (
-            <div key={k} className={`py-6 pr-6 ${i > 0 ? 'border-l border-line pl-6' : ''}`}>
-              <dt className="eyebrow">{k}</dt>
+            <div key={k} className={`py-6 pr-6 ${i > 0 ? 'border-l border-paper/20 pl-6' : ''}`}>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E3C078]">{k}</dt>
               <dd className="mt-2 text-sm font-medium leading-snug">{v}</dd>
             </div>
           ))}
         </dl>
       </section>
+
+      <ProblemBand />
 
       {/* Work */}
       <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
@@ -427,7 +451,14 @@ export default function Home() {
               <div className="md:col-span-7">
                 <p className="max-w-2xl leading-relaxed text-muted">{p.body}</p>
                 {p.image && (
-                  <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="motion-image mt-6 w-full border border-ink" />
+                  <figure className="motion-image mt-6 border-2 border-ink bg-white shadow-[8px_8px_0_rgba(198,161,91,0.8)]">
+                      <figcaption className="flex items-center gap-1.5 bg-ink px-3 py-2.5" aria-hidden="true">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#E3C078]" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#3FA46A]" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-paper/70" />
+                      </figcaption>
+                      <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="w-full saturate-[1.12]" />
+                    </figure>
                 )}
                 <p className="mt-4 font-mono text-xs leading-relaxed text-ink">{p.stack}</p>
                 {p.links.length > 0 && (
@@ -690,13 +721,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact */}
+      <NotesPreview />
+
+      {/* Closing call to action */}
       <section id="contact" className="scroll-mt-24 border-t border-ink bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">08: Contact</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">09: Start here</p>
           <h2 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
             Have a product to build, or a team that needs one led?
           </h2>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <a href={BUSINESS_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="motion-btn bg-paper px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-accent hover:text-paper">
+              Start a project on WhatsApp
+            </a>
+            <a href="#work" className="motion-btn border border-paper/50 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-paper hover:text-ink">
+              See the proof first
+            </a>
+          </div>
           <a href="mailto:olubiyiisaacanu@gmail.com" className="mt-9 inline-block break-all font-display text-2xl italic underline decoration-paper/40 underline-offset-8 hover:decoration-paper sm:text-3xl">
             olubiyiisaacanu@gmail.com
           </a>

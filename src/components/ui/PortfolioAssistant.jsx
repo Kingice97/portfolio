@@ -241,7 +241,7 @@ export default function PortfolioAssistant() {
           initial={reduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }}
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-2.5 sm:right-6"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex items-center gap-2 rounded-full border border-ink/15 bg-paper/85 p-1.5 shadow-[0_8px_24px_rgba(22,19,14,0.18)] backdrop-blur sm:right-6"
         >
           <button
             ref={triggerRef}
@@ -250,7 +250,7 @@ export default function PortfolioAssistant() {
             aria-expanded={open}
             aria-controls="portfolio-assistant-panel"
             aria-label="Ask about my services"
-            className="flex h-12 items-center gap-2 rounded-full border border-ink/80 bg-paper px-3.5 text-ink shadow-[0_4px_14px_rgba(22,19,14,0.18)] transition-colors hover:bg-accent hover:text-paper sm:bg-paper/90 sm:shadow-[0_8px_24px_rgba(22,19,14,0.20)] sm:backdrop-blur"
+            className="flex h-11 items-center gap-2 rounded-full px-3.5 text-ink transition-colors hover:bg-accent hover:text-paper"
           >
             <MessageCircle size={20} aria-hidden />
             <span className="hidden text-[13px] font-semibold sm:inline">Ask about my services</span>
@@ -262,7 +262,7 @@ export default function PortfolioAssistant() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Olubiyi on WhatsApp"
-            className="group flex h-12 items-center gap-0 rounded-full bg-[#0B6B3A] px-3.5 text-white shadow-[0_4px_14px_rgba(22,19,14,0.20)] transition-colors hover:bg-[#09572F] focus-visible:ring-[#0B6B3A] sm:bg-[#0B6B3A]/95 sm:shadow-[0_8px_24px_rgba(22,19,14,0.24)] sm:backdrop-blur"
+            className="group flex h-11 items-center gap-0 rounded-full bg-[#0B6B3A] px-3.5 text-white transition-colors hover:bg-[#09572F] focus-visible:ring-[#0B6B3A]"
           >
             <WhatsAppIcon />
             <span className="max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-semibold transition-[max-width,margin] duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">

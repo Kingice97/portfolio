@@ -14,10 +14,13 @@ export const socials = [
   { label: 'Email', href: 'mailto:olubiyiisaacanu@gmail.com', Icon: Mail },
 ];
 
-export default function SocialLinks({ dark = false, labelled = false }) {
+const keySocials = ['GitHub', 'X', 'Instagram', 'YouTube', 'WhatsApp'];
+
+export default function SocialLinks({ dark = false, labelled = false, compact = false }) {
+  const shown = compact ? socials.filter((s) => keySocials.includes(s.label)) : socials;
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Social profiles">
-      {socials.map(({ label, href, Icon }) => (
+      {shown.map(({ label, href, Icon }) => (
         <li key={label}>
           <a
             href={href}

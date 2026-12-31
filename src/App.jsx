@@ -3,7 +3,6 @@ import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import StoreOSCaseStudy from './pages/StoreOSCaseStudy';
 import { NotesIndex, NoteArticle } from './pages/Notes';
-import { ProblemBand, NotesPreview } from './components/sections/HomeExtras';
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -15,13 +14,7 @@ export default function App() {
   } else if (path.startsWith('/notes/')) {
     page = <NoteArticle slug={decodeURIComponent(path.slice('/notes/'.length))} />;
   } else {
-    page = (
-      <>
-        <ProblemBand />
-        <Home />
-        <NotesPreview />
-      </>
-    );
+    page = <Home />;
   }
   return <Layout>{page}</Layout>;
 }

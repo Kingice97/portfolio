@@ -22,7 +22,7 @@ const contact = [
 export default function Footer() {
   return (
     <footer className="border-t border-ink bg-accentdark text-paper">
-      <div className="mx-auto max-w-6xl px-5 pb-40 pt-14 sm:px-8 sm:pb-36">
+      <div className="mx-auto max-w-6xl px-5 pb-28 pt-14 sm:px-8 sm:pb-24">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="font-display text-3xl font-medium leading-tight">Olubiyi Isaac Anu</p>

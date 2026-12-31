@@ -2,6 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import SocialLinks from '../ui/SocialLinks';
 
+const START_PROJECT_URL = `https://wa.me/2348145659286?text=${encodeURIComponent(
+  'Hello Olubiyi, I saw your portfolio.\nI want to build a system for my business.\nBusiness type:\nWhat I need:\nTimeline:'
+)}`;
+
 const CV_VIEW_URL =
   'https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true';
 
@@ -20,7 +24,7 @@ function Monogram() {
   return (
     <span
       aria-hidden="true"
-      className="flex h-11 w-11 shrink-0 flex-col items-center justify-center bg-accent font-display text-base font-semibold text-paper"
+      className="flex h-11 w-11 shrink-0 flex-col items-center justify-center bg-accent font-display text-base font-semibold text-paper shadow-[4px_4px_0_#C6A15B]"
     >
       OI
       <span className="mt-0.5 block h-[3px] w-5 bg-paper" />
@@ -69,8 +73,8 @@ export default function Navbar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-72 flex-col border-r border-line bg-paper lg:flex">
-        <div className="flex items-center gap-3 border-b border-line px-6 py-6">
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-60 flex-col border-r-2 border-accent/30 bg-[linear-gradient(180deg,#F3E9D2,#E7EFE4)] lg:flex">
+        <div className="flex items-center gap-3 border-b border-line px-5 py-5">
           <Monogram />
           <div>
             <a href="/" className="font-display text-lg font-semibold leading-tight tracking-tight">
@@ -89,6 +93,14 @@ export default function Navbar() {
           </div>
           <div className="mt-8 space-y-3 px-3">
             <a
+              href={START_PROJECT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="motion-btn flex items-center justify-center gap-2 bg-accent px-4 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-ink"
+            >
+              Start a project <ArrowUpRight size={14} aria-hidden />
+            </a>
+            <a
               href={CV_VIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -106,12 +118,12 @@ export default function Navbar() {
           </div>
         </nav>
 
-        <div className="border-t border-line px-6 py-5">
+        <div className="border-t border-line px-5 py-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
             Nigeria · Open to remote worldwide
           </p>
           <div className="mt-3">
-            <SocialLinks />
+            <SocialLinks compact />
           </div>
         </div>
       </aside>
@@ -137,6 +149,14 @@ export default function Navbar() {
           <div className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-line px-4 py-5">
             <NavList onNavigate={() => setOpen(false)} currentPath={currentPath} />
             <div className="mt-6 flex flex-wrap items-center gap-4 px-3">
+              <a
+                href={START_PROJECT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-accent px-4 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-paper"
+              >
+                Start a project
+              </a>
               <a
                 href={CV_VIEW_URL}
                 target="_blank"

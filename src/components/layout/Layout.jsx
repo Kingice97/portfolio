@@ -39,8 +39,19 @@ function LoadingIntro() {
       // Session storage can be unavailable; the intro still ends on time.
     }
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fadeTimer = window.setTimeout(() => setPhase('fade'), reduceMotion ? 200 : 850);
-    return () => window.clearTimeout(fadeTimer);
+    const skip = () => setPhase('fade');
+    window.addEventListener('pointerdown', skip, { once: true });
+    window.addEventListener('wheel', skip, { once: true, passive: true });
+    window.addEventListener('touchmove', skip, { once: true, passive: true });
+    window.addEventListener('keydown', skip, { once: true });
+    const fadeTimer = window.setTimeout(() => setPhase('fade'), reduceMotion ? 120 : 550);
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.removeEventListener('pointerdown', skip);
+      window.removeEventListener('wheel', skip);
+      window.removeEventListener('touchmove', skip);
+      window.removeEventListener('keydown', skip);
+    };
   }, [phase]);
 
   useEffect(() => {
@@ -54,7 +65,7 @@ function LoadingIntro() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[80] flex flex-col items-center justify-center bg-accent px-6 text-center transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[80] flex cursor-pointer flex-col items-center justify-center bg-accent px-6 text-center transition-opacity duration-300 ${
         phase === 'fade' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
@@ -69,6 +80,7 @@ function LoadingIntro() {
         <span className="mt-8 block h-[3px] w-40 overflow-hidden bg-paper/25">
           <span className="intro-bar block h-full w-full origin-left bg-paper" />
         </span>
+        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-paper/50">Tap to skip</p>
       </div>
     </div>
   );
@@ -85,7 +97,7 @@ export default function Layout({ children }) {
         Skip to content
       </a>
       <Navbar />
-      <div className="lg:pl-72">
+      <div className="lg:pl-60">
         {children}
         <Footer />
       </div>
