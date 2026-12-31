@@ -3,7 +3,7 @@
 @tailwind utilities;
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-paper text-ink font-sans antialiased; }
+  body { @apply bg-paper text-ink font-sans antialiased; overflow-x: clip; }
   ::selection { background:#1E4D3B; color:#F7F3EC; }
   a, button { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper; }
 }
@@ -22,6 +22,8 @@
     -webkit-overflow-scrolling: touch;
     touch-action: pan-x pan-y;
   }
+  .intro-rise { animation: intro-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .intro-bar { animation: intro-bar 820ms cubic-bezier(0.22, 1, 0.36, 1) both; }
   @media (max-width: 639px) {
     .design-mock, .design-mock * { box-shadow: none !important; }
   }
@@ -29,6 +31,14 @@
 @keyframes swipe-nudge {
   0%, 100% { transform: translateX(0); opacity: 0.65; }
   50% { transform: translateX(5px); opacity: 1; }
+}
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 @media (hover: hover) and (pointer: fine) {
   .motion-btn:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 #1E4D3B; }

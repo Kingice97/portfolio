@@ -1,0 +1,195 @@
+import React, { useEffect } from 'react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { notes, findNote } from '../data/notes';
+
+const SITE = 'https://olubiyi-isaac.vercel.app';
+
+function setMeta(title, description, path) {
+  document.title = title;
+  const set = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute('content', value);
+  };
+  set('meta[name="description"]', description);
+  set('meta[property="og:title"]', title);
+  set('meta[property="og:description"]', description);
+  set('meta[property="og:url"]', `${SITE}${path}`);
+  set('meta[name="twitter:title"]', title);
+  set('meta[name="twitter:description"]', description);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.setAttribute('href', `${SITE}${path}`);
+}
+
+export function NotesIndex() {
+  useEffect(() => {
+    setMeta(
+      'Notes | Olubiyi Isaac Anu',
+      'Notes by Olubiyi Isaac Anu on building honest software, helping Nigerian businesses get found on Google, and writing the Shadows of the Red Moon series.',
+      '/notes'
+    );
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <main id="main">
+      <section id="top" className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20">
+        <p className="eyebrow">Notes · Olubiyi Isaac Anu, Nigeria</p>
+        <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl">
+          Thinking, <span className="italic text-accent">in writing.</span>
+        </h1>
+        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
+          Short, honest notes from the work: building systems businesses can trust, getting found
+          by customers who are already searching, and writing fiction alongside software.
+        </p>
+
+        <div className="mt-14">
+          {notes.map((note, index) => (
+            <article
+              key={note.slug}
+              className="grid gap-4 border-t border-line py-10 md:grid-cols-12"
+            >
+              <p className="font-mono text-sm text-accent md:col-span-1">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <div className="md:col-span-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                  {note.category} · {note.date} · {note.readMinutes} min read
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-medium leading-tight">
+                  <a href={`/notes/${note.slug}`} className="hover:text-accent">
+                    {note.title}
+                  </a>
+                </h2>
+                <p className="mt-3 max-w-2xl leading-relaxed text-muted">{note.excerpt}</p>
+              </div>
+              <p className="md:col-span-3 md:text-right">
+                <a
+                  href={`/notes/${note.slug}`}
+                  className="link-underline inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em]"
+                >
+                  Read note <ArrowUpRight size={14} aria-hidden />
+                </a>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function NoteArticle({ slug }) {
+  const note = findNote(slug);
+
+  useEffect(() => {
+    if (note) {
+      setMeta(`${note.title} | Olubiyi Isaac Anu`, note.excerpt, `/notes/${note.slug}`);
+    }
+    window.scrollTo(0, 0);
+  }, [note]);
+
+  if (!note) {
+    return (
+      <main id="main">
+        <section id="top" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <p className="eyebrow">Notes</p>
+          <h1 className="mt-5 font-display text-4xl font-medium">That note is not here.</h1>
+          <p className="mt-4 max-w-xl leading-relaxed text-muted">
+            The link may be old or mistyped. The notes that do exist are listed on the index.
+          </p>
+          <a
+            href="/notes"
+            className="link-underline mt-7 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em]"
+          >
+            <ArrowLeft size={14} aria-hidden /> All notes
+          </a>
+        </section>
+      </main>
+    );
+  }
+
+  const others = notes.filter((item) => item.slug !== note.slug);
+
+  return (
+    <main id="main">
+      <article id="top" className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20">
+        <a
+          href="/notes"
+          className="link-underline inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em]"
+        >
+          <ArrowLeft size={14} aria-hidden /> All notes
+        </a>
+        <p className="eyebrow mt-10">
+          {note.category} · {note.date} · {note.readMinutes} min read
+        </p>
+        <h1 className="mt-5 max-w-4xl font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">
+          {note.title}
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{note.excerpt}</p>
+        <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+          By Olubiyi Isaac Anu · Software Engineer · Product Development Manager · Nigeria
+        </p>
+
+        <div className="mt-12 max-w-3xl">
+          {note.sections.map((section) => (
+            <section key={section.heading} className="border-t border-line py-9">
+              <h2 className="font-display text-3xl font-medium leading-tight">{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)} className="mt-5 text-[1.05rem] leading-[1.85] text-ink/85">
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+          ))}
+        </div>
+
+        <aside className="mt-6 max-w-3xl border border-ink bg-accent p-7 text-paper sm:p-9">
+          <h2 className="font-display text-3xl font-medium leading-tight">
+            Building something, or losing customers in the gap?
+          </h2>
+          <p className="mt-3 leading-relaxed text-paper/80">
+            Tell me what your business does, or what your team is building. I will suggest the
+            simplest next step that fits.
+          </p>
+          <p className="mt-6 flex flex-wrap gap-4">
+            <a
+              href="https://wa.me/2348145659286"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="motion-btn bg-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-ink hover:bg-ink hover:text-paper"
+            >
+              Start on WhatsApp
+            </a>
+            <a href="/#work" className="px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4">
+              See selected work
+            </a>
+          </p>
+        </aside>
+
+        <section aria-label="More notes" className="mt-16">
+          <h2 className="eyebrow">Keep reading</h2>
+          <div className="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
+            {others.map((item) => (
+              <article key={item.slug} className="motion-card bg-paper p-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                  {item.category} · {item.readMinutes} min read
+                </p>
+                <h3 className="mt-3 font-display text-2xl font-medium leading-snug">
+                  <a href={`/notes/${item.slug}`} className="hover:text-accent">
+                    {item.title}
+                  </a>
+                </h3>
+                <a
+                  href={`/notes/${item.slug}`}
+                  className="link-underline mt-5 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em]"
+                >
+                  Read note <ArrowUpRight size={14} aria-hidden />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      </article>
+    </main>
+  );
+}
