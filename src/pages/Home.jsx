@@ -354,7 +354,7 @@ export default function Home() {
     <main id="main">
       {/* Hero */}
       <section id="top" className="w-full border-b-2 border-accent bg-[radial-gradient(circle_at_90%_6%,rgba(227,192,120,0.55),transparent_42%),radial-gradient(circle_at_4%_96%,rgba(11,107,58,0.45),transparent_45%),linear-gradient(100deg,#0F2B20_0%,#1E4D3B_14%,#7FA88B_30%,#EAD9AE_52%,#F0E2C8_68%,#C6A15B_88%,#143628_100%)] px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col lg:justify-center">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 rounded-sm bg-[#F7F3EC]/88 px-5 py-8 shadow-[0_18px_50px_rgba(15,43,32,0.28)] backdrop-blur-[2px] sm:px-8 md:grid-cols-12">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 rounded-sm bg-[#F7F3EC]/[0.97] px-5 py-8 shadow-[0_18px_50px_rgba(15,43,32,0.28)] backdrop-blur-none ring-1 ring-white/60 sm:px-8 md:grid-cols-12">
           <motion.div {...heroReveal(reduceMotion, 0)} className="md:col-span-8">
             <p className="inline-flex bg-accent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper shadow-[4px_4px_0_#C6A15B]">Olubiyi Isaac Anu · Nigeria · Open to remote</p>
             <h1 className="mt-5 font-display text-5xl font-medium leading-[1.02] tracking-tight [text-wrap:balance] sm:text-6xl lg:text-7xl">
@@ -362,7 +362,7 @@ export default function Home() {
               <span className="block italic text-accent underline decoration-[#C6A15B] decoration-[5px] underline-offset-8">And lead them</span>
               <span className="block">to production.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
+            <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-ink/85">
               Software engineer and Product Development Manager. I turn business problems into
               websites, systems, and apps customers can actually use, then lead them to launch.
               Open to new remote opportunities and select freelance projects.

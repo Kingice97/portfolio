@@ -19,14 +19,14 @@ const keySocials = ['GitHub', 'X', 'Instagram', 'YouTube', 'WhatsApp'];
 export default function SocialLinks({ dark = false, labelled = false, compact = false }) {
   const shown = compact ? socials.filter((s) => keySocials.includes(s.label)) : socials;
   return (
-    <ul className={compact ? "flex flex-nowrap items-center justify-between gap-1" : "flex flex-wrap gap-2"} aria-label="Social profiles">
+    <ul className={compact ? "flex flex-nowrap items-center justify-between gap-1" : "grid grid-cols-3 gap-2"} aria-label="Social profiles">
       {shown.map(({ label, href, Icon }) => (
         <li key={label}>
           <a
             href={href}
             {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
             aria-label={`${label}, Olubiyi Isaac Anu`}
-            className={`inline-flex items-center gap-2 border font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${compact ? 'px-2 py-2' : 'px-3 py-2'} ${
+            className={`inline-flex items-center gap-2 border font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${compact ? 'px-2 py-2' : 'w-full justify-center px-2 py-2.5'} ${
               dark
                 ? 'border-paper/30 text-paper hover:border-paper hover:bg-paper hover:text-ink'
                 : 'border-line text-muted hover:border-accent hover:text-accent'

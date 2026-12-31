@@ -141,6 +141,7 @@ export default function PortfolioAssistant() {
   const [open, setOpen] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [pillHidden, setPillHidden] = useState(false);
+  const [scrolling, setScrolling] = useState(false);
   const scrollRef = useRef(null);
   const closeRef = useRef(null);
   const triggerRef = useRef(null);
@@ -186,6 +187,18 @@ export default function PortfolioAssistant() {
     );
     targets.forEach((t) => observer.observe(t));
     return () => observer.disconnect();
+  }, []);
+
+
+  useEffect(() => {
+    let timer;
+    function onScroll() {
+      setScrolling(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setScrolling(false), 750);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); window.clearTimeout(timer); };
   }, []);
 
   useEffect(() => {
@@ -261,9 +274,9 @@ export default function PortfolioAssistant() {
       {!open && (
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: pillHidden ? 0 : 1, y: pillHidden ? 16 : 0 }}
+          animate={{ opacity: pillHidden || scrolling ? 0 : 1, y: pillHidden || scrolling ? 16 : 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }}
-          className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex ${pillHidden ? 'pointer-events-none' : ''} items-center gap-2 rounded-full border border-ink/15 bg-paper/85 p-1.5 shadow-[0_8px_24px_rgba(22,19,14,0.18)] backdrop-blur sm:right-6`}
+          className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex ${pillHidden || scrolling ? 'pointer-events-none' : ''} items-center gap-2 rounded-full border border-ink/15 bg-paper/75 p-1 shadow-[0_8px_24px_rgba(22,19,14,0.18)] backdrop-blur sm:right-6`}
         >
           <button
             ref={triggerRef}
@@ -272,7 +285,7 @@ export default function PortfolioAssistant() {
             aria-expanded={open}
             aria-controls="portfolio-assistant-panel"
             aria-label="Ask about my services"
-            className="flex h-11 items-center gap-2 rounded-full px-3.5 text-ink transition-colors hover:bg-accent hover:text-paper"
+            className="flex h-10 items-center gap-2 rounded-full px-3 text-ink transition-colors hover:bg-accent hover:text-paper"
           >
             <MessageCircle size={20} aria-hidden />
             <span className="hidden text-[13px] font-semibold sm:inline">Ask about my services</span>
@@ -284,7 +297,7 @@ export default function PortfolioAssistant() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Olubiyi on WhatsApp"
-            className="group flex h-11 items-center gap-0 rounded-full bg-[#0B6B3A] px-3.5 text-white transition-colors hover:bg-[#09572F] focus-visible:ring-[#0B6B3A]"
+            className="group flex h-10 items-center gap-0 rounded-full bg-[#0B6B3A]/90 px-3 text-white transition-colors hover:bg-[#09572F] focus-visible:ring-[#0B6B3A]"
           >
             <WhatsAppIcon />
             <span className="max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-semibold transition-[max-width,margin] duration-300 group-hover:ml-2 group-hover:max-w-[150px] group-focus-visible:ml-2 group-focus-visible:max-w-[150px]">
