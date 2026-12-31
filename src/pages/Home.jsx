@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ArrowDown } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ShoppingCart, Package, Wallet, TrendingUp, Sparkles, ShieldCheck, Globe, Smartphone, Server, Users, MonitorSmartphone, MapPin } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ProblemBand, NotesPreview } from '../components/sections/HomeExtras';
 
@@ -36,12 +36,58 @@ function SectionHead({ no, label, title }) {
   );
 }
 
+
+const storeosGroups = [
+  { label: 'Sell', icon: ShoppingCart, tone: 'bg-[#143628] text-[#E3C078]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['POS with camera, USB and Bluetooth barcode scanning','Split payment and credit sale','Held carts and returns','Discount rules','58 mm or 80 mm thermal receipts'] },
+  { label: 'Stock', icon: Package, tone: 'bg-[#7C4A12] text-[#FFF3D6]', shadow: 'shadow-[7px_7px_0_rgba(30,77,59,0.85)]', items: ['Inventory and generated barcodes','Printable shelf labels','Stock movements and batch expiry','Suppliers and purchase orders'] },
+  { label: 'Money', icon: Wallet, tone: 'bg-[#5B2D0E] text-[#FFE3B3]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['Debtors and expenses','Payments ledger','Daily closing','Reports centre'] },
+  { label: 'Grow', icon: TrendingUp, tone: 'bg-[#0B6B3A] text-white', shadow: 'shadow-[7px_7px_0_rgba(20,54,40,0.9)]', items: ['Online storefront with online orders','Product reviews and newsletter','Customer notifications','Wishlist and catalogue Ask AI'] },
+  { label: 'Trust and control', icon: ShieldCheck, tone: 'bg-ink text-[#E3C078]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['In-app support','Notification preferences with unsubscribe','Full data export','Account deletion with grace period','Mobile responsive layouts'] },
+  { label: 'KingIce AI', icon: Sparkles, tone: 'bg-[#3B2A5D] text-[#E9DEFF]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['Answers questions from the store data itself','Scoped by store and role','Figures checkable in reports'] },
+];
+
+function StoreOSGroups() {
+  return (
+    <div className="mt-6">
+      <p className="max-w-2xl text-[1.05rem] leading-relaxed text-ink/85">
+        <strong className="font-semibold text-accentdark">A self-built platform</strong> for running
+        more than one store from one place, and selling online too.
+      </p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {storeosGroups.map((group) => {
+          const Icon = group.icon;
+          return (
+            <article key={group.label} className={`border-2 border-ink bg-[#FFFDF8] p-5 ${group.shadow}`}>
+              <h4 className={`inline-flex items-center gap-2 px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.18em] ${group.tone}`}>
+                <Icon size={16} aria-hidden /> {group.label}
+              </h4>
+              <ul className="mt-4 space-y-2.5">
+                {group.items.map((item) => (
+                  <li key={item} className="flex gap-2.5 text-[0.95rem] font-medium leading-snug text-ink/85">
+                    <span aria-hidden className="mt-[7px] h-2 w-2 shrink-0 bg-[#C6A15B]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+      <p className="mt-6 border-l-4 border-accent bg-[#EAF3EC] px-4 py-3 leading-relaxed text-ink/85">
+        <strong className="font-semibold text-accentdark">Built end to end by me:</strong> React front
+        end, Node and Express API, JWT authentication, Redis, and Cloudinary, deployed with demo
+        data so interviewers can explore it.
+      </p>
+    </div>
+  );
+}
+
 const work = [
   {
     no: '01',
     name: 'KingIce StoreOS',
     kind: 'Multi-store management platform · Online storefront · Live demo',
-    body: 'A self-built platform for running more than one store from one place, and selling online too. Sell: POS with camera, USB and Bluetooth barcode scanning, split payment, credit sale, held carts, returns, discount rules, and 58 mm or 80 mm thermal receipts. Stock: inventory, generated barcodes, printable shelf labels, stock movements, batch expiry, suppliers, and purchase orders. Money: debtors, expenses, payments ledger, daily closing, and a reports centre. Grow: an online storefront with online orders, product reviews, and a newsletter. In-app support, notification preferences with unsubscribe, full data export, and account deletion are built in, and layouts are mobile responsive. KingIce AI answers questions from the store data itself. I built it end to end, React front end, Node/Express API, JWT authentication, Redis, and Cloudinary, and deployed it with demo data so interviewers can explore it.',
+    body: 'A self-built platform for running more than one store from one place, and selling online too.',
     stack: 'React · Tailwind CSS · Node.js · Express · MongoDB · JWT/RBAC · Redis · Cloudinary · Vercel · Render',
     image: 'https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=screens20261230',
     imageAlt: 'KingIce StoreOS dashboard with revenue analytics and store overview',
@@ -69,6 +115,7 @@ const work = [
   },
 ];
 
+const serviceIcons = [Globe, MapPin, MonitorSmartphone, Smartphone, Server, Users];
 const services = [
   ['Websites & redesigns', 'Business websites that look premium and bring enquiries, plus redesigns and upgrades for sites that already exist but are not working hard enough.'],
   ['Google Business Profile setup', 'Get found on Google with your location, photos, opening hours, and contact details set up properly and connected to your website and WhatsApp.'],
@@ -444,14 +491,14 @@ export default function Home() {
         <SectionHead no="01" label="Selected work" title="Work with a paper trail." />
         <div>
           {work.map((p, i) => (
-            <motion.article key={p.no} {...reveal(reduceMotion, i)} className="grid gap-4 border-t border-line py-10 md:grid-cols-12">
+            <motion.article key={p.no} {...reveal(reduceMotion, i)} className="mb-8 grid gap-4 border-2 border-ink bg-[#FFFDF8] p-5 shadow-[8px_8px_0_rgba(30,77,59,0.85)] sm:p-7 md:grid-cols-12">
               <p className="font-mono text-sm text-accent md:col-span-1">{p.no}</p>
               <div className="md:col-span-4">
                 <h3 className="font-display text-3xl font-medium leading-tight">{p.name}</h3>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{p.kind}</p>
+                <p className="mt-3 inline-block bg-accentdark px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#E3C078]">{p.kind}</p>
               </div>
               <div className="md:col-span-7">
-                <p className="max-w-2xl leading-relaxed text-muted">{p.body}</p>
+                {p.no === '01' ? <StoreOSGroups /> : <p className="max-w-2xl border-l-4 border-[#C6A15B] bg-[#FFF8E8] px-4 py-3 text-[1.02rem] leading-relaxed text-ink/85">{p.body}</p>}
                 {p.image && (
                   <figure className="motion-image mt-6 border-2 border-ink bg-white shadow-[8px_8px_0_rgba(198,161,91,0.8)]">
                       <figcaption className="flex items-center gap-1.5 bg-ink px-3 py-2.5" aria-hidden="true">
@@ -462,7 +509,7 @@ export default function Home() {
                       <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="w-full saturate-[1.12]" />
                     </figure>
                 )}
-                <p className="mt-4 font-mono text-xs leading-relaxed text-ink">{p.stack}</p>
+                <p className="mt-5 flex flex-wrap gap-2">{p.stack.split(' · ').map((t) => <span key={t} className="border border-accent/40 bg-[#EAF3EC] px-2.5 py-1 font-mono text-[11px] font-semibold text-accentdark">{t}</span>)}</p>
                 {p.links.length > 0 && (
                   <p className="mt-5 flex flex-wrap gap-6">
                     {p.links.map(([label, href]) => (
@@ -483,10 +530,10 @@ export default function Home() {
         <SectionHead no="02" label="What I do" title="Problems I’m useful for." />
         <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {services.map(([title, body], i) => (
-            <motion.div key={title} {...reveal(reduceMotion, i)} className="motion-card bg-paper p-7">
-              <p className="font-mono text-sm text-accent">0{i + 1}</p>
-              <h3 className="mt-3 font-display text-2xl font-medium">{title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{body}</p>
+            <motion.div key={title} {...reveal(reduceMotion, i)} className={`motion-card border-t-[6px] p-7 ${i % 3 === 0 ? 'border-accent bg-[#EAF3EC]' : i % 3 === 1 ? 'border-[#C6A15B] bg-[#FFF6DF]' : 'border-ink bg-[#FFFDF8]'}`}>
+              <p className="flex items-center justify-between"><span className="inline-flex bg-accentdark p-2.5 text-[#E3C078]">{React.createElement(serviceIcons[i], { size: 20, 'aria-hidden': true })}</span><span className="font-mono text-sm font-bold text-accent">0{i + 1}</span></p>
+              <h3 className="mt-4 font-display text-2xl font-semibold">{title}</h3>
+              <p className="mt-3 leading-relaxed text-ink/80">{body}</p>
             </motion.div>
           ))}
         </div>
@@ -497,7 +544,7 @@ export default function Home() {
       <section id="what-i-build" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
         <SectionHead no="03" label="What I build" title="Custom software for real businesses." />
         <div className="mb-10 grid gap-6 md:grid-cols-12">
-          <p className="text-lg leading-relaxed text-muted md:col-span-8">
+          <p className="border-2 border-ink bg-[#EAF3EC] p-5 text-lg leading-relaxed text-ink/85 shadow-[7px_7px_0_rgba(198,161,91,0.85)] md:col-span-8">
             If your business runs on calls, chats, notebooks, and spreadsheets, I can turn the
             repeatable parts into clear custom software: a website that brings enquiries, a store
             that takes orders, a business management system, an internal tool, or a fintech or
@@ -505,7 +552,7 @@ export default function Home() {
             pages: data, roles, payments, reports, integrations, and deployment are planned
             together, so the system still makes sense as the business grows.
           </p>
-          <p className="border-l-2 border-accent pl-5 font-medium leading-relaxed md:col-span-4">
+          <p className="border-l-[6px] border-[#C6A15B] bg-accentdark px-5 py-4 font-medium leading-relaxed text-paper md:col-span-4">
             Based in Nigeria, working remotely. The list below is what I can build for you, shaped
             around how your business already works and scoped with you before we start. It can be
             a web app, a mobile app, or both, as agreed. StoreOS, my self-built live demo with
@@ -516,10 +563,10 @@ export default function Home() {
 
         <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {buildList.map(([title, body], i) => (
-            <motion.div key={title} {...reveal(reduceMotion, i)} className="motion-card bg-paper p-7">
-              <p className="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="mt-3 font-display text-2xl font-medium">{title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{body}</p>
+            <motion.div key={title} {...reveal(reduceMotion, i)} className={`motion-card border-l-[6px] p-7 ${i % 2 === 0 ? 'border-accent bg-[#FFFDF8]' : 'border-[#C6A15B] bg-[#FFF8E8]'}`}>
+              <p className="inline-block bg-accent px-2 py-1 font-mono text-xs font-bold text-[#E3C078]">{String(i + 1).padStart(2, '0')}</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold">{title}</h3>
+              <p className="mt-3 leading-relaxed text-ink/80">{body}</p>
             </motion.div>
           ))}
         </div>
@@ -644,12 +691,12 @@ export default function Home() {
         <SectionHead no="05" label="Experience" title="Where I’ve been doing it." />
         <ol>
           {experience.map((job) => (
-            <motion.li key={job.role + job.period} {...reveal(reduceMotion)} className="grid gap-3 border-t border-line py-8 md:grid-cols-12">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted md:col-span-3">{job.period}</p>
+            <motion.li key={job.role + job.period} {...reveal(reduceMotion)} className="mb-5 grid gap-3 border-2 border-ink bg-[#FFFDF8] p-6 shadow-[7px_7px_0_rgba(198,161,91,0.8)] md:grid-cols-12">
+              <p className="md:col-span-3"><span className="inline-block bg-accentdark px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E3C078]">{job.period}</span></p>
               <div className="md:col-span-9">
                 <h3 className="font-display text-2xl font-medium">{job.role}</h3>
                 <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{job.org}</p>
-                <p className="mt-3 max-w-2xl leading-relaxed text-muted">{job.body}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-ink/85">{job.body}</p>
               </div>
             </motion.li>
           ))}
@@ -662,16 +709,16 @@ export default function Home() {
         <div className="grid gap-12 md:grid-cols-2">
           <dl>
             {stack.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-3 gap-4 border-t border-line py-4">
-                <dt className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{k}</dt>
+              <div key={k} className="mb-3 grid grid-cols-3 gap-4 border border-accent/30 bg-[#EAF3EC] px-4 py-4">
+                <dt className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-accentdark">{k}</dt>
                 <dd className="col-span-2 text-sm leading-relaxed">{v}</dd>
               </div>
             ))}
           </dl>
           <ol>
             {process.map(([title, body], i) => (
-              <li key={title} className="flex gap-5 border-t border-line py-4">
-                <span className="font-mono text-sm text-accent">0{i + 1}</span>
+              <li key={title} className="mb-3 flex gap-5 border border-[#C6A15B]/60 bg-[#FFF6DF] px-4 py-4">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-accentdark font-mono text-sm font-bold text-[#E3C078]">0{i + 1}</span>
                 <div>
                   <h3 className="font-medium">{title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted">{body}</p>
@@ -686,7 +733,7 @@ export default function Home() {
       <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
         <SectionHead no="07" label="About" title="Engineer first, manager by promotion." />
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-5 text-lg leading-relaxed text-muted md:col-span-7">
+          <div className="space-y-5 border-2 border-ink bg-[#FFFDF8] p-6 text-lg leading-relaxed text-ink/85 shadow-[8px_8px_0_rgba(30,77,59,0.85)] md:col-span-7">
             <p>
               I started at STAX Nigeria as a Software Developer in July 2026 and was promoted to
               Product Development Manager that October. The title changed; the work still includes
@@ -702,12 +749,12 @@ export default function Home() {
           <div className="md:col-span-5">
             <h3 className="eyebrow">Education</h3>
             <ul className="mt-4 space-y-4">
-              <li className="border-t border-line pt-4">
-                <p className="font-medium">Diploma in Software Engineering</p>
+              <li className="border-2 border-accent bg-[#EAF3EC] p-5">
+                <p className="font-display text-xl font-semibold">Diploma in Software Engineering</p>
                 <p className="text-sm text-muted">SQI College of ICT, Abeokuta</p>
               </li>
-              <li className="border-t border-line pt-4">
-                <p className="font-medium">N.C.E. Computer Science</p>
+              <li className="border-2 border-[#C6A15B] bg-[#FFF6DF] p-5">
+                <p className="font-display text-xl font-semibold">N.C.E. Computer Science</p>
                 <p className="text-sm text-muted">Federal College of Education, Abeokuta</p>
               </li>
             </ul>

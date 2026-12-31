@@ -61,7 +61,7 @@ export function NotesPreview() {
       </div>
       <div className="grid gap-px border border-line bg-line md:grid-cols-3">
         {notes.map((note) => (
-          <article key={note.slug} className="motion-card flex flex-col border-t-4 border-accent bg-[#FFFDF8] p-7 shadow-[inset_0_0_0_1px_rgba(30,77,59,0.08)]">
+          <article key={note.slug} className="motion-card flex flex-col border-2 border-ink border-t-[8px] border-t-accent bg-[#FFF6DF] p-7 shadow-[7px_7px_0_rgba(30,77,59,0.8)]">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
               {note.category} · {note.readMinutes} min read
             </p>
@@ -70,7 +70,7 @@ export function NotesPreview() {
                 {note.title}
               </a>
             </h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{note.excerpt}</p>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/85">{note.excerpt}</p>
             <a
               href={`/notes/${note.slug}`}
               className="link-underline mt-6 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em]"

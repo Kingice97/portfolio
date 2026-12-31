@@ -32,27 +32,27 @@ export function NotesIndex() {
 
   return (
     <main id="main">
-      <section id="top" className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20">
-        <p className="eyebrow">Notes · Olubiyi Isaac Anu, Nigeria</p>
+      <section id="top" className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14"><div className="border-2 border-ink bg-[linear-gradient(115deg,#143628,#1E4D3B_55%,#7C4A12)] px-6 py-10 text-paper shadow-[10px_10px_0_rgba(198,161,91,0.9)] sm:px-10">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#E3C078]">Notes · Olubiyi Isaac Anu, Nigeria</p>
         <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl">
-          Thinking, <span className="italic text-accent">in writing.</span>
+          Thinking, <span className="italic text-[#E3C078]">in writing.</span>
         </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
+        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-paper/90">
           Short, honest notes from the work: building systems businesses can trust, getting found
           by customers who are already searching, and writing fiction alongside software.
         </p>
 
-        <div className="mt-14">
+        </div>
+        <div className="mt-12 space-y-5">
           {notes.map((note, index) => (
             <article
               key={note.slug}
-              className="grid gap-4 border-t border-line py-10 md:grid-cols-12"
+              className="grid gap-4 border-2 border-ink bg-[#FFFDF8] p-6 shadow-[8px_8px_0_rgba(30,77,59,0.85)] md:grid-cols-12"
             >
-              <p className="font-mono text-sm text-accent md:col-span-1">
-                {String(index + 1).padStart(2, '0')}
-              </p>
+              <p className="md:col-span-1"><span className="inline-block bg-accentdark px-2.5 py-1.5 font-mono text-sm font-bold text-[#E3C078]">
+                {String(index + 1).padStart(2, '0')}</span></p>
               <div className="md:col-span-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                <p className="inline-block bg-[#FFF0C9] px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C4A12]">
                   {note.category} · {note.date} · {note.readMinutes} min read
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-medium leading-tight">
@@ -60,7 +60,7 @@ export function NotesIndex() {
                     {note.title}
                   </a>
                 </h2>
-                <p className="mt-3 max-w-2xl leading-relaxed text-muted">{note.excerpt}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-ink/85">{note.excerpt}</p>
               </div>
               <p className="md:col-span-3 md:text-right">
                 <a
@@ -119,21 +119,21 @@ export function NoteArticle({ slug }) {
         >
           <ArrowLeft size={14} aria-hidden /> All notes
         </a>
-        <p className="eyebrow mt-10">
+        <p className="mt-10 inline-block bg-accentdark px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E3C078]">
           {note.category} · {note.date} · {note.readMinutes} min read
         </p>
         <h1 className="mt-5 max-w-4xl font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">
           {note.title}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{note.excerpt}</p>
+        <p className="mt-6 max-w-2xl border-l-[6px] border-[#C6A15B] bg-[#FFF8E8] px-4 py-3 text-lg leading-relaxed text-ink/85">{note.excerpt}</p>
         <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
           By Olubiyi Isaac Anu · Software Engineer · Product Development Manager · Nigeria
         </p>
 
         <div className="mt-12 max-w-3xl">
           {note.sections.map((section) => (
-            <section key={section.heading} className="border-t border-line py-9">
-              <h2 className="font-display text-3xl font-medium leading-tight">{section.heading}</h2>
+            <section key={section.heading} className="mb-6 border-2 border-ink bg-[#FFFDF8] p-6 shadow-[7px_7px_0_rgba(198,161,91,0.8)] sm:p-8">
+              <h2 className="font-display text-3xl font-semibold leading-tight text-accentdark">{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)} className="mt-5 text-[1.05rem] leading-[1.85] text-ink/85">
                   {paragraph}
@@ -170,7 +170,7 @@ export function NoteArticle({ slug }) {
           <h2 className="eyebrow">Keep reading</h2>
           <div className="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
             {others.map((item) => (
-              <article key={item.slug} className="motion-card bg-paper p-7">
+              <article key={item.slug} className="motion-card border-t-[6px] border-accent bg-[#EAF3EC] p-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
                   {item.category} · {item.readMinutes} min read
                 </p>

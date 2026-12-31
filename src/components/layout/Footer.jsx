@@ -21,11 +21,11 @@ const contact = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink bg-accentdark text-paper">
+    <footer className="border-t-2 border-[#C6A15B] bg-[radial-gradient(circle_at_94%_0%,rgba(198,161,91,0.38),transparent_40%),linear-gradient(135deg,#143628,#0F2B20)] text-paper">
       <div className="mx-auto max-w-6xl px-5 pb-28 pt-14 sm:px-8 sm:pb-24">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-display text-3xl font-medium leading-tight">Olubiyi Isaac Anu</p>
+            <p className="font-display text-4xl font-semibold leading-tight">Olubiyi Isaac <span className="italic text-[#E3C078]">Anu</span></p>
             <p className="mt-3 max-w-sm leading-relaxed text-paper/75">
               Software Engineer and Product Development Manager in Nigeria, working remotely.
               Open to new remote opportunities and select freelance projects.
@@ -39,11 +39,11 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Explore" className="md:col-span-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">Explore</p>
+            <p className="inline-block bg-[#C6A15B] px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink">Explore</p>
             <ul className="mt-4 space-y-3">
               {explore.map(([label, href]) => (
                 <li key={href}>
-                  <a href={href} className="inline-flex items-center gap-1 text-paper/85 hover:text-paper">
+                  <a href={href} className="inline-flex items-center gap-1 border border-paper/25 bg-white/5 px-3 py-2 font-medium text-paper/90 hover:border-[#E3C078] hover:text-[#E3C078]">
                     {label} <ArrowUpRight size={13} aria-hidden />
                   </a>
                 </li>
@@ -52,7 +52,7 @@ export default function Footer() {
           </nav>
 
           <div className="md:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">Start a conversation</p>
+            <p className="inline-block bg-[#C6A15B] px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink">Start a conversation</p>
             <ul className="mt-4 space-y-3">
               {contact.map(([label, href]) => (
                 <li key={label}>
@@ -60,7 +60,7 @@ export default function Footer() {
                     href={href}
                     {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     {...(label === 'Download CV' ? { download: true } : {})}
-                    className="inline-flex items-center gap-1 text-paper/85 hover:text-paper"
+                    className="inline-flex items-center gap-1 border border-paper/25 bg-white/5 px-3 py-2 font-medium text-paper/90 hover:border-[#E3C078] hover:text-[#E3C078]"
                   >
                     {label} <ArrowUpRight size={13} aria-hidden />
                   </a>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ShoppingCart, Package, Wallet, TrendingUp, Sparkles, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const fade = {
@@ -34,6 +34,8 @@ const facts = [
   ['KingIce AI', 'Assistant that answers from store data, not a general chatbot'],
 ];
 
+const groupIcons = { Sell: ShoppingCart, Stock: Package, Money: Wallet, Grow: TrendingUp, 'KingIce AI': Sparkles };
+const groupTones = { Sell: 'bg-[#143628]', Stock: 'bg-[#7C4A12]', Money: 'bg-[#5B2D0E]', Grow: 'bg-[#0B6B3A]', 'KingIce AI': 'bg-[#3B2A5D]' };
 const featureGroups = [
   {
     name: 'Sell',
@@ -176,7 +178,7 @@ export default function StoreOSCaseStudy() {
 
   return (
     <main id="main">
-      <section id="top" className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pt-16">
+      <section id="top" className="border-b-2 border-[#C6A15B] bg-[radial-gradient(circle_at_92%_4%,rgba(227,192,120,0.55),transparent_40%),linear-gradient(115deg,#0F2B20,#1E4D3B_34%,#EAD9AE_72%,#C6A15B)] px-5 pb-16 pt-10 sm:px-8 sm:pt-14"><div className="mx-auto max-w-6xl rounded-sm bg-[#F7F3EC]/[0.97] px-5 py-8 shadow-[0_18px_50px_rgba(15,43,32,0.3)] sm:px-8">
         <a href="/" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent hover:text-accentdark">
           <ArrowLeft size={15} aria-hidden /> Back to portfolio
         </a>
@@ -186,7 +188,7 @@ export default function StoreOSCaseStudy() {
             <h1 className="mt-6 font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl">
               KingIce StoreOS: <span className="italic text-accent">one dashboard</span> for every store.
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="mt-7 max-w-2xl border-l-[6px] border-[#C6A15B] bg-[#FFF8E8] px-4 py-3 text-lg leading-relaxed text-ink/85">
               A multi-store retail management platform I designed and built end to end to prove
               full-stack engineering in public: POS and returns, stock and suppliers, debtors
               and daily closing, an online storefront, and KingIce AI answering from store
@@ -212,8 +214,8 @@ export default function StoreOSCaseStudy() {
           </div>
           <dl className="md:col-span-4">
             {facts.map(([k, v]) => (
-              <div key={k} className="border-t border-line py-4">
-                <dt className="eyebrow">{k}</dt>
+              <div key={k} className="mb-3 border border-accent/30 bg-[#EAF3EC] px-4 py-3.5">
+                <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accentdark">{k}</dt>
                 <dd className="mt-1.5 text-sm font-medium leading-snug">{v}</dd>
               </div>
             ))}
@@ -223,7 +225,7 @@ export default function StoreOSCaseStudy() {
           <img
             src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=screens20261230"
             alt="KingIce StoreOS dashboard with revenue analytics and store overview"
-            className="w-full border border-ink"
+            className="w-full border-2 border-ink shadow-[10px_10px_0_rgba(30,77,59,0.9)] saturate-[1.1]"
             loading="eager"
             decoding="async"
           />
@@ -231,12 +233,12 @@ export default function StoreOSCaseStudy() {
             StoreOS dashboard, demo data
           </figcaption>
         </motion.figure>
-      </section>
+      </div></section>
 
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
         <SectionHead no="01" label="Problem and goal" title="Paper records do not scale past one shop." />
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-5 text-lg leading-relaxed text-muted md:col-span-7">
+          <div className="space-y-5 border-2 border-ink bg-[#FFF6DF] p-6 text-lg leading-relaxed text-ink/85 shadow-[8px_8px_0_rgba(198,161,91,0.85)] md:col-span-7">
             <p>
               Many retail businesses still run on notebooks, memory, and end of day guesswork.
               Stock runs out without warning, credit sales get forgotten, expenses hide, and an
@@ -260,7 +262,7 @@ export default function StoreOSCaseStudy() {
                 'Deployed live with demo accounts, so the work can be inspected, not just described.',
                 'Honest presentation: demo data, no invented stores, customers, or revenue.',
               ].map((item) => (
-                <li key={item} className="border-t border-line pt-4 leading-relaxed text-muted">{item}</li>
+                <li key={item} className="flex gap-3 border border-accent/30 bg-[#EAF3EC] px-4 py-3.5 leading-relaxed text-ink/85"><CheckCircle2 size={18} aria-hidden className="mt-1 shrink-0 text-accent" /><span>{item}</span></li>
               ))}
             </ul>
           </div>
@@ -272,18 +274,19 @@ export default function StoreOSCaseStudy() {
         <div className="space-y-12">
           {featureGroups.map((group, gi) => (
             <div key={group.name}>
-              <div className="mb-5 flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                <h3 className="font-display text-3xl font-medium">
-                  <span className="mr-3 font-mono text-sm text-accent">0{gi + 1}</span>
+              <div className={`mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 text-paper shadow-[7px_7px_0_rgba(198,161,91,0.85)] ${groupTones[group.name]}`}>
+                <h3 className="flex items-center gap-3 font-display text-3xl font-semibold">
+                  <span className="font-mono text-sm text-[#E3C078]">0{gi + 1}</span>
+                  {React.createElement(groupIcons[group.name], { size: 26, 'aria-hidden': true })}
                   {group.name}
                 </h3>
-                <p className="text-sm text-muted">{group.summary}</p>
+                <p className="font-medium text-paper/90">{group.summary}</p>
               </div>
               <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
                 {group.items.map(([title, body], ii) => (
-                  <motion.div key={title} {...fade} className={`min-w-0 bg-paper p-7${ii === group.items.length - 1 && group.items.length % 2 === 1 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
-                    <h4 className="font-display text-2xl font-medium leading-tight">{title}</h4>
-                    <p className="mt-3 leading-relaxed text-muted">{body}</p>
+                  <motion.div key={title} {...fade} className={`min-w-0 border-t-[6px] border-accent bg-[#FFFDF8] p-7${ii === group.items.length - 1 && group.items.length % 2 === 1 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
+                    <h4 className="font-display text-2xl font-semibold leading-tight text-accentdark">{title}</h4>
+                    <p className="mt-3 leading-relaxed text-ink/80">{body}</p>
                   </motion.div>
                 ))}
               </div>
@@ -300,13 +303,13 @@ export default function StoreOSCaseStudy() {
               <img
                 src={`https://kingice-storeos.vercel.app/screenshots/${slug}.svg?v=screens20261230`}
                 alt={`KingIce StoreOS ${title.toLowerCase()} screen with demo data`}
-                className="w-full border border-ink"
+                className="w-full border-2 border-ink shadow-[8px_8px_0_rgba(198,161,91,0.85)] saturate-[1.1]"
                 loading="lazy"
                 decoding="async"
               />
               <figcaption className="mt-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{title}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-muted">{body}</span>
+                <span className="inline-block bg-accentdark px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E3C078]">{title}</span>
+                <span className="mt-2 block border-l-4 border-[#C6A15B] bg-[#FFF8E8] px-3 py-2 text-sm leading-relaxed text-ink/85">{body}</span>
               </figcaption>
             </motion.figure>
           ))}
@@ -317,14 +320,16 @@ export default function StoreOSCaseStudy() {
         <SectionHead no="04" label="Architecture" title="Simple parts, chosen on purpose." />
         <dl>
           {architecture.map(([k, v]) => (
-            <div key={k} className="grid gap-2 border-t border-line py-5 md:grid-cols-12">
-              <dt className="font-mono text-xs uppercase tracking-[0.18em] text-accent md:col-span-3">{k}</dt>
-              <dd className="leading-relaxed text-muted md:col-span-9">{v}</dd>
+            <div key={k} className="mb-3 grid gap-2 border border-accent/30 bg-[#FFFDF8] px-5 py-4 md:grid-cols-12">
+              <dt className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-accentdark md:col-span-3">{k}</dt>
+              <dd className="leading-relaxed text-ink/85 md:col-span-9">{v}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-6 font-mono text-xs leading-relaxed">
-          React · Tailwind CSS · Node.js · Express · MongoDB · JWT · Custom roles · Audit log · Redis · Cloudinary · BarcodeDetector · JsBarcode · QR receipts · Online storefront · KingIce AI · Vercel · Render
+        <p className="mt-6 flex flex-wrap gap-2">
+          {['React','Tailwind CSS','Node.js','Express','MongoDB','JWT','Custom roles','Audit log','Redis','Cloudinary','BarcodeDetector','JsBarcode','QR receipts','Online storefront','KingIce AI','Vercel','Render'].map((t) => (
+            <span key={t} className="border border-accent/40 bg-[#EAF3EC] px-2.5 py-1 font-mono text-[11px] font-semibold text-accentdark">{t}</span>
+          ))}
         </p>
       </section>
 
@@ -332,9 +337,9 @@ export default function StoreOSCaseStudy() {
         <SectionHead no="05" label="Engineering decisions" title="Choices I would defend in review." />
         <div className="grid gap-10 md:grid-cols-2">
           {decisions.map(([title, body]) => (
-            <motion.div key={title} {...fade} className="border-t border-line pt-6">
+            <motion.div key={title} {...fade} className="border-2 border-ink bg-[#FFFDF8] p-6 shadow-[7px_7px_0_rgba(30,77,59,0.8)]">
               <h3 className="font-display text-2xl font-medium">{title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{body}</p>
+              <p className="mt-3 leading-relaxed text-ink/80">{body}</p>
             </motion.div>
           ))}
         </div>
@@ -347,7 +352,7 @@ export default function StoreOSCaseStudy() {
             <h3 className="eyebrow">Security</h3>
             <ul className="mt-4 space-y-4">
               {security.map((item) => (
-                <li key={item} className="border-t border-line pt-4 leading-relaxed text-muted">{item}</li>
+                <li key={item} className="flex gap-3 border border-accent/30 bg-[#EAF3EC] px-4 py-3.5 leading-relaxed text-ink/85"><ShieldCheck size={18} aria-hidden className="mt-1 shrink-0 text-accent" /><span>{item}</span></li>
               ))}
             </ul>
           </div>
@@ -355,7 +360,7 @@ export default function StoreOSCaseStudy() {
             <h3 className="eyebrow">Honest limits</h3>
             <ul className="mt-4 space-y-4">
               {honestLimits.map((item) => (
-                <li key={item} className="border-t border-line pt-4 leading-relaxed text-muted">{item}</li>
+                <li key={item} className="flex gap-3 border border-accent/30 bg-[#EAF3EC] px-4 py-3.5 leading-relaxed text-ink/85"><ShieldCheck size={18} aria-hidden className="mt-1 shrink-0 text-accent" /><span>{item}</span></li>
               ))}
             </ul>
           </div>
@@ -369,7 +374,7 @@ export default function StoreOSCaseStudy() {
             <h3 className="eyebrow">What I learned</h3>
             <ul className="mt-4 space-y-4">
               {learned.map((item) => (
-                <li key={item} className="border-t border-line pt-4 leading-relaxed text-muted">{item}</li>
+                <li key={item} className="flex gap-3 border border-accent/30 bg-[#EAF3EC] px-4 py-3.5 leading-relaxed text-ink/85"><ShieldCheck size={18} aria-hidden className="mt-1 shrink-0 text-accent" /><span>{item}</span></li>
               ))}
             </ul>
           </div>
@@ -377,14 +382,14 @@ export default function StoreOSCaseStudy() {
             <h3 className="eyebrow">Next improvements</h3>
             <ul className="mt-4 space-y-4">
               {next.map((item) => (
-                <li key={item} className="border-t border-line pt-4 leading-relaxed text-muted">{item}</li>
+                <li key={item} className="flex gap-3 border border-accent/30 bg-[#EAF3EC] px-4 py-3.5 leading-relaxed text-ink/85"><ShieldCheck size={18} aria-hidden className="mt-1 shrink-0 text-accent" /><span>{item}</span></li>
               ))}
             </ul>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-ink bg-ink text-paper">
+      <section className="border-t-2 border-[#C6A15B] bg-[radial-gradient(circle_at_90%_0%,rgba(198,161,91,0.4),transparent_42%),linear-gradient(135deg,#143628,#0F2B20)] text-paper">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">Try it, then talk to me</p>
           <h2 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
