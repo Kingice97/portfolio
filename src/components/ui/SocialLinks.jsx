@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Twitter, Facebook, Mail, MessageCircle, Music2, AtSign } from 'lucide-react';
+import { Github, Twitter, Facebook, Instagram, Youtube, Mail, MessageCircle, Music2, AtSign } from 'lucide-react';
 
 // Only verified profiles are listed. No LinkedIn: the account is suspended.
 export const socials = [
@@ -7,6 +7,8 @@ export const socials = [
   { label: 'X', href: 'https://x.com/IcekidOlubiyi', Icon: Twitter },
   { label: 'TikTok', href: 'https://www.tiktok.com/@kingicesnr', Icon: Music2 },
   { label: 'Threads', href: 'https://www.threads.com/@kingice_snr', Icon: AtSign },
+  { label: 'Instagram', href: 'https://www.instagram.com/kingice_snr', Icon: Instagram },
+  { label: 'YouTube', href: 'https://youtube.com/@kingicesnr', Icon: Youtube },
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61579363273865', Icon: Facebook },
   { label: 'WhatsApp', href: 'https://wa.me/2348145659286', Icon: MessageCircle },
   { label: 'Email', href: 'mailto:olubiyiisaacanu@gmail.com', Icon: Mail },
