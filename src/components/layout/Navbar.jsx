@@ -10,8 +10,8 @@ const CV_VIEW_URL =
 
 const links = [
   ['Work', '/#work', 'work'],
-  ['What I do', '/#services', 'services'],
-  ['What I build', '/#what-i-build', 'what-i-build'],
+  ['Services', '/#services', 'services'],
+  ['Build', '/#what-i-build', 'what-i-build'],
   ['Design', '/#design', 'design'],
   ['Experience', '/#experience', 'experience'],
   ['Notes', '/notes', 'notes'],
@@ -64,22 +64,22 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-accent/25 bg-paper/95 backdrop-blur">
-      <nav aria-label="Primary" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="/" className="flex min-w-0 items-center gap-3" aria-label="Olubiyi Isaac Anu, home">
+      <nav aria-label="Primary" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-6 xl:px-8">
+        <a href="/" className="flex shrink-0 items-center gap-3" aria-label="Olubiyi Isaac Anu, home">
           <Monogram />
-          <span className="min-w-0">
-            <span className="block truncate font-display text-lg font-semibold leading-tight tracking-tight">Olubiyi Isaac Anu</span>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-muted sm:block">Engineer · Product lead · Nigeria</span>
+          <span className="shrink-0">
+            <span className="block whitespace-nowrap font-display text-base font-semibold leading-tight tracking-tight xl:text-lg">Olubiyi Isaac Anu</span>
+            <span className="hidden whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.14em] text-muted lg:block xl:text-[10px] xl:tracking-[0.18em]">Engineer · Product lead · Nigeria</span>
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 xl:flex">
+        <ul className="hidden shrink-0 items-center gap-0 lg:flex xl:gap-1">
           {links.map(([label, href, id]) => (
             <li key={href}>
               <a
                 href={href}
                 aria-current={isActive(id) ? 'page' : undefined}
-                className={`px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                className={`block whitespace-nowrap px-2 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors xl:px-3 xl:text-[11px] xl:tracking-[0.14em] ${
                   isActive(id) ? 'bg-accent text-paper' : 'text-ink/80 hover:bg-accent/10 hover:text-accent'
                 }`}
               >
@@ -90,20 +90,20 @@ export default function Navbar() {
         </ul>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <a href={CV_VIEW_URL} target="_blank" rel="noopener noreferrer" className="hidden border border-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] hover:bg-ink hover:text-paper md:inline-flex">
+          <a href={CV_VIEW_URL} target="_blank" rel="noopener noreferrer" className="hidden whitespace-nowrap border border-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] hover:bg-ink hover:text-paper xl:inline-flex">
             View CV
           </a>
-          <a href={START_PROJECT_URL} target="_blank" rel="noopener noreferrer" className="motion-btn hidden items-center gap-1.5 bg-accent px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-paper shadow-[4px_4px_0_#C6A15B] hover:bg-ink sm:inline-flex">
+          <a href={START_PROJECT_URL} target="_blank" rel="noopener noreferrer" className="motion-btn hidden items-center gap-1.5 whitespace-nowrap bg-accent px-3 py-2.5 xl:px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-paper shadow-[4px_4px_0_#C6A15B] hover:bg-ink sm:inline-flex">
             Start a project <ArrowUpRight size={14} aria-hidden />
           </a>
-          <button type="button" className="p-2 xl:hidden" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+          <button type="button" className="p-2 lg:hidden" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
             {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line px-5 py-5 sm:px-8 xl:hidden">
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line px-5 py-5 sm:px-8 lg:hidden">
           <ul className="mx-auto max-w-7xl space-y-1">
             {menuLinks.map(([label, href, id], i) => (
               <li key={href}>

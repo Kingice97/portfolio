@@ -132,8 +132,8 @@ const architecture = [
   ['KingIce AI', 'The assistant queries the store records through the API with the signed-in user permissions, then answers from those figures. No store data, no answer.'],
   ['MongoDB', 'Flexible documents for products, sales, stock movements, and store records that change shape as features grow.'],
   ['Redis', 'Caching layer for repeated reads, keeping common dashboard and storefront requests fast.'],
-  ['Cloudinary', 'Image storage and delivery for product photos, kept out of the main database.'],
   ['JWT, custom roles, audit log', 'Signed tokens for sessions, and custom roles owners assign to managers and cashiers from the Users page. An assigned custom role replaces the built-in permissions entirely, deny by default, and every API request resolves the current role from the database, so edits apply at once and token claims are never trusted for access. Owner-only actions such as full data export, account deletion, billing and security settings, and role management cannot be granted away. Role create, edit, delete, assign, and unassign are audit logged, and a role still assigned to staff cannot be deleted.'],
+  ['Cloudinary', 'Image storage and delivery for product photos, kept out of the main database.'],
   ['Barcode and label engine', 'Native BarcodeDetector is used first where the browser supports it, with html5-qrcode as fallback. JsBarcode renders EAN and Code 128 labels, and the API validates check digits and store-scoped uniqueness.'],
   ['Thermal print pipeline', 'Receipt and label HTML is generated with exact 58 mm and 80 mm page sizes and printed through a hidden iframe, so auto print is not blocked like a popup. QR codes point to signed receipt links.'],
   ['Signed receipt links', 'Public receipt links are signed, so a receipt opens only for whoever holds the exact link, without exposing the dashboard.'],
@@ -357,7 +357,7 @@ export default function StoreOSCaseStudy() {
         <SectionHead no="04" label="Architecture" title="Simple parts, chosen on purpose." />
         <dl className="grid gap-4 md:grid-cols-2">
           {architecture.map(([k, v], i) => (
-            <div key={k} className={`flex flex-col border-2 border-ink px-5 py-5 shadow-[6px_6px_0_rgba(198,161,91,0.85)] ${richTones[i % richTones.length]}${v.length > 420 || i === architecture.length - 1 ? ' md:col-span-2' : ''}`}>
+            <div key={k} className={`flex flex-col border-2 border-ink px-5 py-5 shadow-[6px_6px_0_rgba(198,161,91,0.85)] ${richTones[i % richTones.length]}${v.length > 420 ? ' md:col-span-2' : ''}`}>
               <dt className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E3C078]"><span className="bg-[#C6A15B] px-1.5 py-0.5 text-[#143628]">{String(i + 1).padStart(2, '0')}</span>{k}</dt>
               <dd className="mt-3 font-medium leading-relaxed">{v}</dd>
             </div>
