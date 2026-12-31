@@ -5,39 +5,47 @@ import SocialLinks from '../ui/SocialLinks';
 const START_PROJECT_URL = `https://wa.me/2348145659286?text=${encodeURIComponent(
   'Hello Olubiyi, I saw your portfolio.\nI want to build a system for my business.\nBusiness type:\nWhat I need:\nTimeline:'
 )}`;
-
 const CV_VIEW_URL =
   'https://docs.google.com/viewer?url=https%3A%2F%2Folubiyi-isaac.vercel.app%2Ffiles%2Fresume.pdf&embedded=true';
 
 const links = [
-  ['01', 'Work', '/#work', 'work'],
-  ['02', 'What I do', '/#services', 'services'],
-  ['03', 'What I build', '/#what-i-build', 'what-i-build'],
-  ['04', 'Design range', '/#design', 'design'],
-  ['05', 'Experience', '/#experience', 'experience'],
-  ['06', 'Stack & process', '/#stack', 'stack'],
-  ['07', 'About', '/#about', 'about'],
-  ['08', 'Notes', '/notes', 'notes'],
-  ['09', 'Contact', '/#contact', 'contact'],
+  ['Work', '/#work', 'work'],
+  ['What I do', '/#services', 'services'],
+  ['What I build', '/#what-i-build', 'what-i-build'],
+  ['Design', '/#design', 'design'],
+  ['Experience', '/#experience', 'experience'],
+  ['Notes', '/notes', 'notes'],
+  ['Contact', '/#contact', 'contact'],
+];
+const menuLinks = [
+  ...links.slice(0, 5),
+  ['Stack & process', '/#stack', 'stack'],
+  ['About', '/#about', 'about'],
+  ...links.slice(5),
 ];
 
 function Monogram() {
   return (
-    <span
-      aria-hidden="true"
-      className="flex h-11 w-11 shrink-0 flex-col items-center justify-center bg-accent font-display text-base font-semibold text-paper shadow-[4px_4px_0_#C6A15B]"
-    >
+    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 flex-col items-center justify-center bg-accent font-display text-sm font-semibold text-paper shadow-[3px_3px_0_#C6A15B]">
       OI
-      <span className="mt-0.5 block h-[3px] w-5 bg-paper" />
+      <span className="mt-0.5 block h-[3px] w-4 bg-paper" />
     </span>
   );
 }
 
-function NavList({ onNavigate, currentPath }) {
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState(null);
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
   useEffect(() => {
     if (currentPath !== '/') return undefined;
-    const ids = links.map(([, , , id]) => id).filter((id) => id !== 'notes');
+    const ids = menuLinks.map(([, , id]) => id).filter((id) => id !== 'notes');
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length) return undefined;
     const observer = new IntersectionObserver(
@@ -45,161 +53,77 @@ function NavList({ onNavigate, currentPath }) {
         const visible = entries.filter((e) => e.isIntersecting);
         if (visible.length) setActiveId(visible[0].target.id);
       },
-      { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
+      { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, [currentPath]);
-  return (
-    <ul className="space-y-0.5">
-      {links.map(([no, label, href, id]) => {
-        const active =
-          id === 'notes' ? currentPath.startsWith('/notes') : currentPath === '/' && activeId === id;
-        return (
-          <li key={href}>
-            <a
-              href={href}
-              onClick={onNavigate}
-              aria-current={active ? 'page' : undefined}
-              className={`group flex items-baseline gap-3 px-3 py-[7px] font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
-                active ? 'bg-accent text-paper' : 'text-muted hover:bg-accent/10 hover:text-accent'
-              }`}
-            >
-              <span className={active ? 'text-paper/70' : 'text-accent/60'}>
-                {no}
-              </span>
-              {label}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [open ]);
+  const isActive = (id) =>
+    id === 'notes' ? currentPath.startsWith('/notes') : currentPath === '/' && activeId === id;
 
   return (
-    <>
-      {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-60 flex-col border-r-2 border-accent/30 bg-[linear-gradient(180deg,#F3E9D2,#E7EFE4)] lg:flex">
-        <div className="flex items-center gap-3 border-b border-line px-5 py-5">
+    <header className="sticky top-0 z-50 border-b-2 border-accent/25 bg-paper/95 backdrop-blur">
+      <nav aria-label="Primary" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        <a href="/" className="flex min-w-0 items-center gap-3" aria-label="Olubiyi Isaac Anu, home">
           <Monogram />
-          <div>
-            <a href="/" className="font-display text-lg font-semibold leading-tight tracking-tight">
-              Olubiyi Isaac Anu
-            </a>
-            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              Engineer · Product lead
-            </p>
-          </div>
-        </div>
+          <span className="min-w-0">
+            <span className="block truncate font-display text-lg font-semibold leading-tight tracking-tight">Olubiyi Isaac Anu</span>
+            <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-muted sm:block">Engineer · Product lead · Nigeria</span>
+          </span>
+        </a>
 
-        <nav aria-label="Primary" className="flex-1 overflow-y-auto px-4 py-5">
-          <p className="eyebrow px-3">Index</p>
-          <div className="mt-3">
-            <NavList currentPath={currentPath} />
-          </div>
-          <div className="mt-6 space-y-3 px-3">
-            <a
-              href={START_PROJECT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="motion-btn flex items-center justify-center gap-2 bg-accent px-4 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-ink"
-            >
-              Start a project <ArrowUpRight size={14} aria-hidden />
-            </a>
-            <a
-              href={CV_VIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="motion-btn flex items-center justify-center gap-2 border border-ink px-4 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper"
-            >
-              View CV <ArrowUpRight size={14} aria-hidden />
-            </a>
-            <a
-              href="/files/resume.pdf"
-              download
-              className="block text-center font-mono text-[11px] uppercase tracking-[0.18em] text-muted underline underline-offset-4 hover:text-accent"
-            >
-              Download CV PDF
-            </a>
-          </div>
-        </nav>
+        <ul className="hidden items-center gap-1 xl:flex">
+          {links.map(([label, href, id]) => (
+            <li key={href}>
+              <a
+                href={href}
+                aria-current={isActive(id) ? 'page' : undefined}
+                className={`px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                  isActive(id) ? 'bg-accent text-paper' : 'text-ink/80 hover:bg-accent/10 hover:text-accent'
+                }`}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-        <div className="border-t border-line px-5 py-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            Nigeria · Open to remote worldwide
-          </p>
-          <div className="mt-3">
-            <SocialLinks compact />
-          </div>
-        </div>
-      </aside>
-
-      {/* Mobile top bar */}
-      <header className="sticky top-0 z-50 border-b border-line bg-paper lg:hidden">
-        <nav aria-label="Primary" className="flex items-center justify-between px-5 py-3.5">
-          <a href="/" className="flex items-center gap-3">
-            <Monogram />
-            <span className="font-display text-lg font-semibold tracking-tight">Olubiyi Isaac Anu</span>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <a href={CV_VIEW_URL} target="_blank" rel="noopener noreferrer" className="hidden border border-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] hover:bg-ink hover:text-paper md:inline-flex">
+            View CV
           </a>
-          <button
-            type="button"
-            className="p-2"
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen(!open)}
-          >
+          <a href={START_PROJECT_URL} target="_blank" rel="noopener noreferrer" className="motion-btn hidden items-center gap-1.5 bg-accent px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-paper shadow-[4px_4px_0_#C6A15B] hover:bg-ink sm:inline-flex">
+            Start a project <ArrowUpRight size={14} aria-hidden />
+          </a>
+          <button type="button" className="p-2 xl:hidden" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
             {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
           </button>
-        </nav>
-        {open && (
-          <div className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-line px-4 py-5">
-            <NavList onNavigate={() => setOpen(false)} currentPath={currentPath} />
-            <div className="mt-6 flex flex-wrap items-center gap-4 px-3">
-              <a
-                href={START_PROJECT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-accent px-4 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-paper"
-              >
-                Start a project
-              </a>
-              <a
-                href={CV_VIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border border-ink px-4 py-2.5 font-mono text-xs uppercase tracking-[0.18em]"
-              >
-                View CV
-              </a>
-              <a
-                href="/files/resume.pdf"
-                download
-                className="font-mono text-xs uppercase tracking-[0.18em] text-accent underline underline-offset-4"
-              >
-                Download CV
-              </a>
-            </div>
-            <div className="mt-6 border-t border-line px-3 pt-5">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                Find me elsewhere
-              </p>
-              <SocialLinks labelled />
-            </div>
+        </div>
+      </nav>
+
+      {open && (
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line px-5 py-5 sm:px-8 xl:hidden">
+          <ul className="mx-auto max-w-7xl space-y-1">
+            {menuLinks.map(([label, href, id], i) => (
+              <li key={href}>
+                <a href={href} onClick={() => setOpen(false)} className={`flex items-baseline gap-3 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.16em] ${isActive(id) ? 'bg-accent text-paper' : 'text-ink/85 hover:bg-accent/10'}`}>
+                  <span className="text-accent/70">{String(i + 1).padStart(2, '0')}</span> {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mx-auto mt-6 flex max-w-7xl flex-wrap gap-3 border-t border-line pt-5">
+            <a href={START_PROJECT_URL} target="_blank" rel="noopener noreferrer" className="bg-accent px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-paper">Start a project</a>
+            <a href={CV_VIEW_URL} target="_blank" rel="noopener noreferrer" className="border border-ink px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em]">View CV</a>
+            <a href="/files/resume.pdf" download className="px-2 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-accent underline underline-offset-4">Download CV</a>
           </div>
-        )}
-      </header>
-    </>
+          <div className="mx-auto mt-6 max-w-7xl border-t border-line pt-5">
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Find me elsewhere</p>
+            <SocialLinks labelled />
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

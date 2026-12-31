@@ -20,7 +20,7 @@ const losses = [
 export function ProblemBand() {
   return (
     <section aria-label="The problem" className="border-b-2 border-[#C6A15B] bg-[radial-gradient(circle_at_92%_0%,rgba(198,161,91,0.30),transparent_38%),linear-gradient(135deg,#143628,#1E4D3B_58%,#0F2B20)] text-paper">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E3C078]">The problem</p>
         <h2 className="mt-4 max-w-3xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
           Customers search first. Businesses lose them in the gap.
@@ -46,7 +46,7 @@ export function ProblemBand() {
 
 export function NotesPreview() {
   return (
-    <section id="notes" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+    <section id="notes" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 sm:py-16">
       <div className="mb-10 grid gap-3 border-t border-ink pt-5 md:grid-cols-12 md:items-baseline">
         <p className="eyebrow md:col-span-3">08: Notes</p>
         <div className="md:col-span-9">

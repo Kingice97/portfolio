@@ -25,7 +25,7 @@ function CrownMark() {
 function LoadingIntro() {
   const [phase, setPhase] = useState(() => {
     try {
-      return window.sessionStorage.getItem(INTRO_KEY) ? 'done' : 'show';
+      return window.sessionStorage.getItem(INTRO_KEY) || window.location.hash ? 'done' : 'show';
     } catch (error) {
       return 'show';
     }
@@ -86,7 +86,23 @@ function LoadingIntro() {
   );
 }
 
+
+function useHashScroll() {
+  useEffect(() => {
+    const scrollToHash = () => {
+      if (window.location.pathname !== '/' || !window.location.hash) return;
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+    const timers = [0, 120, 400, 900].map((ms) => window.setTimeout(scrollToHash, ms));
+    window.addEventListener('hashchange', scrollToHash);
+    return () => { timers.forEach(clearTimeout); window.removeEventListener('hashchange', scrollToHash); };
+  }, []);
+}
+
 export default function Layout({ children }) {
+  useHashScroll();
   return (
     <div className="min-h-screen bg-paper text-ink">
       <LoadingIntro />
@@ -97,7 +113,7 @@ export default function Layout({ children }) {
         Skip to content
       </a>
       <Navbar />
-      <div className="lg:pl-60">
+      <div>
         {children}
         <Footer />
       </div>

@@ -22,10 +22,10 @@ function SectionHead({ no, label, title }) {
 
 const richTones = [
   'bg-[#143628] text-[#F7F3EC]',
-  'bg-[#7C4A12] text-[#FFF6DF]',
-  'bg-[#3B2A5D] text-[#EFE9FF]',
-  'bg-[#0B6B3A] text-white',
-  'bg-[#5B2D0E] text-[#FFE9C9]',
+  'bg-[#1E4D3B] text-[#FFF6DF]',
+  'bg-[#0F2B20] text-[#F7F3EC]',
+  'bg-[#1E4D3B] text-white',
+  'bg-[#143628] text-[#FFF6DF]',
   'bg-[#16130E] text-[#F7F3EC]',
 ];
 
@@ -61,7 +61,7 @@ const facts = [
 ];
 
 const groupIcons = { Sell: ShoppingCart, Stock: Package, Money: Wallet, Grow: TrendingUp, 'KingIce AI': Sparkles };
-const groupTones = { Sell: 'bg-[#143628]', Stock: 'bg-[#7C4A12]', Money: 'bg-[#5B2D0E]', Grow: 'bg-[#0B6B3A]', 'KingIce AI': 'bg-[#3B2A5D]' };
+const groupTones = { Sell: 'bg-[#143628]', Stock: 'bg-[#1E4D3B]', Money: 'bg-[#143628]', Grow: 'bg-[#1E4D3B]', 'KingIce AI': 'bg-[#0F2B20]' };
 const featureGroups = [
   {
     name: 'Sell',
@@ -204,7 +204,7 @@ export default function StoreOSCaseStudy() {
 
   return (
     <main id="main">
-      <section id="top" className="border-b-2 border-[#C6A15B] bg-[radial-gradient(circle_at_92%_4%,rgba(227,192,120,0.55),transparent_40%),linear-gradient(115deg,#0F2B20,#1E4D3B_34%,#EAD9AE_72%,#C6A15B)] px-5 pb-16 pt-10 sm:px-8 sm:pt-14"><div className="mx-auto max-w-6xl rounded-sm bg-[#F7F3EC]/[0.97] px-5 py-8 shadow-[0_18px_50px_rgba(15,43,32,0.3)] sm:px-8">
+      <section id="top" className="border-b-2 border-[#C6A15B] bg-[radial-gradient(circle_at_92%_4%,rgba(227,192,120,0.55),transparent_40%),linear-gradient(115deg,#0F2B20,#1E4D3B_34%,#EAD9AE_72%,#C6A15B)] px-5 pb-16 pt-10 sm:px-8 sm:pt-14"><div className="mx-auto max-w-7xl rounded-sm bg-[#F7F3EC]/[0.97] px-5 py-8 shadow-[0_18px_50px_rgba(15,43,32,0.3)] sm:px-8">
         <a href="/" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent hover:text-accentdark">
           <ArrowLeft size={15} aria-hidden /> Back to portfolio
         </a>
@@ -214,7 +214,7 @@ export default function StoreOSCaseStudy() {
             <h1 className="mt-6 font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl">
               KingIce StoreOS: <span className="italic text-accent">one dashboard</span>{' '}for every store.
             </h1>
-            <p className="mt-7 max-w-2xl border-l-[6px] border-[#C6A15B] bg-[#FFF3D6] px-5 py-4 text-xl font-medium leading-relaxed text-ink shadow-[6px_6px_0_rgba(20,54,40,0.85)]">
+            <p className="mt-7 max-w-2xl border-l-[6px] border-[#C6A15B] bg-[#FFF6DF] px-5 py-4 text-xl font-medium leading-relaxed text-ink shadow-[6px_6px_0_rgba(20,54,40,0.85)]">
               A multi-store retail platform I designed and built <strong className="font-bold text-accentdark">end to end</strong>, to prove full-stack engineering in public. Click it, test it, check the numbers.
             </p>
             <ul className="mt-5 flex max-w-2xl flex-wrap gap-2" aria-label="StoreOS highlights">
@@ -243,14 +243,14 @@ export default function StoreOSCaseStudy() {
           </div>
           <dl className="md:col-span-4">
             {facts.map(([k, v], i) => (
-              <div key={k} className={`mb-3 border-2 border-ink px-4 py-3.5 shadow-[5px_5px_0_rgba(198,161,91,0.85)] ${richTones[i % richTones.length]}`}>
+              <div key={k} className={`mb-2.5 border-2 border-ink px-4 py-3 shadow-[5px_5px_0_rgba(198,161,91,0.85)] ${richTones[i % richTones.length]}`}>
                 <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#E3C078]">{k}</dt>
                 <dd className="mt-1.5 text-sm font-semibold leading-snug">{v}</dd>
               </div>
             ))}
           </dl>
         </motion.div>
-        <motion.figure {...fade} className="mt-14">
+        <motion.figure {...fade} className="mt-10">
           <img
             src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=screens20261230"
             alt="KingIce StoreOS dashboard with revenue analytics and store overview"
@@ -259,15 +259,15 @@ export default function StoreOSCaseStudy() {
             decoding="async"
           />
           <figcaption className="mt-0 flex flex-wrap items-center justify-between gap-2 border-2 border-t-0 border-ink bg-[#143628] px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#F7F3EC]">
-            <span className="flex items-center gap-2"><span aria-hidden className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#E3C078]" /><span className="h-2.5 w-2.5 rounded-full bg-[#3FA46A]" /><span className="h-2.5 w-2.5 rounded-full bg-[#F7F3EC]" /></span>StoreOS dashboard</span>
+            <span className="flex items-center gap-2"><span aria-hidden className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#E3C078]" /><span className="h-2.5 w-2.5 rounded-full bg-[#C6A15B]" /><span className="h-2.5 w-2.5 rounded-full bg-[#F7F3EC]" /></span>StoreOS dashboard</span>
             <span className="bg-[#C6A15B] px-2 py-1 text-[#143628]">Demo data</span>
           </figcaption>
         </motion.figure>
       </div></section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="01" label="Problem and goal" title="Paper records do not scale past one shop." />
-        <div className="grid gap-10 md:grid-cols-12">
+        <div className="grid gap-8 md:grid-cols-12">
           <div className="space-y-5 border-2 border-ink bg-[#FFF6DF] p-6 text-lg leading-relaxed text-ink/85 shadow-[8px_8px_0_rgba(198,161,91,0.85)] md:col-span-7">
             <p>
               Many retail businesses still run on notebooks, memory, and end of day guesswork.
@@ -304,9 +304,9 @@ export default function StoreOSCaseStudy() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="02" label="Features" title="Built around the daily work of a store." />
-        <div className="space-y-12">
+        <div className="space-y-10">
           {featureGroups.map((group, gi) => (
             <div key={group.name}>
               <div className={`mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 text-paper shadow-[7px_7px_0_rgba(198,161,91,0.85)] ${groupTones[group.name]}`}>
@@ -317,10 +317,10 @@ export default function StoreOSCaseStudy() {
                 </h3>
                 <p className="font-medium text-paper/90">{group.summary}</p>
               </div>
-              <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {group.items.map(([title, body], ii) => (
-                  <motion.div key={title} {...fade} className={`flex min-w-0 flex-col border-2 border-ink border-t-[8px] border-t-[#C6A15B] bg-[#FFF8E8] p-6 shadow-[6px_6px_0_rgba(20,54,40,0.85)]${ii === group.items.length - 1 && group.items.length % 2 === 1 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C4A12]">{group.name} · {String(ii + 1).padStart(2, '0')}</p>
+                  <motion.div key={title} {...fade} className={`flex h-full min-w-0 flex-col border-2 border-ink border-t-[8px] border-t-[#C6A15B] bg-[#FFF8E8] p-6 shadow-[6px_6px_0_rgba(20,54,40,0.85)]${ii === group.items.length - 1 && group.items.length % 2 === 1 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#1E4D3B]">{group.name} · {String(ii + 1).padStart(2, '0')}</p>
                     <h4 className="mt-2 font-display text-2xl font-semibold leading-tight text-accentdark">{title}</h4>
                     <p className="mt-3 leading-relaxed text-ink/85">{body}</p>
                     <p className="mt-auto flex items-center gap-2 pt-5"><span className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#E3C078] ${groupTones[group.name]}`}><CheckCircle2 size={13} aria-hidden /> In the live demo</span></p>
@@ -332,9 +332,9 @@ export default function StoreOSCaseStudy() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="03" label="Screens" title="The product, not mockups." />
-        <div className="grid gap-10 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {screens.map(([slug, title, body]) => (
             <motion.figure key={slug} {...fade}>
               <img
@@ -353,7 +353,7 @@ export default function StoreOSCaseStudy() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="04" label="Architecture" title="Simple parts, chosen on purpose." />
         <dl className="grid gap-4 md:grid-cols-2">
           {architecture.map(([k, v], i) => (
@@ -370,7 +370,7 @@ export default function StoreOSCaseStudy() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="05" label="Engineering decisions" title="Choices I would defend in review." />
         <div className="grid auto-rows-fr gap-5 md:grid-cols-2">
           {decisions.map(([title, body], i) => (
@@ -383,36 +383,36 @@ export default function StoreOSCaseStudy() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="06" label="Security and honest limits" title="Demo data, real safeguards, clear limits." />
-        <div className="grid gap-12 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2">
           <div>
             <BandHead>Security</BandHead>
             <RichList items={security} icon={Lock} offset={0} />
           </div>
           <div>
-            <BandHead tone="bg-[#7C4A12] text-[#FFE9C9]">Honest limits</BandHead>
+            <BandHead tone="bg-[#1E4D3B] text-[#FFF6DF]">Honest limits</BandHead>
             <RichList items={honestLimits} icon={Eye} offset={2} />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="07" label="Lessons and next steps" title="What it taught me, what comes next." />
-        <div className="grid gap-12 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2">
           <div>
-            <BandHead tone="bg-[#3B2A5D] text-[#E9DEFF]">What I learned</BandHead>
+            <BandHead tone="bg-[#0F2B20] text-[#F7F3EC]">What I learned</BandHead>
             <RichList items={learned} icon={Sparkles} offset={1} />
           </div>
           <div>
-            <BandHead tone="bg-[#0B6B3A] text-white">Next improvements</BandHead>
+            <BandHead tone="bg-[#1E4D3B] text-white">Next improvements</BandHead>
             <RichList items={next} icon={TrendingUp} offset={3} />
           </div>
         </div>
       </section>
 
       <section className="border-t-2 border-[#C6A15B] bg-[radial-gradient(circle_at_90%_0%,rgba(198,161,91,0.4),transparent_42%),linear-gradient(135deg,#143628,#0F2B20)] text-paper">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">Try it, then talk to me</p>
           <h2 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
             Want a system like this for your business?

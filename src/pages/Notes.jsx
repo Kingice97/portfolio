@@ -32,7 +32,7 @@ export function NotesIndex() {
 
   return (
     <main id="main">
-      <section id="top" className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14"><div className="border-2 border-ink bg-[linear-gradient(115deg,#143628,#1E4D3B_55%,#7C4A12)] px-6 py-10 text-paper shadow-[10px_10px_0_rgba(198,161,91,0.9)] sm:px-10">
+      <section id="top" className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14"><div className="border-2 border-ink bg-[linear-gradient(115deg,#143628,#1E4D3B_55%,#1E4D3B)] px-6 py-10 text-paper shadow-[10px_10px_0_rgba(198,161,91,0.9)] sm:px-10">
         <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#E3C078]">Notes · Olubiyi Isaac Anu, Nigeria</p>
         <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl">
           Thinking, <span className="italic text-[#E3C078]">in writing.</span>
@@ -52,7 +52,7 @@ export function NotesIndex() {
               <p className="md:col-span-1"><span className="inline-block bg-accentdark px-2.5 py-1.5 font-mono text-sm font-bold text-[#E3C078]">
                 {String(index + 1).padStart(2, '0')}</span></p>
               <div className="md:col-span-8">
-                <p className="inline-block bg-[#FFF0C9] px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#7C4A12]">
+                <p className="inline-block bg-[#FFF6DF] px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1E4D3B]">
                   {note.category} · {note.date} · {note.readMinutes} min read
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-medium leading-tight">
@@ -91,7 +91,7 @@ export function NoteArticle({ slug }) {
   if (!note) {
     return (
       <main id="main">
-        <section id="top" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <section id="top" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
           <p className="eyebrow">Notes</p>
           <h1 className="mt-5 font-display text-4xl font-medium">That note is not here.</h1>
           <p className="mt-4 max-w-xl leading-relaxed text-muted">
@@ -112,7 +112,7 @@ export function NoteArticle({ slug }) {
 
   return (
     <main id="main">
-      <article id="top" className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20">
+      <article id="top" className="mx-auto max-w-7xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20">
         <a
           href="/notes"
           className="link-underline inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.18em]"

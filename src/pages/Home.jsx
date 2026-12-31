@@ -39,11 +39,11 @@ function SectionHead({ no, label, title }) {
 
 const storeosGroups = [
   { label: 'Sell', icon: ShoppingCart, tone: 'bg-[#143628] text-[#E3C078]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['POS with camera, USB and Bluetooth barcode scanning','Split payment and credit sale','Held carts and returns','Discount rules','58 mm or 80 mm thermal receipts'] },
-  { label: 'Stock', icon: Package, tone: 'bg-[#7C4A12] text-[#FFF3D6]', shadow: 'shadow-[7px_7px_0_rgba(30,77,59,0.85)]', items: ['Inventory and generated barcodes','Printable shelf labels','Stock movements and batch expiry','Suppliers and purchase orders'] },
-  { label: 'Money', icon: Wallet, tone: 'bg-[#5B2D0E] text-[#FFE3B3]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['Debtors and expenses','Payments ledger','Daily closing','Reports centre'] },
-  { label: 'Grow', icon: TrendingUp, tone: 'bg-[#0B6B3A] text-white', shadow: 'shadow-[7px_7px_0_rgba(20,54,40,0.9)]', items: ['Online storefront with online orders','Product reviews and newsletter','Customer notifications','Wishlist and catalogue Ask AI'] },
+  { label: 'Stock', icon: Package, tone: 'bg-[#1E4D3B] text-[#FFF6DF]', shadow: 'shadow-[7px_7px_0_rgba(30,77,59,0.85)]', items: ['Inventory and generated barcodes','Printable shelf labels','Stock movements and batch expiry','Suppliers and purchase orders'] },
+  { label: 'Money', icon: Wallet, tone: 'bg-[#143628] text-[#FFF6DF]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['Debtors and expenses','Payments ledger','Daily closing','Reports centre'] },
+  { label: 'Grow', icon: TrendingUp, tone: 'bg-[#1E4D3B] text-white', shadow: 'shadow-[7px_7px_0_rgba(20,54,40,0.9)]', items: ['Online storefront with online orders','Product reviews and newsletter','Customer notifications','Wishlist and catalogue Ask AI'] },
   { label: 'Trust and control', icon: ShieldCheck, tone: 'bg-ink text-[#E3C078]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['In-app support','Notification preferences with unsubscribe','Full data export','Account deletion with grace period','Mobile responsive layouts'] },
-  { label: 'KingIce AI', icon: Sparkles, tone: 'bg-[#3B2A5D] text-[#E9DEFF]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['Answers questions from the store data itself','Scoped by store and role','Figures checkable in reports'] },
+  { label: 'KingIce AI', icon: Sparkles, tone: 'bg-[#0F2B20] text-[#F7F3EC]', shadow: 'shadow-[7px_7px_0_rgba(198,161,91,0.85)]', items: ['Answers questions from the store data itself','Scoped by store and role','Figures checkable in reports'] },
 ];
 
 function StoreOSGroups() {
@@ -53,11 +53,11 @@ function StoreOSGroups() {
         <strong className="font-semibold text-accentdark">A self-built platform</strong> for running
         more than one store from one place, and selling online too.
       </p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid auto-rows-fr gap-4 sm:grid-cols-2">
         {storeosGroups.map((group) => {
           const Icon = group.icon;
           return (
-            <article key={group.label} className={`border-2 border-ink bg-[#FFFDF8] p-5 ${group.shadow}`}>
+            <article key={group.label} className={`flex h-full flex-col border-2 border-ink bg-[#FFFDF8] p-5 ${group.shadow}`}>
               <h4 className={`inline-flex items-center gap-2 px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.18em] ${group.tone}`}>
                 <Icon size={16} aria-hidden /> {group.label}
               </h4>
@@ -400,8 +400,8 @@ export default function Home() {
   return (
     <main id="main">
       {/* Hero */}
-      <section id="top" className="w-full border-b-2 border-accent bg-[radial-gradient(circle_at_90%_6%,rgba(227,192,120,0.55),transparent_42%),radial-gradient(circle_at_4%_96%,rgba(11,107,58,0.45),transparent_45%),linear-gradient(100deg,#0F2B20_0%,#1E4D3B_14%,#7FA88B_30%,#EAD9AE_52%,#F0E2C8_68%,#C6A15B_88%,#143628_100%)] px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:flex lg:min-h-[calc(100dvh-3.5rem)] lg:flex-col lg:justify-center">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 rounded-sm bg-[#F7F3EC]/[0.97] px-5 py-8 shadow-[0_18px_50px_rgba(15,43,32,0.28)] backdrop-blur-none ring-1 ring-white/60 sm:px-8 md:grid-cols-12">
+      <section id="top" className="w-full border-b-2 border-accent bg-[radial-gradient(circle_at_90%_6%,rgba(227,192,120,0.55),transparent_42%),radial-gradient(circle_at_4%_96%,rgba(11,107,58,0.45),transparent_45%),linear-gradient(100deg,#0F2B20_0%,#1E4D3B_14%,#7FA88B_30%,#EAD9AE_52%,#F0E2C8_68%,#C6A15B_88%,#143628_100%)] px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:flex lg:min-h-[calc(100dvh-4.5rem)] lg:flex-col lg:justify-center">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 rounded-sm bg-[#F7F3EC]/[0.97] px-5 py-8 shadow-[0_18px_50px_rgba(15,43,32,0.28)] backdrop-blur-none ring-1 ring-white/60 sm:px-8 md:grid-cols-12">
           <motion.div {...heroReveal(reduceMotion, 0)} className="md:col-span-8">
             <p className="inline-flex bg-accent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper shadow-[4px_4px_0_#C6A15B]">Olubiyi Isaac Anu · Nigeria · Open to remote</p>
             <h1 className="mt-5 font-display text-5xl font-medium leading-[1.02] tracking-tight [text-wrap:balance] sm:text-6xl lg:text-7xl">
@@ -415,7 +415,7 @@ export default function Home() {
               Open to new remote opportunities and select freelance projects.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <a href={BUSINESS_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="motion-btn w-full bg-[#0B6B3A] px-6 py-4 text-center font-mono text-xs uppercase tracking-[0.18em] text-white shadow-[6px_6px_0_#143628] hover:bg-accentdark sm:w-auto">
+              <a href={BUSINESS_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="motion-btn w-full bg-[#1E4D3B] px-6 py-4 text-center font-mono text-xs uppercase tracking-[0.18em] text-white shadow-[6px_6px_0_#143628] hover:bg-accentdark sm:w-auto">
                 Start a project on WhatsApp
               </a>
               <a href="#work" className="motion-btn w-full border-2 border-ink bg-ink px-6 py-4 text-center font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent sm:w-auto">
@@ -456,20 +456,20 @@ export default function Home() {
           <figcaption className="flex flex-wrap items-center justify-between gap-2 bg-accentdark px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper">
             <span className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-[#E3C078]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#3FA46A]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#C6A15B]" />
               <span className="h-2.5 w-2.5 rounded-full bg-paper/70" />
             </span>
             <span>KingIce StoreOS · Self-built live demo with demo data</span>
             <a href="/storeos-case-study" className="text-[#E3C078] underline underline-offset-4">Case study</a>
           </figcaption>
-          <img src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=screens20261230" alt="KingIce StoreOS dashboard with revenue analytics and store overview" loading="lazy" decoding="async" className="max-h-[340px] w-full object-cover object-top saturate-[1.12]" />
+          <img src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=screens20261230" alt="KingIce StoreOS dashboard with revenue analytics and store overview" loading="lazy" decoding="async" className="max-h-[300px] w-full object-cover object-top saturate-[1.12]" />
         </motion.figure>
         </div>
       </section>
 
       {/* Proof strip */}
       <section aria-label="Summary" className="border-y-2 border-[#C6A15B] bg-accentdark text-paper">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {[
             ['Now', 'Product Development Manager, STAX Nigeria (remote)'],
             ['Live demo', 'KingIce StoreOS with storefront and KingIce AI, demo data'],
@@ -487,11 +487,11 @@ export default function Home() {
       <ProblemBand />
 
       {/* Work */}
-      <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+      <section id="work" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="01" label="Selected work" title="Work with a paper trail." />
         <div>
           {work.map((p, i) => (
-            <motion.article key={p.no} {...reveal(reduceMotion, i)} className="mb-8 grid gap-4 border-2 border-ink bg-[#FFFDF8] p-5 shadow-[8px_8px_0_rgba(30,77,59,0.85)] sm:p-7 md:grid-cols-12">
+            <motion.article key={p.no} {...reveal(reduceMotion, i)} className="mb-6 grid items-start gap-6 border-2 last:mb-0 border-ink bg-[#FFFDF8] p-5 shadow-[8px_8px_0_rgba(30,77,59,0.85)] sm:p-7 md:grid-cols-12">
               <p className="font-mono text-sm text-accent md:col-span-1">{p.no}</p>
               <div className="md:col-span-4">
                 <h3 className="font-display text-3xl font-semibold leading-tight">{p.name}</h3>
@@ -514,7 +514,7 @@ export default function Home() {
                     </p>
                   </div>
                 ) : (
-                  <div className={`mt-6 border-2 border-ink p-5 shadow-[7px_7px_0_#C6A15B] ${p.no === '02' ? 'bg-[#3B2A5D] text-[#EFE9FF]' : 'bg-[#7C4A12] text-[#FFF6DF]'}`}>
+                  <div className={`mt-6 border-2 border-ink p-5 shadow-[7px_7px_0_#C6A15B] ${p.no === '02' ? 'bg-[#0F2B20] text-[#F7F3EC]' : 'bg-[#1E4D3B] text-[#FFF6DF]'}`}>
                     <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E3C078]">{p.no === '02' ? 'Role in the work' : 'Status, honestly'}</p>
                     <p className="mt-3 font-medium leading-relaxed">{p.no === '02' ? 'Product and technical planning, mobile UI against Figma, backend integration, hosting architecture, and overseeing another engineer build work.' : 'Rebuilding as a SaaS product for educators and learners. Public access paused, repository private, back when the new version is ready.'}</p>
                     <p className="mt-4 flex flex-wrap gap-2">{(p.no === '02' ? ['Planning', 'Mobile UI', 'Integration', 'Hosting'] : ['EdTech', 'SaaS rebuild', 'Private repo']).map((t) => <span key={t} className="bg-[#C6A15B] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#143628]">{t}</span>)}</p>
@@ -527,10 +527,10 @@ export default function Home() {
                   <figure className="motion-image mt-6 border-2 border-ink bg-white shadow-[8px_8px_0_rgba(198,161,91,0.8)]">
                       <figcaption className="flex items-center gap-1.5 bg-ink px-3 py-2.5" aria-hidden="true">
                         <span className="h-2.5 w-2.5 rounded-full bg-[#E3C078]" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#3FA46A]" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#C6A15B]" />
                         <span className="h-2.5 w-2.5 rounded-full bg-paper/70" />
                       </figcaption>
-                      <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="w-full saturate-[1.12]" />
+                      <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="max-h-[420px] w-full object-cover object-top saturate-[1.12]" />
                     </figure>
                 )}
                 <p className="mt-5 flex flex-wrap gap-2">{p.stack.split(' · ').map((t) => <span key={t} className="border border-accent/40 bg-[#EAF3EC] px-2.5 py-1 font-mono text-[11px] font-semibold text-accentdark">{t}</span>)}</p>
@@ -550,11 +550,11 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+      <section id="services" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="02" label="What I do" title="Problems I’m useful for." />
-        <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+        <div className="grid auto-rows-fr gap-4 sm:grid-cols-2">
           {services.map(([title, body], i) => (
-            <motion.div key={title} {...reveal(reduceMotion, i)} className={`motion-card border-t-[6px] p-7 ${i % 3 === 0 ? 'border-accent bg-[#EAF3EC]' : i % 3 === 1 ? 'border-[#C6A15B] bg-[#FFF6DF]' : 'border-ink bg-[#FFFDF8]'}`}>
+            <motion.div key={title} {...reveal(reduceMotion, i)} className={`motion-card flex h-full flex-col border-2 border-ink border-t-[6px] p-7 ${i % 3 === 0 ? 'border-accent bg-[#EAF3EC]' : i % 3 === 1 ? 'border-[#C6A15B] bg-[#FFF6DF]' : 'border-ink bg-[#FFFDF8]'}`}>
               <p className="flex items-center justify-between"><span className="inline-flex bg-accentdark p-2.5 text-[#E3C078]">{React.createElement(serviceIcons[i], { size: 20, 'aria-hidden': true })}</span><span className="font-mono text-sm font-bold text-accent">0{i + 1}</span></p>
               <h3 className="mt-4 font-display text-2xl font-semibold">{title}</h3>
               <p className="mt-3 leading-relaxed text-ink/80">{body}</p>
@@ -565,7 +565,7 @@ export default function Home() {
 
 
       {/* What I build */}
-      <section id="what-i-build" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+      <section id="what-i-build" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="03" label="What I build" title="Custom software for real businesses." />
         <div className="mb-10 grid gap-6 md:grid-cols-12">
           <p className="border-2 border-ink bg-[#EAF3EC] p-5 text-lg leading-relaxed text-ink/85 shadow-[7px_7px_0_rgba(198,161,91,0.85)] md:col-span-8">
@@ -585,9 +585,9 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+        <div className="grid auto-rows-fr gap-4 sm:grid-cols-2">
           {buildList.map(([title, body], i) => (
-            <motion.div key={title} {...reveal(reduceMotion, i)} className={`motion-card border-l-[6px] p-7 ${i % 2 === 0 ? 'border-accent bg-[#FFFDF8]' : 'border-[#C6A15B] bg-[#FFF8E8]'}`}>
+            <motion.div key={title} {...reveal(reduceMotion, i)} className={`motion-card flex h-full flex-col border-2 border-ink border-l-[6px] p-7 ${i % 2 === 0 ? 'border-accent bg-[#FFFDF8]' : 'border-[#C6A15B] bg-[#FFF8E8]'}`}>
               <p className="inline-block bg-accent px-2 py-1 font-mono text-xs font-bold text-[#E3C078]">{String(i + 1).padStart(2, '0')}</p>
               <h3 className="mt-3 font-display text-2xl font-semibold">{title}</h3>
               <p className="mt-3 leading-relaxed text-ink/80">{body}</p>
@@ -657,7 +657,7 @@ export default function Home() {
       </section>
 
       {/* Design range */}
-      <section id="design" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+      <section id="design" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="04" label="Design range" title="Design adapts to your business." />
         <div className="mb-10 grid gap-6 md:grid-cols-12">
           <p className="border-2 border-ink bg-[#143628] p-5 text-lg font-medium leading-relaxed text-[#F7F3EC] shadow-[7px_7px_0_#C6A15B] md:col-span-8">
@@ -665,7 +665,7 @@ export default function Home() {
             Client work starts from your brand, your customers, and the job the site must do.
             The eight cards below are style directions, not client projects or past client work. They show the range we can choose from together.
           </p>
-          <p className="border-2 border-ink bg-[#FFF0C9] p-5 font-display text-xl font-semibold leading-relaxed text-accentdark shadow-[7px_7px_0_rgba(20,54,40,0.85)] md:col-span-4">
+          <p className="border-2 border-ink bg-[#FFF6DF] p-5 font-display text-xl font-semibold leading-relaxed text-accentdark shadow-[7px_7px_0_rgba(20,54,40,0.85)] md:col-span-4">
             Your brand leads. My job is to make it clear, premium, and easy to act on.
           </p>
         </div>
@@ -711,7 +711,7 @@ export default function Home() {
       </section>
 
       {/* Experience */}
-      <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+      <section id="experience" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="05" label="Experience" title="Where I’ve been doing it." />
         <ol>
           {experience.map((job) => (
@@ -728,7 +728,7 @@ export default function Home() {
       </section>
 
       {/* Stack + process */}
-      <section id="stack" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+      <section id="stack" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="06" label="Stack & process" title="Tools, grouped by job." />
         <div className="grid gap-12 md:grid-cols-2">
           <dl>
@@ -754,7 +754,7 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+      <section id="about" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-14 sm:px-8 sm:py-16">
         <SectionHead no="07" label="About" title="Engineer first, manager by promotion." />
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-5 border-2 border-ink bg-[#FFFDF8] p-6 text-lg leading-relaxed text-ink/85 shadow-[8px_8px_0_rgba(30,77,59,0.85)] md:col-span-7">
@@ -798,7 +798,7 @@ export default function Home() {
 
       {/* Closing call to action */}
       <section id="contact" className="scroll-mt-24 border-t border-ink bg-ink text-paper">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60">09: Start here</p>
           <h2 className="mt-5 max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
             Have a product to build, or a team that needs one led?
