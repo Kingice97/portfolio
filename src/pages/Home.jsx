@@ -157,15 +157,15 @@ const designDirections = [
   {
     name: 'Editorial premium',
     fit: 'Portfolio, consultancy, professional services',
-    note: 'My signature direction. Paper, ink, deep green, serif headlines, calm spacing.',
-    headline: 'Work with a paper trail.',
+    note: 'My current signature direction, as on this portfolio. Rich deep green, gold, warm paper, serif headlines, hard shadows.',
+    headline: 'I build products. And lead them.',
     cta: 'See selected work',
     items: ['Case study', 'Services', 'Contact'],
-    shell: 'bg-[#F7F3EC] text-[#16130E]',
-    panel: 'bg-white/60 border-[#D8D0C2]',
-    accent: 'bg-[#1E4D3B] text-[#F7F3EC]',
-    bar: 'bg-[#16130E]/70',
-    soft: 'bg-[#1E4D3B]/15',
+    shell: 'bg-[linear-gradient(135deg,#0F2B20_0%,#1E4D3B_45%,#7A5A1E_100%)] text-[#F7F3EC] shadow-[inset_0_0_0_2px_rgba(227,192,120,0.55)]',
+    panel: 'bg-[#F7F3EC] text-[#143628] border-[#C6A15B] shadow-[4px_4px_0_rgba(0,0,0,0.35)]',
+    accent: 'bg-[#C6A15B] text-[#143628] shadow-[4px_4px_0_rgba(0,0,0,0.4)]',
+    bar: 'bg-[#E3C078]',
+    soft: 'bg-[#E3C078]/70',
     headlineClass: 'font-display',
     radius: 'rounded-none',
   },
@@ -191,11 +191,11 @@ const designDirections = [
     headline: 'Care, without the confusion.',
     cta: 'Book a visit',
     items: ['Appointments', 'Services', 'Contact'],
-    shell: 'bg-[#EAF6F1] text-[#123B36]',
-    panel: 'bg-white border-[#BFE3D6] shadow-[0_10px_24px_rgba(18,59,54,0.08)]',
+    shell: 'bg-[linear-gradient(145deg,#0F766E,#134E4A)] text-[#ECFDF5]',
+    panel: 'bg-[#ECFDF5] text-[#123B36] border-[#5EEAD4] shadow-[4px_4px_0_rgba(0,0,0,0.3)]',
     accent: 'bg-[#0F766E] text-white',
-    bar: 'bg-[#123B36]/70',
-    soft: 'bg-[#5EEAD4]/30',
+    bar: 'bg-[#5EEAD4]',
+    soft: 'bg-[#5EEAD4]/70',
     headlineClass: 'font-sans font-semibold tracking-tight',
     radius: 'rounded-3xl',
   },
@@ -221,11 +221,11 @@ const designDirections = [
     headline: 'Fresh plates, warm welcome.',
     cta: 'View menu',
     items: ['Jollof plate', 'Grill', 'Drinks'],
-    shell: 'bg-[#FFF4E6] text-[#3B2113]',
-    panel: 'bg-[#FFFBF4] border-[#E8C9A8]',
+    shell: 'bg-[linear-gradient(145deg,#7C2D12,#B45309)] text-[#FFF7ED]',
+    panel: 'bg-[#FFF7ED] text-[#3B2113] border-[#FDBA74] shadow-[4px_4px_0_rgba(0,0,0,0.3)]',
     accent: 'bg-[#B45309] text-white',
-    bar: 'bg-[#3B2113]/70',
-    soft: 'bg-[#B45309]/15',
+    bar: 'bg-[#FDBA74]',
+    soft: 'bg-[#FDBA74]/70',
     headlineClass: 'font-display',
     radius: 'rounded-[1.4rem]',
   },
@@ -251,11 +251,11 @@ const designDirections = [
     headline: 'You are welcome here.',
     cta: 'Plan a visit',
     items: ['Services', 'Groups', 'Events'],
-    shell: 'bg-[#FBF1E8] text-[#402334]',
-    panel: 'bg-white/75 border-[#E4C7B8]',
+    shell: 'bg-[linear-gradient(145deg,#4A1030,#7C2D4E)] text-[#FFF7ED]',
+    panel: 'bg-[#FFF7ED] text-[#402334] border-[#F0ABFC] shadow-[4px_4px_0_rgba(0,0,0,0.3)]',
     accent: 'bg-[#7C2D4E] text-[#FFF7ED]',
-    bar: 'bg-[#402334]/70',
-    soft: 'bg-[#D97706]/18',
+    bar: 'bg-[#FDBA74]',
+    soft: 'bg-[#FDBA74]/70',
     headlineClass: 'font-display',
     radius: 'rounded-[2rem]',
   },
@@ -266,11 +266,11 @@ const designDirections = [
     headline: 'Less noise. More presence.',
     cta: 'Shop the edit',
     items: ['New in', 'Collections', 'Book'],
-    shell: 'bg-[#FAF3EF] text-[#1C1917]',
-    panel: 'bg-white/70 border-[#E7D8D2]',
-    accent: 'bg-[#1C1917] text-[#FAF3EF]',
-    bar: 'bg-[#1C1917]/70',
-    soft: 'bg-[#E9B8A6]/35',
+    shell: 'bg-[linear-gradient(145deg,#1C1917,#713F3F)] text-[#FFF7ED]',
+    panel: 'bg-[#FFF7ED] text-[#1C1917] border-[#E9B8A6] shadow-[4px_4px_0_rgba(0,0,0,0.35)]',
+    accent: 'bg-[#E9B8A6] text-[#1C1917]',
+    bar: 'bg-[#E9B8A6]',
+    soft: 'bg-[#E9B8A6]/80',
     headlineClass: 'font-display italic',
     radius: 'rounded-[0.35rem]',
   },
@@ -278,7 +278,7 @@ const designDirections = [
 
 function DesignMock({ direction }) {
   return (
-    <div className={`design-mock ${direction.shell} ${direction.radius} overflow-hidden border border-ink/10 p-4`} aria-hidden="true">
+    <div className={`design-mock ${direction.shell} ${direction.radius} overflow-hidden border-2 border-ink p-4 shadow-[5px_5px_0_rgba(198,161,91,0.9)]`} aria-hidden="true">
       <div className="flex items-center justify-between">
         <div className="flex gap-1.5">
           <span className={`h-2 w-2 rounded-full ${direction.soft}`} />
@@ -660,12 +660,12 @@ export default function Home() {
       <section id="design" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
         <SectionHead no="04" label="Design range" title="Design adapts to your business." />
         <div className="mb-10 grid gap-6 md:grid-cols-12">
-          <p className="text-lg leading-relaxed text-muted md:col-span-8">
+          <p className="border-2 border-ink bg-[#143628] p-5 text-lg font-medium leading-relaxed text-[#F7F3EC] shadow-[7px_7px_0_#C6A15B] md:col-span-8">
             StoreOS and this portfolio share my signature deep green because they are my own products.
             Client work starts from your brand, your customers, and the job the site must do.
             The eight cards below are style directions, not client projects or past client work. They show the range we can choose from together.
           </p>
-          <p className="border-l-2 border-accent pl-5 font-medium leading-relaxed md:col-span-4">
+          <p className="border-2 border-ink bg-[#FFF0C9] p-5 font-display text-xl font-semibold leading-relaxed text-accentdark shadow-[7px_7px_0_rgba(20,54,40,0.85)] md:col-span-4">
             Your brand leads. My job is to make it clear, premium, and easy to act on.
           </p>
         </div>
@@ -674,15 +674,15 @@ export default function Home() {
         </p>
         <div ref={designCarouselRef} onScroll={handleDesignScroll} className="design-carousel -mx-5 flex snap-x snap-proximity gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {designDirections.map((direction, i) => (
-            <motion.article key={direction.name} {...(isMobile ? {} : reveal(reduceMotion, Math.min(i, 2)))} className="motion-card w-[86%] shrink-0 snap-center border border-line bg-white/50 p-5 sm:w-auto">
+            <motion.article key={direction.name} {...(isMobile ? {} : reveal(reduceMotion, Math.min(i, 2)))} className="motion-card w-[86%] shrink-0 snap-center border-2 border-ink bg-[#FFF8E8] p-5 shadow-[7px_7px_0_rgba(20,54,40,0.85)] sm:w-auto">
               <DesignMock direction={direction} />
-              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Style direction</p>
-              <h3 className="mt-2 font-display text-2xl font-medium">{direction.name}</h3>
+              <p className="mt-5 inline-flex bg-accentdark px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#E3C078]">Style direction, not a client project</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-accentdark">{direction.name}</h3>
               <p className="mt-1 text-sm font-medium">{direction.fit}</p>
-              <p className="mt-3 leading-relaxed text-muted">{direction.note}</p>
+              <p className="mt-3 font-medium leading-relaxed text-ink/85">{direction.note}</p>
             </motion.article>
           ))}
-          <motion.article {...(isMobile ? {} : reveal(reduceMotion, 2))} className="motion-card flex w-[86%] shrink-0 snap-center flex-col justify-between border border-ink bg-ink p-6 text-paper sm:w-auto">
+          <motion.article {...(isMobile ? {} : reveal(reduceMotion, 2))} className="motion-card flex w-[86%] shrink-0 snap-center flex-col justify-between border-2 border-ink bg-[linear-gradient(145deg,#0F2B20,#1E4D3B_55%,#7A5A1E)] p-6 text-paper shadow-[7px_7px_0_rgba(20,54,40,0.85)] sm:w-auto">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">Not sure yet?</p>
               <h3 className="mt-3 font-display text-3xl font-medium leading-tight">We choose the direction before we build.</h3>

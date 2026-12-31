@@ -317,9 +317,9 @@ export default function StoreOSCaseStudy() {
                 </h3>
                 <p className="font-medium text-paper/90">{group.summary}</p>
               </div>
-              <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.items.map(([title, body], ii) => (
-                  <motion.div key={title} {...fade} className={`flex h-full min-w-0 flex-col border-2 border-ink border-t-[8px] border-t-[#C6A15B] bg-[#FFF8E8] p-6 shadow-[6px_6px_0_rgba(20,54,40,0.85)]${ii === group.items.length - 1 && group.items.length % 2 === 1 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
+                  <motion.div key={title} {...fade} className={`flex min-w-0 flex-col border-2 border-ink border-t-[8px] border-t-[#C6A15B] bg-[#FFF8E8] p-6 shadow-[6px_6px_0_rgba(20,54,40,0.85)]${ii === group.items.length - 1 && group.items.length % 2 === 1 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
                     <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C4A12]">{group.name} · {String(ii + 1).padStart(2, '0')}</p>
                     <h4 className="mt-2 font-display text-2xl font-semibold leading-tight text-accentdark">{title}</h4>
                     <p className="mt-3 leading-relaxed text-ink/85">{body}</p>
@@ -357,7 +357,7 @@ export default function StoreOSCaseStudy() {
         <SectionHead no="04" label="Architecture" title="Simple parts, chosen on purpose." />
         <dl className="grid gap-4 md:grid-cols-2">
           {architecture.map(([k, v], i) => (
-            <div key={k} className={`flex flex-col border-2 border-ink px-5 py-5 shadow-[6px_6px_0_rgba(198,161,91,0.85)] ${richTones[i % richTones.length]}${v.length > 420 ? ' md:col-span-2' : ''}`}>
+            <div key={k} className={`flex flex-col border-2 border-ink px-5 py-5 shadow-[6px_6px_0_rgba(198,161,91,0.85)] ${richTones[i % richTones.length]}${v.length > 420 || i === architecture.length - 1 ? ' md:col-span-2' : ''}`}>
               <dt className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E3C078]"><span className="bg-[#C6A15B] px-1.5 py-0.5 text-[#143628]">{String(i + 1).padStart(2, '0')}</span>{k}</dt>
               <dd className="mt-3 font-medium leading-relaxed">{v}</dd>
             </div>
