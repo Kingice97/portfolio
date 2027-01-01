@@ -233,7 +233,7 @@ export default function StoreOSCaseStudy() {
               <a href="https://kingice-storeos.vercel.app/signup" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
                 Create your own store
               </a>
-              <a href="https://github.com/Kingice97/kingice-storeos" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
+              <a href="https://github.com/Kingice97/Kingice97/blob/main/docs/kingice-storeos-showcase.md" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
                 View GitHub
               </a>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
@@ -438,7 +438,7 @@ export default function StoreOSCaseStudy() {
             <a href="https://kingice-storeos.vercel.app/signup" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-paper hover:text-ink">
               Create your own store <ArrowUpRight size={14} aria-hidden />
             </a>
-            <a href="https://github.com/Kingice97/kingice-storeos" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-paper hover:text-ink">
+            <a href="https://github.com/Kingice97/Kingice97/blob/main/docs/kingice-storeos-showcase.md" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-paper hover:text-ink">
               GitHub <ArrowUpRight size={14} aria-hidden />
             </a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-paper/70">
