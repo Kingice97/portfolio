@@ -26,7 +26,7 @@ const Projects = () => {
       tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Redis", "Cloudinary"],
       deployment: ["Vercel", "Render"],
       liveLink: "https://kingice-storeos.vercel.app",
-      github: "https://github.com/Kingice97/kingice-storeos",
+      github: "https://github.com/Kingice97/Kingice97/blob/main/docs/kingice-storeos-showcase.md",
       gradient: "from-blue-600 via-blue-700 to-indigo-800"
     },
     {
