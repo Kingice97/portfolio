@@ -40,7 +40,11 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    document.body.classList.toggle('portfolio-menu-open', open);
+    return () => {
+      document.body.style.overflow = '';
+      document.body.classList.remove('portfolio-menu-open');
+    };
   }, [open]);
 
   useEffect(() => {
@@ -103,12 +107,13 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line px-5 py-5 sm:px-8 lg:hidden">
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 lg:hidden">
           <ul className="mx-auto max-w-7xl space-y-1">
             {menuLinks.map(([label, href, id], i) => (
               <li key={href}>
-                <a href={href} onClick={() => setOpen(false)} className={`flex items-baseline gap-3 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.16em] ${isActive(id) ? 'bg-accent text-paper' : 'text-ink/85 hover:bg-accent/10'}`}>
-                  <span className="text-accent/70">{String(i + 1).padStart(2, '0')}</span> {label}
+                <a href={href} onClick={() => setOpen(false)} aria-current={isActive(id) ? 'page' : undefined} className={`flex items-baseline gap-3 px-3 py-3 font-mono text-xs uppercase tracking-[0.16em] ${isActive(id) ? 'bg-accent text-paper' : 'text-ink/85 hover:bg-accent/10'}`}>
+                  <span aria-hidden="true" className={`w-7 shrink-0 ${isActive(id) ? 'text-paper/75' : 'text-accent/70'}`}>{String(i + 1).padStart(2, '0')}</span>
+                  <span>{label}</span>
                 </a>
               </li>
             ))}

@@ -57,3 +57,11 @@
   }
   .motion-btn:hover, .motion-card:hover, .motion-image:hover { transform: none; }
 }
+
+/* The mobile menu owns the screen while open: the floating Ask me and
+   WhatsApp pill must never cover its social links. */
+body.portfolio-menu-open [data-floating-actions] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(16px);
+}

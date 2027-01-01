@@ -276,6 +276,7 @@ export default function PortfolioAssistant() {
           initial={reduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: pillHidden || scrolling ? 0 : 1, y: pillHidden || scrolling ? 16 : 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }}
+          data-floating-actions="true"
           className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex ${pillHidden || scrolling ? 'pointer-events-none' : ''} items-center gap-2 rounded-full border border-ink/15 bg-paper/75 p-1 shadow-[0_8px_24px_rgba(22,19,14,0.18)] backdrop-blur sm:right-6`}
         >
           <button
