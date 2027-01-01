@@ -18,7 +18,7 @@ export const projects = [
     ],
     tech: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Redis", "Cloudinary", "Vercel", "Render"],
     liveLink: "https://kingice-storeos.vercel.app",
-    github: "https://github.com/Kingice97/kingice-storeos",
+    github: "https://github.com/Kingice97/Kingice97/blob/main/docs/kingice-storeos-showcase.md",
     gradient: "from-blue-500 via-purple-500 to-pink-500",
     icon: "🏪"
   },
