@@ -12,7 +12,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 7 0 R /F2 8 0 R /F3 9 0 R >> >> /Contents 6 0 R >>
 endobj
 5 0 obj
-<< /Length 5999 >>
+<< /Length 6946 >>
 stream
 0.02 0.18 0.13 rg 0.0 723.9 595.3 118.0 re f
 0.79 0.63 0.29 rg 0.0 719.9 595.3 4.0 re f
@@ -30,124 +30,238 @@ BT /F1 10 Tf 0.11 0.16 0.14 rg 55.5 651.9 Td (and mobile products end to end. I 
 BT /F1 10 Tf 0.11 0.16 0.14 rg 55.5 636.9 Td (backend systems, and make deployment and hosting decisions. Core stack: React, Next.js, Node.js,) Tj ET
 BT /F1 10 Tf 0.11 0.16 0.14 rg 55.5 621.9 Td (Express/NestJS, PostgreSQL/MongoDB, REST APIs, authentication and role-based access control \(RBAC\),) Tj ET
 BT /F1 10 Tf 0.11 0.16 0.14 rg 55.5 606.9 Td (deployed on Vercel and Render.) Tj ET
-0.79 0.63 0.29 rg 42.5 572.9 4.0 14.0 re f
-BT /F2 11.5 Tf 0.02 0.18 0.13 rg 52.5 574.9 Td (EXPERIENCE) Tj ET
-0.73 0.82 0.77 RG 0.8 w 42.5 568.9 m 552.8 568.9 l S
-BT /F2 11 Tf 0.02 0.18 0.13 rg 42.5 550.9 Td (STAX Nigeria Limited) Tj ET
-0.91 0.95 0.92 rg 457.7 546.9 95.1 16.0 re f
-BT /F2 9.3 Tf 0.02 0.18 0.13 rg 465.7 550.9 Td (Jul 2026 - Present) Tj ET
-BT /F3 9.5 Tf 0.3 0.36 0.33 rg 42.5 533.9 Td (Product Development Manager \(Oct 2026 - Present\), promoted from Software Developer \(Jul - Sep 2026\) - Full-time,) Tj ET
-BT /F3 9.5 Tf 0.3 0.36 0.33 rg 42.5 520.9 Td (Remote) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 506.1 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 506.1 Td (Lead product development and oversee engineering delivery across STAX products, including work being built) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 491.3 Td (by another software engineer, while remaining hands-on with implementation and integration.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 474.0 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 474.0 Td (Own product and technical planning for KitCheck \(later renamed Chefteen\): requirements, dashboard/KPI) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 459.2 Td (planning, mobile app UI refinement against Figma designs, backend integration, and production hosting) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 444.4 Td (recommendation.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 427.1 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 427.1 Td (Integrated the KitCheck mobile app with backend flows and implemented remaining Figma designs through) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 412.3 Td (GitHub pull requests with Vercel preview deployments.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 395.0 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 395.0 Td (Authored a production hosting recommendation comparing options and costs and proposing backend/database) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 380.2 Td (architecture, including unified hosting for KitCheck, StoreBook, and future STAX products.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 362.9 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 362.9 Td (Contributed to StoreBook product and technical planning, including the technical project plan/SRS,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 348.1 Td (inventory-section design guidance, and subscription pricing/currency discussions tied to international expansion.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 330.8 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 330.8 Td (Revised and expanded a property-platform requirements document/PRD for Top Town Properties Nigeria) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 316.0 Td (Limited.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 298.7 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 298.7 Td (Prepared product-development work plans, including the department's 2027 work plan, and participated in) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 283.9 Td (management planning.) Tj ET
-BT /F2 11 Tf 0.02 0.18 0.13 rg 42.5 259.4 Td (Full Stack Developer - Freelance & Personal Projects) Tj ET
-0.91 0.95 0.92 rg 473.7 255.4 79.1 16.0 re f
-BT /F2 9.3 Tf 0.02 0.18 0.13 rg 481.7 259.4 Td (2025 - Present) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 242.6 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 242.6 Td (Build responsive web applications with React, Next.js, TypeScript, Tailwind CSS, and mobile-first design.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 225.3 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 225.3 Td (Develop and integrate REST APIs with Node.js, Express.js, and NestJS; implement JWT authentication,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 210.5 Td (authorization, and RBAC.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 193.2 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 193.2 Td (Work with PostgreSQL, MongoDB, MySQL, Redis, Mongoose, and Cloudinary for data, caching, and media) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 178.4 Td (workflows.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 161.1 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 161.1 Td (Translate client and business requirements into e-commerce, landing-page, and business web applications.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 143.8 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 143.8 Td (Deploy and maintain production-ready apps on Vercel and Render; use Git/GitHub, testing, debugging, and) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 129.0 Td (performance optimization.) Tj ET
+0.02 0.18 0.13 rg 42.5 550.9 164.8 44.0 re f
+0.79 0.63 0.29 rg 42.5 591.9 164.8 3.0 re f
+BT /F2 10.5 Tf 0.91 0.77 0.46 rg 50.5 578.9 Td (Promoted Oct 2026) Tj ET
+BT /F1 8.8 Tf 0.86 0.93 0.9 rg 50.5 567.9 Td (Software Developer to Product) Tj ET
+BT /F1 8.8 Tf 0.86 0.93 0.9 rg 50.5 556.9 Td (Development Manager at STAX) Tj ET
+0.02 0.18 0.13 rg 215.3 550.9 164.8 44.0 re f
+0.79 0.63 0.29 rg 215.3 591.9 164.8 3.0 re f
+BT /F2 10.5 Tf 0.91 0.77 0.46 rg 223.3 578.9 Td (End to end) Tj ET
+BT /F1 8.8 Tf 0.86 0.93 0.9 rg 223.3 567.9 Td (Product planning, frontend, backend,) Tj ET
+BT /F1 8.8 Tf 0.86 0.93 0.9 rg 223.3 556.9 Td (deployment) Tj ET
+0.02 0.18 0.13 rg 388.0 550.9 164.8 44.0 re f
+0.79 0.63 0.29 rg 388.0 591.9 164.8 3.0 re f
+BT /F2 10.5 Tf 0.91 0.77 0.46 rg 396.0 578.9 Td (Live demo) Tj ET
+BT /F1 8.8 Tf 0.86 0.93 0.9 rg 396.0 567.9 Td (KingIce StoreOS, self-built with demo) Tj ET
+BT /F1 8.8 Tf 0.86 0.93 0.9 rg 396.0 556.9 Td (data) Tj ET
+0.79 0.63 0.29 rg 42.5 520.9 4.0 14.0 re f
+BT /F2 11.5 Tf 0.02 0.18 0.13 rg 52.5 522.9 Td (EXPERIENCE) Tj ET
+0.73 0.82 0.77 RG 0.8 w 42.5 516.9 m 552.8 516.9 l S
+BT /F2 11 Tf 0.02 0.18 0.13 rg 42.5 498.9 Td (STAX Nigeria Limited) Tj ET
+0.91 0.95 0.92 rg 457.7 494.9 95.1 16.0 re f
+BT /F2 9.3 Tf 0.02 0.18 0.13 rg 465.7 498.9 Td (Jul 2026 - Present) Tj ET
+BT /F3 9.5 Tf 0.3 0.36 0.33 rg 42.5 481.9 Td (Product Development Manager \(Oct 2026 - Present\), promoted from Software Developer \(Jul - Sep 2026\) - Full-time,) Tj ET
+BT /F3 9.5 Tf 0.3 0.36 0.33 rg 42.5 468.9 Td (Remote) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 454.7 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 454.7 Td (Lead product development and oversee engineering delivery across STAX products, including work being built) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 440.5 Td (by another software engineer, while remaining hands-on with implementation and integration.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 423.8 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 423.8 Td (Own product and technical planning for KitCheck \(later renamed Chefteen\): requirements, dashboard/KPI) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 409.6 Td (planning, mobile app UI refinement against Figma designs, backend integration, and production hosting) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 395.4 Td (recommendation.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 378.7 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 378.7 Td (Integrated the KitCheck mobile app with backend flows and implemented remaining Figma designs through) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 364.5 Td (GitHub pull requests with Vercel preview deployments.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 347.8 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 347.8 Td (Authored a production hosting recommendation comparing options and costs and proposing backend/database) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 333.6 Td (architecture, including unified hosting for KitCheck, StoreBook, and future STAX products.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 316.9 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 316.9 Td (Contributed to StoreBook product and technical planning, including the technical project plan/SRS,) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 302.7 Td (inventory-section design guidance, and subscription pricing/currency discussions tied to international expansion.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 286.0 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 286.0 Td (Revised and expanded a property-platform requirements document/PRD for Top Town Properties Nigeria) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 271.8 Td (Limited.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 255.1 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 255.1 Td (Prepared product-development work plans, including the department's 2027 work plan, and participated in) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 240.9 Td (management planning.) Tj ET
+BT /F2 11 Tf 0.02 0.18 0.13 rg 42.5 216.4 Td (Full Stack Developer - Freelance & Personal Projects) Tj ET
+0.91 0.95 0.92 rg 473.7 212.4 79.1 16.0 re f
+BT /F2 9.3 Tf 0.02 0.18 0.13 rg 481.7 216.4 Td (2025 - Present) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 200.2 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 200.2 Td (Build responsive web applications with React, Next.js, TypeScript, Tailwind CSS, and mobile-first design.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 183.5 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 183.5 Td (Develop and integrate REST APIs with Node.js, Express.js, and NestJS; implement JWT authentication,) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 169.3 Td (authorization, and RBAC.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 152.6 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 152.6 Td (Work with PostgreSQL, MongoDB, MySQL, Redis, Mongoose, and Cloudinary for data, caching, and media) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 138.4 Td (workflows.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 121.7 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 121.7 Td (Translate client and business requirements into e-commerce, landing-page, and business web applications.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 105.0 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 105.0 Td (Deploy and maintain production-ready apps on Vercel and Render; use Git/GitHub, testing, debugging, and) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 90.8 Td (performance optimization.) Tj ET
 endstream
 endobj
 6 0 obj
-<< /Length 6538 >>
+<< /Length 11053 >>
 stream
 0.79 0.63 0.29 rg 42.5 799.9 4.0 14.0 re f
 BT /F2 11.5 Tf 0.02 0.18 0.13 rg 52.5 801.9 Td (TECHNICAL SKILLS) Tj ET
 0.73 0.82 0.77 RG 0.8 w 42.5 795.9 m 552.8 795.9 l S
-0.98 0.97 0.93 rg 42.5 638.5 510.3 155.4 re f
-0.89 0.83 0.66 RG 0.8 w 42.5 793.9 m 552.8 793.9 l S
-BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 773.1 Td (Frontend:) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 103.9 773.1 Td (React.js, Next.js, TypeScript, JavaScript \(ES6+\), HTML5, CSS3, Tailwind CSS, React Router,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 54.5 758.3 Td (responsive design) Tj ET
-BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 738.5 Td (Backend:) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 102.3 738.5 Td (Node.js, Express.js, NestJS, REST APIs, JWT authentication, RBAC, API integration, Redis) Tj ET
-BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 718.7 Td (Databases & Cloud:) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 151.7 718.7 Td (PostgreSQL, MySQL, MongoDB, Mongoose, Cloudinary, database design, management) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 54.5 703.9 Td (and integration) Tj ET
-BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 684.1 Td (Mobile:) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 92.3 684.1 Td (Flutter, Dart, React Native, Flutter Riverpod \(state management\)) Tj ET
-BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 664.3 Td (Tools & Practices:) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 143.8 664.3 Td (Git/GitHub, Vercel, Render, Postman, VS Code, UI/UX understanding, debugging,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 54.5 649.5 Td (SEO/web performance optimization, automated testing) Tj ET
-0.79 0.63 0.29 rg 42.5 612.5 4.0 14.0 re f
-BT /F2 11.5 Tf 0.02 0.18 0.13 rg 52.5 614.5 Td (PROJECTS) Tj ET
-0.73 0.82 0.77 RG 0.8 w 42.5 608.5 m 552.8 608.5 l S
-BT /F2 11 Tf 0.02 0.18 0.13 rg 42.5 590.5 Td (KingIce StoreOS - Multi-Store Management Platform) Tj ET
-BT /F3 9.5 Tf 0.03 0.37 0.26 rg 42.5 573.5 Td (Live: kingice-storeos.vercel.app | GitHub: github.com/Kingice97/kingice-storeos) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 558.5 Td (Self-built multi-store retail management platform \(live demo with demo data\) for managing stores, inventory, sales,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 543.5 Td (and operational workflows across branches. Built to demonstrate end-to-end full-stack engineering; not in use by a) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 528.5 Td (live business.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 513.7 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 513.7 Td (Sell and stock: point of sale \(POS\) with camera, USB and Bluetooth barcode scanning, split and credit) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 498.9 Td (payments, 58 mm and 80 mm thermal receipts, printable shelf labels, inventory, returns, suppliers and purchase) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 484.1 Td (orders, discount rules, stock movements, and batch expiry tracking.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 466.8 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 466.8 Td (Money and insight: payments ledger, debtors and customer statements, expenses, daily closing, reports centre,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 452.0 Td (receipts archive, analytics, and CSV export.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 434.7 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 434.7 Td (Grow: online storefront and online orders, reviews, newsletter, custom roles and permissions, audit log,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 419.9 Td (scheduled reports, and KingIce AI, an assistant that answers from store records.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 402.6 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 402.6 Td (Support and control: international signup with country, region, currency and email verification, in-app support,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 387.8 Td (email and device notification preferences, one-click unsubscribe, full data export, account deletion with grace) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 373.0 Td (period, and mobile-responsive design.) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 355.5 Td (Tech stack: React.js, Tailwind CSS, Node.js, Express.js, MongoDB, JWT, Redis, Cloudinary, BarcodeDetector,) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 340.5 Td (JsBarcode, Vercel, Render) Tj ET
-BT /F2 11 Tf 0.02 0.18 0.13 rg 42.5 318.5 Td (King Ice Quiz: EdTech SaaS \(Redevelopment in Progress\)) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 301.5 Td (Originally built while studying at SQI College of ICT and used by learners at the time; now being rebuilt as a SaaS) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 286.5 Td (product for educators, learners, and institutions with new features and designs. Public access is temporarily) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 271.5 Td (paused during a major architectural and experience upgrade.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 256.7 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 256.7 Td (Interactive quizzes with dynamic question rendering, score tracking, and a dashboard interface.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 239.4 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 239.4 Td (Real-time chat, user authentication, and backend API integration.) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 222.1 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 222.1 Td (Responsive, mobile-friendly user interface.) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 204.6 Td (Tech stack: React.js, CSS3, Node.js, Express.js, MongoDB, JWT, Cloudinary, Vercel, Render) Tj ET
-0.79 0.63 0.29 rg 42.5 180.6 4.0 14.0 re f
-BT /F2 11.5 Tf 0.02 0.18 0.13 rg 52.5 182.6 Td (EDUCATION & CERTIFICATIONS) Tj ET
-0.73 0.82 0.77 RG 0.8 w 42.5 176.6 m 552.8 176.6 l S
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 159.8 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 159.8 Td (Diploma - Software Engineering, SQI College of ICT, Abeokuta) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 142.5 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 142.5 Td (N.C.E. - Computer Science, Federal College of Education, Abeokuta) Tj ET
-BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 125.2 Td (\225) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 125.2 Td (Certifications: Software Engineering Certificate; N.C.E. Certificate) Tj ET
-0.79 0.63 0.29 rg 42.5 98.7 4.0 14.0 re f
-BT /F2 11.5 Tf 0.02 0.18 0.13 rg 52.5 100.7 Td (SOFT SKILLS) Tj ET
-0.73 0.82 0.77 RG 0.8 w 42.5 94.7 m 552.8 94.7 l S
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 77.7 Td (Communication, team collaboration, problem solving, critical thinking, time management, adaptability, attention to) Tj ET
-BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 62.7 Td (detail.) Tj ET
+0.98 0.97 0.93 rg 42.5 608.9 510.3 185.0 re f
+BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 774.9 Td (Frontend) Tj ET
+0.91 0.95 0.92 rg 146.5 770.9 46.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 153.5 774.9 Td (React.js) Tj ET
+0.91 0.95 0.92 rg 198.0 770.9 41.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 205.0 774.9 Td (Next.js) Tj ET
+0.91 0.95 0.92 rg 244.5 770.9 56.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 251.5 774.9 Td (TypeScript) Tj ET
+0.91 0.95 0.92 rg 306.0 770.9 86.8 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 313.0 774.9 Td (JavaScript \(ES6+\)) Tj ET
+0.91 0.95 0.92 rg 397.8 770.9 43.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 404.8 774.9 Td (HTML5) Tj ET
+0.91 0.95 0.92 rg 446.3 770.9 37.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 453.3 774.9 Td (CSS3) Tj ET
+0.91 0.95 0.92 rg 54.5 753.9 67.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 61.5 757.9 Td (Tailwind CSS) Tj ET
+0.91 0.95 0.92 rg 126.5 753.9 67.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 133.5 757.9 Td (React Router) Tj ET
+0.91 0.95 0.92 rg 198.5 753.9 90.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 205.5 757.9 Td (Responsive design) Tj ET
+BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 735.9 Td (Backend) Tj ET
+0.91 0.95 0.92 rg 146.5 731.9 44.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 153.5 735.9 Td (Node.js) Tj ET
+0.91 0.95 0.92 rg 196.0 731.9 55.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 203.0 735.9 Td (Express.js) Tj ET
+0.91 0.95 0.92 rg 256.5 731.9 43.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 263.5 735.9 Td (NestJS) Tj ET
+0.91 0.95 0.92 rg 304.5 731.9 58.9 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 311.5 735.9 Td (REST APIs) Tj ET
+0.91 0.95 0.92 rg 368.4 731.9 90.9 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 375.4 735.9 Td (JWT authentication) Tj ET
+0.91 0.95 0.92 rg 464.3 731.9 39.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 471.3 735.9 Td (RBAC) Tj ET
+0.91 0.95 0.92 rg 54.5 714.9 73.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 61.5 718.9 Td (API integration) Tj ET
+0.91 0.95 0.92 rg 132.5 714.9 37.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 139.5 718.9 Td (Redis) Tj ET
+BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 696.9 Td (Databases & Cloud) Tj ET
+0.91 0.95 0.92 rg 146.5 692.9 63.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 153.5 696.9 Td (PostgreSQL) Tj ET
+0.91 0.95 0.92 rg 214.5 692.9 44.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 221.5 696.9 Td (MySQL) Tj ET
+0.91 0.95 0.92 rg 263.5 692.9 54.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 270.5 696.9 Td (MongoDB) Tj ET
+0.91 0.95 0.92 rg 322.6 692.9 56.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 329.6 696.9 Td (Mongoose) Tj ET
+0.91 0.95 0.92 rg 383.6 692.9 57.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 390.6 696.9 Td (Cloudinary) Tj ET
+0.91 0.95 0.92 rg 445.6 692.9 81.6 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 452.6 696.9 Td (Database design) Tj ET
+BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 674.9 Td (Mobile) Tj ET
+0.91 0.95 0.92 rg 146.5 670.9 39.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 153.5 674.9 Td (Flutter) Tj ET
+0.91 0.95 0.92 rg 191.0 670.9 31.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 198.0 674.9 Td (Dart) Tj ET
+0.91 0.95 0.92 rg 227.0 670.9 65.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 234.0 674.9 Td (React Native) Tj ET
+0.91 0.95 0.92 rg 297.5 670.9 78.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 304.5 674.9 Td (Flutter Riverpod) Tj ET
+BT /F2 10 Tf 0.03 0.37 0.26 rg 54.5 652.9 Td (Tools & Practices) Tj ET
+0.91 0.95 0.92 rg 146.5 648.9 56.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 153.5 652.9 Td (Git/GitHub) Tj ET
+0.91 0.95 0.92 rg 207.5 648.9 39.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 214.5 652.9 Td (Vercel) Tj ET
+0.91 0.95 0.92 rg 251.5 648.9 43.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 258.5 652.9 Td (Render) Tj ET
+0.91 0.95 0.92 rg 300.0 648.9 49.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 307.0 652.9 Td (Postman) Tj ET
+0.91 0.95 0.92 rg 354.6 648.9 50.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 361.6 652.9 Td (VS Code) Tj ET
+0.91 0.95 0.92 rg 409.6 648.9 38.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 416.6 652.9 Td (UI/UX) Tj ET
+0.91 0.95 0.92 rg 452.6 648.9 57.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 459.6 652.9 Td (Debugging) Tj ET
+0.91 0.95 0.92 rg 54.5 631.9 86.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 61.5 635.9 Td (SEO/performance) Tj ET
+0.91 0.95 0.92 rg 145.5 631.9 86.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 152.5 635.9 Td (Automated testing) Tj ET
+0.79 0.63 0.29 rg 42.5 592.9 4.0 14.0 re f
+BT /F2 11.5 Tf 0.02 0.18 0.13 rg 52.5 594.9 Td (PROJECTS) Tj ET
+0.73 0.82 0.77 RG 0.8 w 42.5 588.9 m 552.8 588.9 l S
+BT /F2 11 Tf 0.02 0.18 0.13 rg 42.5 570.9 Td (KingIce StoreOS - Multi-Store Management Platform) Tj ET
+BT /F3 9.5 Tf 0.03 0.37 0.26 rg 42.5 553.9 Td (Live: kingice-storeos.vercel.app | GitHub: github.com/Kingice97/kingice-storeos) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 538.9 Td (Self-built multi-store retail platform \(live demo with demo data\) for stores, inventory, sales, and operations across) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 523.9 Td (branches. Demonstrates end-to-end full-stack engineering; not in use by a live business.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 509.7 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 509.7 Td (Sell and stock: point of sale \(POS\) with camera, USB and Bluetooth barcode scanning, split and credit) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 495.5 Td (payments, 58 mm and 80 mm thermal receipts, printable shelf labels, inventory, returns, suppliers and purchase) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 481.3 Td (orders, discount rules, stock movements, and batch expiry tracking.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 464.6 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 464.6 Td (Money and insight: payments ledger, debtors and customer statements, expenses, daily closing, reports centre,) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 450.4 Td (receipts archive, analytics, and CSV export.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 433.7 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 433.7 Td (Grow: online storefront and online orders, reviews, newsletter, custom roles and permissions, audit log,) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 419.5 Td (scheduled reports, and KingIce AI, an assistant that answers from store records.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 402.8 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 402.8 Td (Support and control: international signup with country, region, currency and email verification, in-app support,) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 388.6 Td (email and device notification preferences, one-click unsubscribe, full data export, account deletion with grace) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 374.4 Td (period, and mobile-responsive design.) Tj ET
+BT /F2 9.8 Tf 0.02 0.18 0.13 rg 54.5 356.9 Td (Tech stack:) Tj ET
+0.91 0.95 0.92 rg 116.5 352.9 46.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 123.5 356.9 Td (React.js) Tj ET
+0.91 0.95 0.92 rg 168.0 352.9 67.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 175.0 356.9 Td (Tailwind CSS) Tj ET
+0.91 0.95 0.92 rg 240.0 352.9 44.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 247.0 356.9 Td (Node.js) Tj ET
+0.91 0.95 0.92 rg 289.6 352.9 55.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 296.6 356.9 Td (Express.js) Tj ET
+0.91 0.95 0.92 rg 350.1 352.9 54.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 357.1 356.9 Td (MongoDB) Tj ET
+0.91 0.95 0.92 rg 409.1 352.9 32.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 416.1 356.9 Td (JWT) Tj ET
+0.91 0.95 0.92 rg 446.6 352.9 37.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 453.6 356.9 Td (Redis) Tj ET
+0.91 0.95 0.92 rg 54.5 335.9 57.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 61.5 339.9 Td (Cloudinary) Tj ET
+0.91 0.95 0.92 rg 116.5 335.9 81.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 123.5 339.9 Td (BarcodeDetector) Tj ET
+0.91 0.95 0.92 rg 203.1 335.9 56.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 210.1 339.9 Td (JsBarcode) Tj ET
+0.91 0.95 0.92 rg 264.6 335.9 39.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 271.6 339.9 Td (Vercel) Tj ET
+0.91 0.95 0.92 rg 308.6 335.9 43.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 315.6 339.9 Td (Render) Tj ET
+BT /F2 11 Tf 0.02 0.18 0.13 rg 42.5 309.9 Td (King Ice Quiz: EdTech SaaS \(Redevelopment in Progress\)) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 292.9 Td (Built while studying at SQI College of ICT and used by learners then; now being rebuilt as SaaS for educators,) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 277.9 Td (learners, and institutions. Public access paused during a major upgrade.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 263.7 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 263.7 Td (Interactive quizzes with dynamic question rendering, score tracking, and a dashboard interface.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 247.0 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 247.0 Td (Real-time chat, user authentication, and backend API integration.) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 230.3 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 230.3 Td (Responsive, mobile-friendly user interface.) Tj ET
+BT /F2 9.8 Tf 0.02 0.18 0.13 rg 54.5 212.8 Td (Tech stack:) Tj ET
+0.91 0.95 0.92 rg 116.5 208.8 46.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 123.5 212.8 Td (React.js) Tj ET
+0.91 0.95 0.92 rg 168.0 208.8 37.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 175.0 212.8 Td (CSS3) Tj ET
+0.91 0.95 0.92 rg 210.5 208.8 44.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 217.5 212.8 Td (Node.js) Tj ET
+0.91 0.95 0.92 rg 260.0 208.8 55.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 267.0 212.8 Td (Express.js) Tj ET
+0.91 0.95 0.92 rg 320.6 208.8 54.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 327.6 212.8 Td (MongoDB) Tj ET
+0.91 0.95 0.92 rg 379.6 208.8 32.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 386.6 212.8 Td (JWT) Tj ET
+0.91 0.95 0.92 rg 417.1 208.8 57.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 424.1 212.8 Td (Cloudinary) Tj ET
+0.91 0.95 0.92 rg 479.1 208.8 39.0 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 486.1 212.8 Td (Vercel) Tj ET
+0.91 0.95 0.92 rg 54.5 191.8 43.5 15.0 re f
+BT /F1 9 Tf 0.11 0.16 0.14 rg 61.5 195.8 Td (Render) Tj ET
+0.79 0.63 0.29 rg 42.5 163.8 4.0 14.0 re f
+BT /F2 11.5 Tf 0.02 0.18 0.13 rg 52.5 165.8 Td (EDUCATION & CERTIFICATIONS) Tj ET
+0.73 0.82 0.77 RG 0.8 w 42.5 159.8 m 552.8 159.8 l S
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 143.6 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 143.6 Td (Diploma - Software Engineering, SQI College of ICT, Abeokuta) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 126.9 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 126.9 Td (N.C.E. - Computer Science, Federal College of Education, Abeokuta) Tj ET
+BT /F2 10 Tf 0.72 0.53 0.04 rg 44.5 110.2 Td (\225) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 56.5 110.2 Td (Certifications: Software Engineering Certificate; N.C.E. Certificate) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 84.7 Td (Soft skills: Communication, team collaboration, problem solving, critical thinking, time management, adaptability,) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.14 rg 42.5 69.7 Td (attention to detail.) Tj ET
 endstream
 endobj
 7 0 obj
@@ -170,13 +284,13 @@ xref
 0000000121 00000 n 
 0000000273 00000 n 
 0000000425 00000 n 
-0000006476 00000 n 
-0000013066 00000 n 
-0000013163 00000 n 
-0000013265 00000 n 
-0000013370 00000 n 
+0000007423 00000 n 
+0000018529 00000 n 
+0000018626 00000 n 
+0000018728 00000 n 
+0000018833 00000 n 
 trailer
 << /Size 11 /Root 1 0 R /Info 10 0 R >>
 startxref
-13452
+18915
 %%EOF
