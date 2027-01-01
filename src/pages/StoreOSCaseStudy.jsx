@@ -224,7 +224,7 @@ export default function StoreOSCaseStudy() {
             </ul>
             <p className="mt-5 flex max-w-2xl items-start gap-3 bg-[#143628] px-4 py-3.5 font-medium leading-relaxed text-[#F7F3EC]">
               <Eye size={19} aria-hidden className="mt-1 shrink-0 text-[#E3C078]" />
-              <span><strong className="text-[#E3C078]">Honest demo:</strong> live with demo data. Explore the shared demo with a sample account, no signup needed, or create your own private store on a trial. Not used by a live business, and this page does not pretend otherwise.</span>
+              <span><strong className="text-[#E3C078]">Honest demo:</strong> live with demo data. Explore the shared demo with a sample account, no signup needed, or create your own private store on a trial. Not used by a live business, and this page does not pretend otherwise. Source code is private; the public showcase and live demo are available.</span>
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="https://kingice-storeos.vercel.app" target="_blank" rel="noopener noreferrer" className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper hover:bg-accent">
@@ -234,7 +234,7 @@ export default function StoreOSCaseStudy() {
                 Create your own store
               </a>
               <a href="https://github.com/Kingice97/Kingice97/blob/main/docs/kingice-storeos-showcase.md" target="_blank" rel="noopener noreferrer" className="border border-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-ink hover:text-paper">
-                View GitHub
+                View showcase
               </a>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-accent">
                 Chat on WhatsApp
@@ -252,7 +252,7 @@ export default function StoreOSCaseStudy() {
         </motion.div>
         <motion.figure {...fade} className="mt-10">
           <img
-            src="https://kingice-storeos.vercel.app/screenshots/dashboard.svg?v=screens20261230"
+            src="https://kingice-storeos.vercel.app/screenshots/dashboard-1600.svg?v=screens20261231"
             alt="KingIce StoreOS dashboard with revenue analytics and store overview"
             className="w-full border-2 border-ink shadow-[10px_10px_0_rgba(30,77,59,0.9)] saturate-[1.1]"
             loading="eager"
@@ -338,7 +338,7 @@ export default function StoreOSCaseStudy() {
           {screens.map(([slug, title, body]) => (
             <motion.figure key={slug} {...fade}>
               <img
-                src={`https://kingice-storeos.vercel.app/screenshots/${slug}.svg?v=screens20261230`}
+                src={`https://kingice-storeos.vercel.app/screenshots/${slug}-1600.svg?v=screens20261231`}
                 alt={`KingIce StoreOS ${title.toLowerCase()} screen with demo data`}
                 className="w-full border-2 border-ink shadow-[8px_8px_0_rgba(198,161,91,0.85)] saturate-[1.1]"
                 loading="lazy"
@@ -439,7 +439,7 @@ export default function StoreOSCaseStudy() {
               Create your own store <ArrowUpRight size={14} aria-hidden />
             </a>
             <a href="https://github.com/Kingice97/Kingice97/blob/main/docs/kingice-storeos-showcase.md" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-paper hover:text-ink">
-              GitHub <ArrowUpRight size={14} aria-hidden />
+              Showcase <ArrowUpRight size={14} aria-hidden />
             </a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-2 py-3 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4 hover:text-paper/70">
               WhatsApp Olubiyi <ArrowUpRight size={14} aria-hidden />
