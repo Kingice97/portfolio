@@ -95,9 +95,9 @@ const work = [
   },
   {
     no: '02',
-    name: 'Chefteen & StoreBook at STAX Nigeria',
+    name: 'Chefteen & StoreBook',
     kind: 'Product development · In progress',
-    body: 'At STAX I lead product development for Chefteen (formerly KitCheck) and contribute to StoreBook. That means product and technical planning, refining the mobile app UI against Figma, integrating the app with backend flows, and writing the production hosting architecture, while overseeing another engineer’s build work. Both products are still in development, so there are no launch claims here, just the work.',
+    body: 'Product and technical planning, mobile UI refinement against Figma, backend integration, and hosting architecture in my current role. Both products are still in development, so there are no launch claims here, just the work.',
     stack: 'Product planning · Mobile UI · Backend integration · Hosting architecture · GitHub · Vercel · Render',
     links: [],
   },
@@ -307,16 +307,14 @@ function DesignMock({ direction }) {
 
 const experience = [
   {
-    period: 'Oct 2026 - Present',
+    period: 'Jul 2026 - Present',
     role: 'Product Development Manager',
     org: 'STAX Nigeria · Full-time, remote',
-    body: 'Promoted from Software Developer. I oversee engineering and product work for Chefteen and StoreBook, stay hands-on with integration and UI, and own technical planning including production hosting recommendations.',
-  },
-  {
-    period: 'Jul - Sep 2026',
-    role: 'Software Developer',
-    org: 'STAX Nigeria · Full-time, remote',
-    body: 'Built and integrated product features across web and mobile, working from Figma designs into production code.',
+    bullets: [
+      'Promoted from Software Developer in October 2026.',
+      'Lead product and engineering delivery, oversee another engineer build work, and stay hands-on with integration and UI.',
+      'Own technical planning for Chefteen and StoreBook, including production hosting recommendations.',
+    ],
   },
   {
     period: '2025 - Present',
@@ -427,8 +425,8 @@ export default function Home() {
               </span>
             </div>
             <p className="mt-7 bg-accentdark px-4 py-3.5 text-sm leading-relaxed text-paper shadow-[6px_6px_0_rgba(198,161,91,0.85)]">
-              <span className="font-semibold text-[#E3C078]">Proof:</span> Product Development Manager at
-              STAX Nigeria (remote) · KingIce StoreOS live demo · React, Next.js, Node, Flutter
+              <span className="font-semibold text-[#E3C078]">Proof:</span> Promoted to Product Development
+              Manager, Oct 2026 · KingIce StoreOS live demo · React, Next.js, Node, Flutter
             </p>
           </motion.div>
           <motion.figure {...heroReveal(reduceMotion, 1, 0)} className="mr-3 md:col-span-4 md:mr-0">
@@ -467,9 +465,9 @@ export default function Home() {
       <section aria-label="Summary" className="border-y-2 border-[#C6A15B] bg-accentdark text-paper">
         <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
           {[
-            ['Now', 'Product Development Manager, STAX Nigeria (remote)'],
+            ['Now', 'Product Development Manager (remote)'],
             ['Live demo', 'KingIce StoreOS with storefront and KingIce AI, demo data'],
-            ['In build', 'Chefteen & StoreBook at STAX'],
+            ['In build', 'King Ice Quiz EdTech rebuild'],
             ['Core stack', 'React · Next.js · Node · Flutter'],
           ].map(([k, v], i) => (
             <div key={k} className={`py-6 pr-6 ${i > 0 ? 'border-l border-paper/20 pl-6' : ''}`}>
@@ -487,7 +485,7 @@ export default function Home() {
         <SectionHead no="01" label="Selected work" title="Work with a paper trail." />
         <div>
           {work.map((p, i) => (
-            <motion.article key={p.no} {...reveal(reduceMotion, i)} className="mb-6 border-2 last:mb-0 border-ink bg-[#FFFDF8] p-5 shadow-[8px_8px_0_rgba(30,77,59,0.85)] sm:p-7">
+            <motion.article key={p.no} {...reveal(reduceMotion, i)} className={`mb-6 border-2 last:mb-0 border-ink bg-[#FFFDF8] shadow-[8px_8px_0_rgba(30,77,59,0.85)] ${p.no === '02' ? 'p-4 sm:p-5' : 'p-5 sm:p-7'}`}>
               {p.no === '01' ? (
                 <>
                   {/* StoreOS spans the full width: header and proof side by side,
@@ -549,11 +547,11 @@ export default function Home() {
                 <div className="grid items-start gap-6 md:grid-cols-12">
                   <p className="font-mono text-sm text-accent md:col-span-1">{p.no}</p>
                   <div className="md:col-span-4">
-                    <h3 className="font-display text-3xl font-semibold leading-tight">{p.name}</h3>
+                    <h3 className={`font-display font-semibold leading-tight ${p.no === '02' ? 'text-2xl' : 'text-3xl'}`}>{p.name}</h3>
                     <p className="mt-3 inline-block bg-accentdark px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#E3C078]">{p.kind}</p>
                     <div className={`mt-6 border-2 border-ink p-5 shadow-[7px_7px_0_#C6A15B] ${p.no === '02' ? 'bg-[#0F2B20] text-[#F7F3EC]' : 'bg-[#1E4D3B] text-[#FFF6DF]'}`}>
                       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E3C078]">{p.no === '02' ? 'Role in the work' : 'Status, honestly'}</p>
-                      <p className="mt-3 font-medium leading-relaxed">{p.no === '02' ? 'Product and technical planning, mobile UI against Figma, backend integration, hosting architecture, and overseeing another engineer build work.' : 'Rebuilding as a SaaS product for educators and learners. Public access paused, repository private, back when the new version is ready.'}</p>
+                      <p className="mt-3 font-medium leading-relaxed">{p.no === '02' ? 'Planning, mobile UI, backend integration, and hosting architecture.' : 'Rebuilding as a SaaS product for educators and learners. Public access paused, repository private, back when the new version is ready.'}</p>
                       <p className="mt-4 flex flex-wrap gap-2">{(p.no === '02' ? ['Planning', 'Mobile UI', 'Integration', 'Hosting'] : ['EdTech', 'SaaS rebuild', 'Private repo']).map((t) => <span key={t} className="bg-[#C6A15B] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#143628]">{t}</span>)}</p>
                     </div>
                   </div>
@@ -739,7 +737,18 @@ export default function Home() {
               <div className="md:col-span-9">
                 <h3 className="font-display text-2xl font-medium">{job.role}</h3>
                 <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{job.org}</p>
-                <p className="mt-3 max-w-2xl leading-relaxed text-ink/85">{job.body}</p>
+                {job.bullets ? (
+                  <ul className="mt-3 max-w-2xl space-y-2 leading-relaxed text-ink/85">
+                    {job.bullets.map((b) => (
+                      <li key={b} className="flex gap-2.5">
+                        <span aria-hidden className="mt-[9px] h-2 w-2 shrink-0 bg-[#C6A15B]" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-3 max-w-2xl leading-relaxed text-ink/85">{job.body}</p>
+                )}
               </div>
             </motion.li>
           ))}
@@ -778,13 +787,13 @@ export default function Home() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-5 border-2 border-ink bg-[#FFFDF8] p-6 text-lg leading-relaxed text-ink/85 shadow-[8px_8px_0_rgba(30,77,59,0.85)] md:col-span-7">
             <p>
-              I started at STAX Nigeria as a Software Developer in July 2026 and was promoted to
+              I started as a Software Developer in July 2026 and was promoted to
               Product Development Manager that October. The title changed; the work still includes
               writing and reviewing code, integrating mobile apps with backends, and deciding how
               products get hosted and shipped.
             </p>
             <p>
-              Outside STAX I build my own products: StoreOS is live as a demo, and King Ice Quiz is being
+              Outside work I build my own products: StoreOS is live as a demo, and King Ice Quiz is being
               rebuilt as an EdTech SaaS. I like systems that are honest about what they do, and
               portfolios that are honest about what’s finished.
             </p>
