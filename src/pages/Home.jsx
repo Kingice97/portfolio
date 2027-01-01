@@ -90,7 +90,7 @@ const work = [
     links: [
       ['Read case study', '/storeos-case-study'],
       ['Visit live site', 'https://kingice-storeos.vercel.app'],
-      ['GitHub', 'https://github.com/Kingice97/kingice-storeos'],
+      ['GitHub', 'https://github.com/Kingice97/Kingice97/blob/main/docs/kingice-storeos-showcase.md'],
     ],
   },
   {
